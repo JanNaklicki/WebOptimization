@@ -363,3 +363,103 @@ code,
     page-break-inside: avoid;
   }
 }
+
+/* ---------- Wykresy SVG (zajęcia 7+): generowane przez scripts/build-story-data.js ----------
+   Kolory faz (te same w prezentacji): niebieski = serwer, pomarańcz = blokujące CSS/JS,
+   czerwony = wątek główny / sync XHR, zielony = malowanie i oszczędność, grafit = bajty obrazów. */
+.report-figure {
+  margin: 1.25rem 0 1rem;
+  padding: 1rem 1rem 0.75rem;
+  background: var(--report-surface);
+  border: 1px solid var(--report-border);
+  border-radius: 8px;
+}
+.report-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+.report-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--report-muted);
+  line-height: 1.45;
+}
+.report-figure figcaption strong { color: var(--report-text); }
+.report-figure + .report-table { font-size: 0.82rem; }
+
+.ch text { font-family: var(--report-font); fill: #3a414c; }
+.ch .ch-tick-l { font-size: 24px; fill: #5d6570; }
+.ch .ch-grid { stroke: #e2e5dc; stroke-width: 1; }
+.ch .ch-tick, .ch .ch-base { stroke: #5d6570; stroke-width: 1.5; }
+.ch .ch-lead { fill: none; stroke: #12161d; stroke-width: 1.5; }
+.ch .ch-dot { fill: #12161d; }
+.ch .ch-anno-h { font-weight: 700; font-size: 30px; fill: #12161d; }
+.ch .ch-anno-t { font-size: 24px; }
+.ch .ch-h { font-weight: 700; font-size: 30px; fill: #12161d; }
+.ch .ch-big { font-weight: 800; font-size: 48px; fill: #12161d; }
+.ch .ch-lane-l { font-weight: 700; font-size: 30px; fill: #12161d; }
+.ch .ch-lane-l.is-hl { fill: #157a59; }
+.ch .ch-lane-s { font-size: 22px; fill: #5d6570; }
+.ch .ch-bar-l { font-size: 25px; }
+.ch .ch-val { font-size: 26px; font-weight: 700; fill: #12161d; }
+.ch .ch-delta { font-size: 26px; font-weight: 700; fill: #b8301b; }
+.ch .ch-delta.is-ref { fill: #5d6570; font-weight: 400; }
+.ch .ch-in { font-weight: 700; font-size: 30px; fill: #fff; }
+.ch .ch-in-v { font-size: 30px; }
+.ch .ch-in-s { font-size: 24px; fill: #fff; }
+.ch .ch-paint-t { fill: #157a59; }
+.ch .ch-cpu-t { fill: #b8301b; }
+.ch .ch-legend text { font-size: 24px; }
+.ch .ph-server { fill: #2f6fdb; }
+.ch .ph-block { fill: #f08c2b; }
+.ch .ph-block2 { fill: #f6b878; }
+.ch .ph-cpu { fill: #e2432b; }
+.ch .ph-paint { fill: #1f9d74; }
+.ch .ph-img1 { fill: #12161d; }
+.ch .ph-img2 { fill: #4a525d; }
+.ch .ph-img3 { fill: #8b929b; }
+.ch .ph-muted { fill: #cfd3c9; }
+.ch .ch-mark line { stroke-width: 2.5; stroke-dasharray: 6 5; }
+.ch .ch-mark text { font-size: 26px; font-weight: 700; }
+.ch .mk-paint line { stroke: #1f9d74; }
+.ch .mk-paint text { fill: #157a59; }
+.ch .mk-ink line { stroke: #12161d; }
+.ch .mk-ink text { fill: #12161d; }
+.ch .mk-cpu line { stroke: #e2432b; }
+.ch .mk-cpu text { fill: #b8301b; }
+.ch .ch-gap-l { stroke: #e2432b; stroke-width: 4; stroke-dasharray: 2 7; stroke-linecap: round; }
+.ch .ch-gap-t { font-weight: 800; font-size: 30px; fill: #b8301b; }
+.ch .ch-lane { fill: #eceee8; }
+.ch .ch-window { fill: none; stroke: #1f9d74; stroke-width: 3; stroke-dasharray: 10 7; }
+.ch .ch-window-t { font-weight: 800; font-size: 34px; fill: #157a59; }
+.ch .ch-brace { stroke: #e2432b; stroke-width: 3; fill: none; }
+.ch .ch-brace.is-ink { stroke: #5d6570; }
+.ch .ch-delta.is-good { fill: #157a59; }
+.ch .ph-paint.is-before { fill: #9fd2bf; }
+.ch .ch-tail.is-before { fill: #e2e5dc; }
+.ch .ph-paint.is-after { fill: #157a59; }
+.ch .ch-ba-v { font-size: 24px; fill: #5d6570; }
+.ch .ch-ba-v.is-after { font-weight: 700; fill: #12161d; }
+.ch .ch-refetch { fill: #fff; stroke: #5d6570; stroke-width: 2; }
+.ch .ch-saved { fill: none; stroke: #1f9d74; stroke-width: 3; stroke-dasharray: 8 6; }
+.ch .ch-anno-s { font-weight: 500; font-size: 24px; fill: #3a414b; }
+.ch .ch-lane-l.is-bad { fill: #b8301b; }
+.ch .ph-paint.is-lbl { fill: #157a59; }
+.ch-tbt .ch-in { font-size: 24px; }
+.ch .ch-tail { fill: #c9cdc4; }
+.ch .ch-tail.is-cut { fill: #f1c3ba; }
+.ch .ch-db-line { stroke: #5d6570; stroke-width: 5; }
+.ch .ch-db-line.is-hl { stroke: #e2432b; }
+.ch .ch-db-a { fill: #1f9d74; }
+.ch .ch-db-b { fill: #12161d; }
+.ch .ch-db-b.is-hl { fill: #e2432b; }
+.ch-waterfall.is-hl .hl-off { fill: #d6d9d1; }
+.ch-waterfall.is-hl .hl-zip { fill: #2f6fdb; }
+.ch-waterfall.is-hl .hl-cache { fill: #1f9d74; }
+.ch-waterfall.is-hl .hl-defer { fill: #f08c2b; }
+
+@media print {
+  .report-figure { break-inside: avoid; }
+}
+
+/* krok 3: ścieżka do pierwszego ekranu + tablica wyników */
+.ch .ch-path-v { font-weight: 800; font-size: 32px; fill: #157a59; }
+.ch .ch-score-v { font-size: 34px; fill: #5d6570; }
+.ch .ch-score-v.is-last { font-weight: 800; font-size: 44px; fill: #157a59; }

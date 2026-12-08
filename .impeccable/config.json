@@ -1,0 +1,40 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "reports/zajecia-07/2026-12-08-raport-zajecia-7.html"
+        ],
+        "createdAt": "2026-12-08T04:55:08.842Z",
+        "reason": "sanctioned exception: styling comes from shared reports/theme/report.css; reports/RULES.md §4–5 mandate the brand label, callout classes and forbid per-report CSS"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "reports/zajecia-07/2026-12-08-raport-zajecia-7.html"
+        ],
+        "createdAt": "2026-12-08T04:55:08.945Z",
+        "reason": "sanctioned exception: styling comes from shared reports/theme/report.css; reports/RULES.md §4–5 mandate the brand label, callout classes and forbid per-report CSS"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "reports/zajecia-07/2026-12-08-raport-zajecia-7.html"
+        ],
+        "createdAt": "2026-12-08T04:55:09.033Z",
+        "reason": "sanctioned exception: styling comes from shared reports/theme/report.css; reports/RULES.md §4–5 mandate the brand label, callout classes and forbid per-report CSS"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia code",
+        "createdAt": "2026-12-08T06:28:05.707Z"
+      }
+    ]
+  }
+}

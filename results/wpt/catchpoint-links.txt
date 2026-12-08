@@ -1,0 +1,17 @@
+C1 Frankfurt, Germany · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details
+C2 Dulles, Virginia, USA · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948083/Details
+C3 Sao Paulo, Brazil · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948095/Details
+C4 Tokyo, Japan · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948154/Details
+C5 Sydney, Australia · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948177/Details
+C6 Frankfurt, Germany · Edge v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948200/Details
+C7 Frankfurt, Germany · Brave v158 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948215/Details
+C8 Frankfurt, Germany · Chrome v152 · 4G (9 Mbps, 170ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948237/Details
+C9 Frankfurt, Germany · Chrome v152 · 3G Fast (1.6 Mbps/768 Kbps 150ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948260/Details
+C10 Frankfurt, Germany · Chrome v152 · 4G (9 Mbps, 170ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948304/Details
+K1 Frankfurt, Germany · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948676/Details
+K2 Frankfurt, Germany · Chrome v152 · 4G (9 Mbps, 170ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948702/Details
+K3 Frankfurt, Germany · Chrome v152 · 3G Fast (1.6 Mbps/768 Kbps 150ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948751/Details
+K4 Frankfurt, Germany · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949801/Details
+K5 Frankfurt, Germany · Chrome v152 · 4G (9 Mbps, 170ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949812/Details
+K6 Frankfurt, Germany · Chrome v152 · 3G Fast (1.6 Mbps/768 Kbps 150ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949825/Details
+K7 Sao Paulo, Brazil · Chrome v152 · Cable (5/1 Mbps 28ms RTT) · https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949842/Details

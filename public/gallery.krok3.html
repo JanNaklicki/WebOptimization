@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeria — EventHub</title>
+    <!-- Krok 3: krytyczna ścieżka renderowania.
+         CSS wbudowany (0 żądań blokujących), obraz LCP zapowiedziany preloadem, ikony ładowane bez blokowania,
+         jeden skrypt z defer. jQuery, Bootstrap JS, legacy-widgets, modal i filters nie są na tej stronie używane. -->
+    <link rel="preload" as="image" href="/images/optimized/gallery-01-1600.webp" imagesrcset="/images/optimized/gallery-01-480.webp 480w, /images/optimized/gallery-01-960.webp 960w, /images/optimized/gallery-01-1600.webp 1600w" imagesizes="(max-width: 1200px) 94vw, 1116px" fetchpriority="high" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <style>
+* {
+box-sizing: border-box;
+}
+html,
+body {
+margin: 0;
+padding: 0;
+}
+img {
+max-width: none;
+display: block;
+}
+a {
+color: #4f46e5;
+}
+button,
+input,
+select {
+font: inherit;
+}
+.container {
+width: min(1100px, 92vw);
+margin-left: auto;
+margin-right: auto;
+}
+.site-header {
+background: #0f172a;
+color: #f8fafc;
+padding: 1rem 0;
+}
+.header-inner {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 1rem;
+}
+.logo {
+font-size: 1.5rem;
+font-weight: 700;
+color: #fff;
+text-decoration: none;
+}
+.main-nav {
+display: flex;
+gap: 1.25rem;
+}
+.main-nav a {
+color: #e2e8f0;
+text-decoration: none;
+}
+.hero {
+background: linear-gradient(135deg, #312e81, #1e293b);
+color: #fff;
+padding: 4rem 0;
+}
+.hero h1 {
+font-size: clamp(1.75rem, 4vw, 2.75rem);
+margin-bottom: 1rem;
+}
+.lead {
+font-size: 1.125rem;
+max-width: 42rem;
+line-height: 1.6;
+}
+.page {
+padding: 2rem 0 3rem;
+}
+.site-footer {
+border-top: 1px solid #e2e8f0;
+padding: 1.5rem 0;
+color: #64748b;
+font-size: 0.9rem;
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+gap: 1rem;
+margin-top: 1.5rem;
+}
+.gallery-item {
+margin: 0;
+border: 1px solid #e2e8f0;
+border-radius: 8px;
+overflow: hidden;
+background: #fff;
+}
+.gallery-item img,
+.detail-thumb {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+object-fit: cover;
+}
+.gallery-item figcaption {
+padding: 0.5rem 0.75rem;
+font-size: 0.85rem;
+color: #475569;
+}
+.detail-thumb {
+margin-bottom: 0.75rem;
+border-radius: 6px;
+}
+.hero-carousel {
+position: relative;
+margin-top: 1.5rem;
+aspect-ratio: 16 / 9;
+max-height: 70vh;
+border-radius: 8px;
+overflow: hidden;
+background: #0f172a;
+}
+.hero-slide {
+position: absolute;
+inset: 0;
+margin: 0;
+opacity: 0;
+transition: opacity 0.6s ease;
+}
+.hero-slide.active {
+opacity: 1;
+}
+.hero-slide img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.hero-slide figcaption {
+position: absolute;
+left: 0;
+right: 0;
+bottom: 0;
+padding: 0.75rem 1rem;
+color: #fff;
+background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
+font-weight: 600;
+}
+.poster-strip {
+margin-top: 2rem;
+}
+.poster-row {
+display: grid;
+grid-auto-flow: column;
+grid-auto-columns: minmax(220px, 1fr);
+gap: 0.75rem;
+overflow-x: auto;
+padding-bottom: 0.5rem;
+}
+.poster-card {
+border: 1px solid #e2e8f0;
+border-radius: 8px;
+overflow: hidden;
+background: #fff;
+}
+.poster-card img {
+width: 100%;
+height: auto;
+aspect-ratio: 16 / 9;
+object-fit: cover;
+}
+.poster-card p {
+margin: 0;
+padding: 0.5rem 0.75rem;
+font-size: 0.85rem;
+color: #475569;
+}
+.hero::after {
+content: "";
+display: block;
+height: 0;
+}
+.featured h2 {
+letter-spacing: 0.02em;
+}
+.gallery-grid {
+gap: 1.25rem;
+}
+.gallery-archive {
+margin-top: 3rem;
+padding-top: 2rem;
+border-top: 2px dashed #cbd5e1;
+}
+.gallery-archive h2 {
+font-size: 1.35rem;
+margin-bottom: 1rem;
+}
+.site-header {
+box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+.event-card {
+transition: none;
+}
+.gallery-item img {
+image-rendering: auto;
+}
+.page .lead {
+max-width: 48rem;
+}
+/* podzbiór Bootstrap 5.3 (reboot, .container, .lead), który strona naprawdę używa, zamiast 230 kB z CDN */
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;font-size:1rem;font-weight:400;line-height:1.5;color:#212529;background-color:#fff;-webkit-text-size-adjust:100%}
+h1,h2{margin-top:0;margin-bottom:.5rem;font-weight:500;line-height:1.2}
+h1{font-size:calc(1.375rem + 1.5vw)}h2{font-size:calc(1.325rem + .9vw)}
+@media (min-width:1200px){h1{font-size:2.5rem}h2{font-size:2rem}}
+p{margin-top:0;margin-bottom:1rem}figure{margin:0 0 1rem}img{vertical-align:middle}
+a{color:#0d6efd;text-decoration:underline}
+.lead{font-size:1.25rem;font-weight:300}
+.container{width:100%;padding-right:.75rem;padding-left:.75rem;margin-right:auto;margin-left:auto}
+@media (min-width:576px){.container{max-width:540px}}@media (min-width:768px){.container{max-width:720px}}
+@media (min-width:992px){.container{max-width:960px}}@media (min-width:1200px){.container{max-width:1140px}}
+@media (min-width:1400px){.container{max-width:1320px}}
+.gallery-archive h2{font-size:1.35rem}
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /></noscript>
+    <script src="/js/gallery-krok3.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">EventHub</a>
+        <nav class="main-nav">
+          <a href="/">Start</a>
+          <a href="/events.html">Wydarzenia</a>
+          <a href="/gallery.html" aria-current="page">Galeria</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page">
+      <h1>Galeria z poprzednich edycji</h1>
+      <p class="lead">
+        Strona testowa pomiarów (~5 MB przy pierwszym wejściu): karuzela wyróżnionych wydarzeń
+        z obrazami 1600 px, galeria WebP 480/960/1600 px z lazy loading oraz elementy baseline —
+        opóźnienia serwera, synchroniczne XHR i ciężki JS.
+      </p>
+
+      <section class="hero-carousel" aria-label="Wyróżnione wydarzenia" data-carousel>
+        <!-- Krok 3: tylko pierwszy slajd ma src (srcset 480/960/1600 px); kolejne pobiera skrypt chwilę przed pokazaniem. -->
+          <figure class="hero-slide active" data-carousel-item><img src="/images/optimized/gallery-01-1600.webp" srcset="/images/optimized/gallery-01-480.webp 480w, /images/optimized/gallery-01-960.webp 960w, /images/optimized/gallery-01-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 1" width="1600" height="900" decoding="async" fetchpriority="high" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-02-1600.webp" data-srcset="/images/optimized/gallery-02-480.webp 480w, /images/optimized/gallery-02-960.webp 960w, /images/optimized/gallery-02-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 2" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-03-1600.webp" data-srcset="/images/optimized/gallery-03-480.webp 480w, /images/optimized/gallery-03-960.webp 960w, /images/optimized/gallery-03-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 3" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-04-1600.webp" data-srcset="/images/optimized/gallery-04-480.webp 480w, /images/optimized/gallery-04-960.webp 960w, /images/optimized/gallery-04-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 4" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-05-1600.webp" data-srcset="/images/optimized/gallery-05-480.webp 480w, /images/optimized/gallery-05-960.webp 960w, /images/optimized/gallery-05-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 5" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-06-1600.webp" data-srcset="/images/optimized/gallery-06-480.webp 480w, /images/optimized/gallery-06-960.webp 960w, /images/optimized/gallery-06-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 6" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-07-1600.webp" data-srcset="/images/optimized/gallery-07-480.webp 480w, /images/optimized/gallery-07-960.webp 960w, /images/optimized/gallery-07-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 7" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-08-1600.webp" data-srcset="/images/optimized/gallery-08-480.webp 480w, /images/optimized/gallery-08-960.webp 960w, /images/optimized/gallery-08-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 8" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-09-1600.webp" data-srcset="/images/optimized/gallery-09-480.webp 480w, /images/optimized/gallery-09-960.webp 960w, /images/optimized/gallery-09-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 9" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-10-1600.webp" data-srcset="/images/optimized/gallery-10-480.webp 480w, /images/optimized/gallery-10-960.webp 960w, /images/optimized/gallery-10-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 10" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-11-1600.webp" data-srcset="/images/optimized/gallery-11-480.webp 480w, /images/optimized/gallery-11-960.webp 960w, /images/optimized/gallery-11-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 11" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img data-src="/images/optimized/gallery-12-1600.webp" data-srcset="/images/optimized/gallery-12-480.webp 480w, /images/optimized/gallery-12-960.webp 960w, /images/optimized/gallery-12-1600.webp 1600w" sizes="(max-width: 1200px) 94vw, 1116px" alt="Wyróżnione wydarzenie 12" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+      </section>
+
+      <section class="poster-strip" aria-label="Plakaty nadchodzących wydarzeń">
+        <h2>Plakaty nadchodzących wydarzeń</h2>
+        <!-- Krok 3: plakaty 480 px (srcset) i loading="lazy". -->
+        <div class="poster-row">
+          <article class="poster-card"><img src="/images/optimized/gallery-01-480.webp" srcset="/images/optimized/gallery-01-480.webp 480w, /images/optimized/gallery-01-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-02-480.webp" srcset="/images/optimized/gallery-02-480.webp 480w, /images/optimized/gallery-02-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-03-480.webp" srcset="/images/optimized/gallery-03-480.webp 480w, /images/optimized/gallery-03-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-04-480.webp" srcset="/images/optimized/gallery-04-480.webp 480w, /images/optimized/gallery-04-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-05-480.webp" srcset="/images/optimized/gallery-05-480.webp 480w, /images/optimized/gallery-05-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-06-480.webp" srcset="/images/optimized/gallery-06-480.webp 480w, /images/optimized/gallery-06-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-07-480.webp" srcset="/images/optimized/gallery-07-480.webp 480w, /images/optimized/gallery-07-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-08-480.webp" srcset="/images/optimized/gallery-08-480.webp 480w, /images/optimized/gallery-08-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-09-480.webp" srcset="/images/optimized/gallery-09-480.webp 480w, /images/optimized/gallery-09-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-10-480.webp" srcset="/images/optimized/gallery-10-480.webp 480w, /images/optimized/gallery-10-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-11-480.webp" srcset="/images/optimized/gallery-11-480.webp 480w, /images/optimized/gallery-11-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-12-480.webp" srcset="/images/optimized/gallery-12-480.webp 480w, /images/optimized/gallery-12-960.webp 960w" sizes="(max-width: 720px) 60vw, 260px" loading="lazy" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+        </div>
+      </section>
+
+      <section aria-label="Galeria główna">
+        <div class="gallery-grid">
+          <!-- Krok 3: cała galeria jest pod pierwszym ekranem, więc wszystkie obrazy są lazy. -->
+          <figure class="gallery-item"><img src="/images/optimized/gallery-01-480.webp" srcset="/images/optimized/gallery-01-480.webp 480w, /images/optimized/gallery-01-960.webp 960w, /images/optimized/gallery-01-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 1" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>1</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-02-480.webp" srcset="/images/optimized/gallery-02-480.webp 480w, /images/optimized/gallery-02-960.webp 960w, /images/optimized/gallery-02-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 2" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>2</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-03-480.webp" srcset="/images/optimized/gallery-03-480.webp 480w, /images/optimized/gallery-03-960.webp 960w, /images/optimized/gallery-03-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 3" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>3</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-04-480.webp" srcset="/images/optimized/gallery-04-480.webp 480w, /images/optimized/gallery-04-960.webp 960w, /images/optimized/gallery-04-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 4" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>4</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-05-480.webp" srcset="/images/optimized/gallery-05-480.webp 480w, /images/optimized/gallery-05-960.webp 960w, /images/optimized/gallery-05-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 5" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>5</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-06-480.webp" srcset="/images/optimized/gallery-06-480.webp 480w, /images/optimized/gallery-06-960.webp 960w, /images/optimized/gallery-06-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 6" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>6</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-07-480.webp" srcset="/images/optimized/gallery-07-480.webp 480w, /images/optimized/gallery-07-960.webp 960w, /images/optimized/gallery-07-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 7" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>7</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-08-480.webp" srcset="/images/optimized/gallery-08-480.webp 480w, /images/optimized/gallery-08-960.webp 960w, /images/optimized/gallery-08-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 8" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>8</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-09-480.webp" srcset="/images/optimized/gallery-09-480.webp 480w, /images/optimized/gallery-09-960.webp 960w, /images/optimized/gallery-09-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 9" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>9</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-10-480.webp" srcset="/images/optimized/gallery-10-480.webp 480w, /images/optimized/gallery-10-960.webp 960w, /images/optimized/gallery-10-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 10" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>10</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-11-480.webp" srcset="/images/optimized/gallery-11-480.webp 480w, /images/optimized/gallery-11-960.webp 960w, /images/optimized/gallery-11-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 11" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>11</figcaption></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-12-480.webp" srcset="/images/optimized/gallery-12-480.webp 480w, /images/optimized/gallery-12-960.webp 960w, /images/optimized/gallery-12-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Galeria 12" width="1600" height="900" decoding="async" loading="lazy" /><figcaption>12</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="gallery-archive" aria-label="Archiwum — duplikat tych samych plików">
+        <h2>Archiwum (te same obrazy, ładowane leniwie)</h2>
+        <div class="gallery-grid">
+          <figure class="gallery-item"><img src="/images/optimized/gallery-01-480.webp" srcset="/images/optimized/gallery-01-480.webp 480w, /images/optimized/gallery-01-960.webp 960w, /images/optimized/gallery-01-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 1" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-02-480.webp" srcset="/images/optimized/gallery-02-480.webp 480w, /images/optimized/gallery-02-960.webp 960w, /images/optimized/gallery-02-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 2" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-03-480.webp" srcset="/images/optimized/gallery-03-480.webp 480w, /images/optimized/gallery-03-960.webp 960w, /images/optimized/gallery-03-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 3" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-04-480.webp" srcset="/images/optimized/gallery-04-480.webp 480w, /images/optimized/gallery-04-960.webp 960w, /images/optimized/gallery-04-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 4" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-05-480.webp" srcset="/images/optimized/gallery-05-480.webp 480w, /images/optimized/gallery-05-960.webp 960w, /images/optimized/gallery-05-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 5" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-06-480.webp" srcset="/images/optimized/gallery-06-480.webp 480w, /images/optimized/gallery-06-960.webp 960w, /images/optimized/gallery-06-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 6" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-07-480.webp" srcset="/images/optimized/gallery-07-480.webp 480w, /images/optimized/gallery-07-960.webp 960w, /images/optimized/gallery-07-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 7" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-08-480.webp" srcset="/images/optimized/gallery-08-480.webp 480w, /images/optimized/gallery-08-960.webp 960w, /images/optimized/gallery-08-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 8" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-09-480.webp" srcset="/images/optimized/gallery-09-480.webp 480w, /images/optimized/gallery-09-960.webp 960w, /images/optimized/gallery-09-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 9" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-10-480.webp" srcset="/images/optimized/gallery-10-480.webp 480w, /images/optimized/gallery-10-960.webp 960w, /images/optimized/gallery-10-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 10" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-11-480.webp" srcset="/images/optimized/gallery-11-480.webp 480w, /images/optimized/gallery-11-960.webp 960w, /images/optimized/gallery-11-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 11" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+          <figure class="gallery-item"><img src="/images/optimized/gallery-12-480.webp" srcset="/images/optimized/gallery-12-480.webp 480w, /images/optimized/gallery-12-960.webp 960w, /images/optimized/gallery-12-1600.webp 1600w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 45vw, 350px" alt="Archiwum 12" width="1600" height="900" decoding="async" loading="lazy" /></figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

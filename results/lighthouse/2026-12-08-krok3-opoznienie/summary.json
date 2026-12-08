@@ -1,0 +1,228 @@
+{
+  "url": "http://localhost:3001/gallery.html",
+  "date": "2026-12-08T09:27:09.794Z",
+  "runsPerConfig": 3,
+  "results": [
+    {
+      "formFactor": "desktop",
+      "view": "firstView",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "runs": [
+        {
+          "performanceScore": 92,
+          "ttfbMs": 810,
+          "fcpMs": 1189,
+          "lcpMs": 1449,
+          "tbtMs": 0,
+          "speedIndexMs": 1308,
+          "cls": 0,
+          "totalByteWeight": 647381,
+          "requests": 20,
+          "mainDocumentTransferSize": 4126
+        },
+        {
+          "performanceScore": 95,
+          "ttfbMs": 805,
+          "fcpMs": 628,
+          "lcpMs": 1516,
+          "tbtMs": 0,
+          "speedIndexMs": 1027,
+          "cls": 0,
+          "totalByteWeight": 647301,
+          "requests": 20,
+          "mainDocumentTransferSize": 4126
+        },
+        {
+          "performanceScore": 95,
+          "ttfbMs": 805,
+          "fcpMs": 633,
+          "lcpMs": 1407,
+          "tbtMs": 0,
+          "speedIndexMs": 1125,
+          "cls": 0,
+          "totalByteWeight": 647301,
+          "requests": 20,
+          "mainDocumentTransferSize": 4126
+        }
+      ],
+      "median": {
+        "performanceScore": 95,
+        "ttfbMs": 805,
+        "fcpMs": 633,
+        "lcpMs": 1449,
+        "tbtMs": 0,
+        "speedIndexMs": 1125,
+        "cls": 0,
+        "totalByteWeight": 647301,
+        "requests": 20,
+        "mainDocumentTransferSize": 4126
+      }
+    },
+    {
+      "formFactor": "desktop",
+      "view": "repeatView",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "runs": [
+        {
+          "performanceScore": 100,
+          "ttfbMs": 808,
+          "fcpMs": 170,
+          "lcpMs": 176,
+          "tbtMs": 0,
+          "speedIndexMs": 614,
+          "cls": 0,
+          "totalByteWeight": 662,
+          "requests": 19,
+          "mainDocumentTransferSize": 257
+        },
+        {
+          "performanceScore": 100,
+          "ttfbMs": 815,
+          "fcpMs": 170,
+          "lcpMs": 176,
+          "tbtMs": 0,
+          "speedIndexMs": 597,
+          "cls": 0,
+          "totalByteWeight": 662,
+          "requests": 19,
+          "mainDocumentTransferSize": 257
+        },
+        {
+          "performanceScore": 100,
+          "ttfbMs": 813,
+          "fcpMs": 184,
+          "lcpMs": 184,
+          "tbtMs": 0,
+          "speedIndexMs": 632,
+          "cls": 0,
+          "totalByteWeight": 662,
+          "requests": 19,
+          "mainDocumentTransferSize": 257
+        }
+      ],
+      "median": {
+        "performanceScore": 100,
+        "ttfbMs": 813,
+        "fcpMs": 170,
+        "lcpMs": 176,
+        "tbtMs": 0,
+        "speedIndexMs": 614,
+        "cls": 0,
+        "totalByteWeight": 662,
+        "requests": 19,
+        "mainDocumentTransferSize": 257
+      }
+    },
+    {
+      "formFactor": "mobile",
+      "view": "firstView",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "runs": [
+        {
+          "performanceScore": 80,
+          "ttfbMs": 808,
+          "fcpMs": 3330,
+          "lcpMs": 3978,
+          "tbtMs": 0,
+          "speedIndexMs": 3330,
+          "cls": 0,
+          "totalByteWeight": 1003193,
+          "requests": 27,
+          "mainDocumentTransferSize": 4126
+        },
+        {
+          "performanceScore": 89,
+          "ttfbMs": 804,
+          "fcpMs": 1097,
+          "lcpMs": 3794,
+          "tbtMs": 0,
+          "speedIndexMs": 2199,
+          "cls": 0,
+          "totalByteWeight": 1003112,
+          "requests": 27,
+          "mainDocumentTransferSize": 4126
+        },
+        {
+          "performanceScore": 92,
+          "ttfbMs": 810,
+          "fcpMs": 1065,
+          "lcpMs": 3348,
+          "tbtMs": 0,
+          "speedIndexMs": 2215,
+          "cls": 0,
+          "totalByteWeight": 1003104,
+          "requests": 27,
+          "mainDocumentTransferSize": 4126
+        }
+      ],
+      "median": {
+        "performanceScore": 89,
+        "ttfbMs": 808,
+        "fcpMs": 1097,
+        "lcpMs": 3794,
+        "tbtMs": 0,
+        "speedIndexMs": 2215,
+        "cls": 0,
+        "totalByteWeight": 1003112,
+        "requests": 27,
+        "mainDocumentTransferSize": 4126
+      }
+    },
+    {
+      "formFactor": "mobile",
+      "view": "repeatView",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "runs": [
+        {
+          "performanceScore": 100,
+          "ttfbMs": 803,
+          "fcpMs": 639,
+          "lcpMs": 657,
+          "tbtMs": 0,
+          "speedIndexMs": 1483,
+          "cls": 0,
+          "totalByteWeight": 667,
+          "requests": 25,
+          "mainDocumentTransferSize": 257
+        },
+        {
+          "performanceScore": 100,
+          "ttfbMs": 816,
+          "fcpMs": 601,
+          "lcpMs": 644,
+          "tbtMs": 0,
+          "speedIndexMs": 1528,
+          "cls": 0,
+          "totalByteWeight": 667,
+          "requests": 25,
+          "mainDocumentTransferSize": 257
+        },
+        {
+          "performanceScore": 100,
+          "ttfbMs": 813,
+          "fcpMs": 601,
+          "lcpMs": 642,
+          "tbtMs": 0,
+          "speedIndexMs": 1494,
+          "cls": 0,
+          "totalByteWeight": 667,
+          "requests": 25,
+          "mainDocumentTransferSize": 257
+        }
+      ],
+      "median": {
+        "performanceScore": 100,
+        "ttfbMs": 813,
+        "fcpMs": 601,
+        "lcpMs": 644,
+        "tbtMs": 0,
+        "speedIndexMs": 1494,
+        "cls": 0,
+        "totalByteWeight": 667,
+        "requests": 25,
+        "mainDocumentTransferSize": 257
+      }
+    }
+  ],
+  "lighthouseVersion": "12.8.2"
+}

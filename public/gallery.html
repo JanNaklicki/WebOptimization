@@ -44,9 +44,45 @@
     <main class="container page">
       <h1>Galeria z poprzednich edycji</h1>
       <p class="lead">
-        Krok optymalizacji 1: responsywne obrazy WebP 480/960/1600 px i lazy loading.
-        Pozostałe elementy baseline — opóźnienia serwera, synchroniczne XHR i ciężki JS — pozostają bez zmian.
+        Strona testowa pomiarów (~5 MB przy pierwszym wejściu): karuzela wyróżnionych wydarzeń
+        z obrazami 1600 px, galeria WebP 480/960/1600 px z lazy loading oraz elementy baseline —
+        opóźnienia serwera, synchroniczne XHR i ciężki JS.
       </p>
+
+      <section class="hero-carousel" aria-label="Wyróżnione wydarzenia" data-carousel>
+        <!-- Strona testowa: karuzela pobiera od razu wszystkie slajdy 1600 px (typowe zachowanie karuzel). -->
+          <figure class="hero-slide active" data-carousel-item><img src="/images/optimized/gallery-01-1600.webp" alt="Wyróżnione wydarzenie 1" width="1600" height="900" decoding="async" fetchpriority="high" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-02-1600.webp" alt="Wyróżnione wydarzenie 2" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-03-1600.webp" alt="Wyróżnione wydarzenie 3" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-04-1600.webp" alt="Wyróżnione wydarzenie 4" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-05-1600.webp" alt="Wyróżnione wydarzenie 5" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-06-1600.webp" alt="Wyróżnione wydarzenie 6" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-07-1600.webp" alt="Wyróżnione wydarzenie 7" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-08-1600.webp" alt="Wyróżnione wydarzenie 8" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-09-1600.webp" alt="Wyróżnione wydarzenie 9" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-10-1600.webp" alt="Wyróżnione wydarzenie 10" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Neon Nights Festival · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kraków</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-11-1600.webp" alt="Wyróżnione wydarzenie 11" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Jazz on the River · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Warszawa</figcaption></figure>
+          <figure class="hero-slide" data-carousel-item><img src="/images/optimized/gallery-12-1600.webp" alt="Wyróżnione wydarzenie 12" width="1600" height="900" decoding="async" /><figcaption><i class="fa-solid fa-star" aria-hidden="true"></i> Indie Stage Sessions · <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Wrocław</figcaption></figure>
+      </section>
+
+      <section class="poster-strip" aria-label="Plakaty nadchodzących wydarzeń">
+        <h2>Plakaty nadchodzących wydarzeń</h2>
+        <!-- Strona testowa: plakaty 960 px ładowane od razu (bez lazy). -->
+        <div class="poster-row">
+          <article class="poster-card"><img src="/images/optimized/gallery-01-960.webp" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-02-960.webp" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-03-960.webp" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-04-960.webp" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-05-960.webp" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-06-960.webp" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-07-960.webp" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-08-960.webp" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-09-960.webp" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-10-960.webp" alt="Plakat: Neon Nights Festival" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-11-14 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 189 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-11-960.webp" alt="Plakat: Jazz on the River" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-10-25 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 79 zł</p></article>
+          <article class="poster-card"><img src="/images/optimized/gallery-12-960.webp" alt="Plakat: Indie Stage Sessions" width="960" height="540" decoding="async" /><p><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-03 · <i class="fa-solid fa-ticket" aria-hidden="true"></i> 59 zł</p></article>
+        </div>
+      </section>
 
       <section aria-label="Galeria główna">
         <div class="gallery-grid">

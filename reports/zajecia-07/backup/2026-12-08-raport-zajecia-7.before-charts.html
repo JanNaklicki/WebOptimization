@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventHub — Raport zajęcia 7 (2026-12-08)</title>
+    <link rel="stylesheet" href="../theme/report.css" />
+  </head>
+  <body class="report">
+    <div class="report-shell">
+      <nav class="report-toolbar" aria-label="Narzędzia raportu">
+        <a href="../index.html">← Spis raportów</a>
+        <button type="button" onclick="window.print()">Drukuj / PDF</button>
+      </nav>
+
+      <header class="report-header">
+        <p class="report-header__brand">EventHub · Raport zaliczeniowy</p>
+        <h1 class="report-header__title">Zajęcia 7</h1>
+        <p class="report-header__subtitle">
+          Strona testowa ~5 MB i pomiary: lokalizacje, First View vs Repeat View, przeglądarki,
+          profile łącza
+        </p>
+      </header>
+
+      <dl class="report-meta">
+        <div>
+          <dt>Data przygotowania</dt>
+          <dd>2026-12-08</dd>
+        </div>
+        <div>
+          <dt>Zajęcia</dt>
+          <dd>7</dd>
+        </div>
+        <div>
+          <dt>Zespół</dt>
+          <dd>Jan Naklicki (294693), Kajetan Koński (273097)</dd>
+        </div>
+        <div>
+          <dt>Projekt</dt>
+          <dd>EventHub</dd>
+        </div>
+      </dl>
+
+      <section class="report-section" id="postep-od-zajec-5">
+        <h2>1. Postęp od zajęć 5</h2>
+        <p>
+          Po wdrożeniu kroku 1 (obrazy WebP) przygotowano stronę testową o wadze około 5 MB oraz
+          powtarzalne narzędzia pomiarowe. Wykonano pierwsze rzeczywiste pomiary aplikacji
+          w czterech wymiarach: lokalizacja testu, pierwsza wizyta vs wizyta z cache, przeglądarka
+          i profil łącza.
+        </p>
+        <ul class="checklist">
+          <li class="is-done">Strona <code>/gallery.html</code> doprowadzona do ~4,9 MB przy pierwszym wejściu.</li>
+          <li class="is-done">Skrypty pomiarowe: bramka wagi, macierz Playwright, seria Lighthouse.</li>
+          <li class="is-done">Pomiary lokalne: Chrome, Edge, Firefox, WebKit; 4 profile łącza; FV i RV; po 3 przebiegi.</li>
+          <li class="is-done">Publiczny URL przez Cloudflare Tunnel bez kompresji po drodze.</li>
+          <li class="is-done">WebPageTest z trzech lokalizacji (Mediolan, Ohio, Tokio) i trzech profili łącza (WiFi, 4G, 3G Fast).</li>
+        </ul>
+      </section>
+
+      <section class="report-section" id="strona-testowa">
+        <h2>2. Strona testowa ~5 MB</h2>
+        <p>
+          Przed zmianą <code>/gallery.html</code> pobierała przy pierwszym wejściu 3,96 MB
+          (37 żądań) — większość obrazów galerii jest ładowana leniwie. Aby uzyskać wagę
+          około 5 MB, dodano realistyczne elementy typowe dla portalu wydarzeń, nie cofając
+          optymalizacji z kroku 1.
+        </p>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Zawartość</th>
+              <th>Wpływ na wagę</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Karuzela „Wyróżnione wydarzenia”</td>
+              <td>12 slajdów WebP 1600×900, ładowane od razu (jak w typowych karuzelach); obsługiwana przez istniejący <code>carousel.js</code></td>
+              <td>ok. 2,9 MB</td>
+            </tr>
+            <tr>
+              <td>Pasek „Plakaty nadchodzących wydarzeń”</td>
+              <td>12 plakatów WebP 960×540 bez lazy loading</td>
+              <td>ok. 0,7 MB</td>
+            </tr>
+            <tr>
+              <td>Ikony Font Awesome</td>
+              <td>Ikony w podpisach (data, miejsce, cena) — pobranie fontów <code>fa-solid-900.woff2</code> i <code>fa-regular-400.woff2</code></td>
+              <td>ok. 0,2 MB</td>
+            </tr>
+            <tr>
+              <td>Galeria i archiwum z kroku 1</td>
+              <td>Bez zmian: <code>srcset</code>, <code>sizes</code>, <code>loading="lazy"</code></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Pomiar (Chromium, viewport 1350×940, pusty cache)</th>
+              <th>Waga (transferred)</th>
+              <th>Żądania</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>localhost:3001</td>
+              <td>4,89 MB (4 886 392 B)</td>
+              <td>53</td>
+            </tr>
+            <tr>
+              <td>Publiczny URL (Cloudflare Tunnel)</td>
+              <td>4,92 MB (4 915 461 B)</td>
+              <td>55</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note-muted">
+          Źródło: <code>npm run measure:weight</code> (suma CDP <code>encodedDataLength</code>, z nagłówkami).
+          Największe zasoby: telemetria JSON 787 kB, 12 slajdów po ~242 kB, font Font Awesome 157 kB, jQuery 84 kB.
+        </p>
+      </section>
+
+      <section class="report-section" id="metodyka">
+        <h2>3. Metodyka</h2>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Parametr</th>
+              <th>Wartość</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Badany stan</td>
+              <td>Baseline + krok 1 (obrazy WebP); kompresja, cache i <code>defer</code> bez zmian</td>
+            </tr>
+            <tr>
+              <td>Opóźnienia serwera</td>
+              <td>HTML 800 ms, API 1200 ms, obrazy 450 ms, CSS/JS 480 ms (wartości domyślne)</td>
+            </tr>
+            <tr>
+              <td>Nagłówki</td>
+              <td><code>Cache-Control: no-store, no-transform</code> — <code>no-transform</code> blokuje kompresję w tunelu Cloudflare (zweryfikowano: brak <code>Content-Encoding</code>)</td>
+            </tr>
+            <tr>
+              <td>Przeglądarki lokalnie</td>
+              <td>Google Chrome 158.0.8127.108, Microsoft Edge 158.0.4370.61, Firefox 159.0, WebKit 27.2 (Playwright 1.65.2)</td>
+            </tr>
+            <tr>
+              <td>Profile łącza</td>
+              <td>Cable 5/1 Mbps RTT 28 ms; 4G 9/9 Mbps RTT 170 ms; 3G Fast 1,6/0,768 Mbps RTT 150 ms (jak w WebPageTest)</td>
+            </tr>
+            <tr>
+              <td>First View / Repeat View</td>
+              <td>FV — nowy kontekst przeglądarki (pusty cache); RV — drugie wejście w tym samym kontekście</td>
+            </tr>
+            <tr>
+              <td>Przebiegi</td>
+              <td>3 na konfigurację, raportowana mediana (WebPageTest: 1 przebieg, patrz niżej)</td>
+            </tr>
+            <tr>
+              <td>WebPageTest</td>
+              <td>Catchpoint Instant Test (bez konta): Chrome 152, Desktop, region Europe / US / Asia, profil WiFi / 4G / 3G Fast; tylko First View, 1 przebieg</td>
+            </tr>
+            <tr>
+              <td>Lighthouse</td>
+              <td>12.8.2, Chrome headless; preset desktop oraz mobile (symulowane Slow 4G, CPU 4×)</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Źródła metryk</h3>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Metryka</th>
+              <th>Pomiar lokalny (Playwright)</th>
+              <th>Lighthouse</th>
+              <th>WebPageTest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TTFB</td>
+              <td>Navigation Timing <code>responseStart</code></td>
+              <td><code>server-response-time</code></td>
+              <td>First Byte</td>
+            </tr>
+            <tr>
+              <td>Page weight</td>
+              <td>CDP <code>encodedDataLength</code> (Chrome/Edge); Resource Timing <code>transferSize</code> (Firefox/WebKit)</td>
+              <td>Total byte weight</td>
+              <td>Bytes In</td>
+            </tr>
+            <tr>
+              <td>LCP</td>
+              <td>PerformanceObserver <code>largest-contentful-paint</code></td>
+              <td>LCP</td>
+              <td>LCP (Web Vitals)</td>
+            </tr>
+            <tr>
+              <td>TBT</td>
+              <td>— (tylko Lighthouse)</td>
+              <td>TBT</td>
+              <td>TBT (Lighthouse w WPT)</td>
+            </tr>
+            <tr>
+              <td>Request number</td>
+              <td>CDP <code>requestWillBeSent</code> / wpisy Resource Timing</td>
+              <td>Diagnostics → numRequests</td>
+              <td>Requests</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="callout callout-note">
+          <p>
+            Throttling sieci w Playwright działa tylko w przeglądarkach Chromium (Chrome, Edge).
+            Firefox i WebKit zmierzono bez throttlingu. Różnice wagi między przeglądarkami
+            (4,59–4,89 MB) wynikają częściowo z innego sposobu liczenia: Resource Timing nie
+            obejmuje nagłówków wszystkich odpowiedzi, a WebKit nie raportuje części zasobów
+            cross-origin.
+          </p>
+        </aside>
+      </section>
+
+      <section class="report-section" id="lokalizacje">
+        <h2>4. Wyniki — lokalizacje (WebPageTest)</h2>
+        <p>
+          WebPageTest (Catchpoint Instant Test) · Chrome 152 · Desktop · łącze WiFi
+          (240/120 Mbps, RTT 2 ms) · First View · 1 przebieg na lokalizację · 2026-12-08, 05:00–05:04 UTC.
+        </p>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Lokalizacja agenta</th>
+              <th>TTFB</th>
+              <th>Page weight</th>
+              <th>LCP</th>
+              <th>TBT</th>
+              <th>Requests</th>
+              <th>Speed Index</th>
+              <th>Document Complete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>W1</td>
+              <td>Mediolan (IT) — region Europe</td>
+              <td>1165 ms</td>
+              <td>4,81 MB</td>
+              <td>5324 ms</td>
+              <td>0 ms</td>
+              <td>50</td>
+              <td>7604 ms</td>
+              <td>6654 ms</td>
+            </tr>
+            <tr>
+              <td>W2</td>
+              <td>Columbus, Ohio (US) — region US</td>
+              <td>1250 ms</td>
+              <td>4,78 MB</td>
+              <td>5723 ms</td>
+              <td>0 ms</td>
+              <td>48</td>
+              <td>8025 ms</td>
+              <td>6983 ms</td>
+            </tr>
+            <tr>
+              <td>W3</td>
+              <td>Tokio (JP) — region Asia</td>
+              <td>1751 ms</td>
+              <td>4,79 MB</td>
+              <td>6543 ms</td>
+              <td>0 ms</td>
+              <td>49</td>
+              <td>8898 ms</td>
+              <td>8241 ms</td>
+            </tr>
+            <tr>
+              <td>Lokalnie</td>
+              <td>Chrome 158, localhost, bez throttlingu (mediana z 3)</td>
+              <td>806 ms</td>
+              <td>4,89 MB</td>
+              <td>4724 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>—</td>
+              <td>6353 ms</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Serwer działa lokalnie, a tunel łączy się z węzłem Cloudflare w Warszawie (waw03). TTFB rośnie z odległością: Mediolan
+          1165 ms, Ohio 1250 ms, Tokio 1751 ms. 800 ms z tego to sztuczne opóźnienie serwera,
+          więc czysty koszt sieci i tunelu to ok. 365 / 450 / 950 ms. Opóźnienie dokłada się
+          do każdego z ~50 żądań, dlatego LCP w Tokio jest o 1,2 s gorszy niż w Mediolanie,
+          a Document Complete o 1,6 s. Różnica Europa–USA jest mała, bo agent łączy się
+          z najbliższym węzłem Cloudflare, a dalej ruch idzie siecią szkieletową Cloudflare.
+        </p>
+        <aside class="callout callout-note">
+          <p>
+            Test bez logowania (Instant Test) nie pozwala wybrać przeglądarki, łącza Cable,
+            liczby przebiegów ani Repeat View — stąd 1 przebieg, profil WiFi i tylko First View.
+            Wyniki z jednego przebiegu traktujemy jako orientacyjne. Linki do wyników:
+            <code>results/wpt/links.txt</code>, dane: <code>results/wpt/wpt.json</code>.
+          </p>
+        </aside>
+      </section>
+
+      <section class="report-section" id="fv-rv">
+        <h2>5. First View vs Repeat View</h2>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Narzędzie / konfiguracja</th>
+              <th>Widok</th>
+              <th>TTFB</th>
+              <th>Page weight</th>
+              <th>LCP</th>
+              <th>TBT</th>
+              <th>Requests (z cache)</th>
+              <th>Load</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Playwright · Chrome · bez throttlingu</td>
+              <td>FV</td>
+              <td>806 ms</td>
+              <td>4,89 MB</td>
+              <td>4724 ms</td>
+              <td>—</td>
+              <td>54 (0)</td>
+              <td>6353 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · Chrome · bez throttlingu</td>
+              <td>RV</td>
+              <td>811 ms</td>
+              <td>4,55 MB</td>
+              <td>4552 ms</td>
+              <td>—</td>
+              <td>53 (6)</td>
+              <td>6359 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · Chrome · Cable</td>
+              <td>FV</td>
+              <td>814 ms</td>
+              <td>4,89 MB</td>
+              <td>6516 ms</td>
+              <td>—</td>
+              <td>54 (0)</td>
+              <td>11 488 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · Chrome · Cable</td>
+              <td>RV</td>
+              <td>813 ms</td>
+              <td>4,55 MB</td>
+              <td>5928 ms</td>
+              <td>—</td>
+              <td>53 (6)</td>
+              <td>11 045 ms</td>
+            </tr>
+            <tr>
+              <td>Lighthouse · desktop</td>
+              <td>FV</td>
+              <td>810 ms</td>
+              <td>4,89 MB</td>
+              <td>4388 ms</td>
+              <td>0 ms</td>
+              <td>54</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Lighthouse · desktop</td>
+              <td>RV</td>
+              <td>813 ms</td>
+              <td>4,55 MB</td>
+              <td>4397 ms</td>
+              <td>0 ms</td>
+              <td>53</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · W1 Mediolan · Chrome 152 · WiFi</td>
+              <td>FV</td>
+              <td>1165 ms</td>
+              <td>4,81 MB</td>
+              <td>5324 ms</td>
+              <td>0 ms</td>
+              <td>50</td>
+              <td>6654 ms</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · W1 Mediolan · Chrome 152 · WiFi</td>
+              <td>RV</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Wizyta powtórna oszczędza tylko 332 kB (−6,8%). Z cache pochodzi wyłącznie 6 zasobów
+          z CDN (Bootstrap CSS/JS, Font Awesome CSS i fonty, jQuery). Wszystkie zasoby własne
+          aplikacji mają <code>Cache-Control: no-store</code> i są pobierane ponownie. Czas
+          <em>Load</em> praktycznie się nie zmienia (6353 → 6359 ms), a LCP spada o 172 ms
+          (Cable: o 588 ms). WebPageTest w trybie bez konta nie wykonuje Repeat View, więc
+          porównanie FV/RV opiera się na pomiarach lokalnych i Lighthouse, które dają zgodny wynik
+          (−332 kB, 53 vs 54 żądania).
+        </p>
+      </section>
+
+      <section class="report-section" id="przegladarki">
+        <h2>6. Przeglądarki</h2>
+        <p>First View, mediana z 3 przebiegów (WebPageTest: 1 przebieg).</p>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Narzędzie</th>
+              <th>Przeglądarka</th>
+              <th>TTFB</th>
+              <th>Page weight</th>
+              <th>LCP</th>
+              <th>TBT</th>
+              <th>Requests</th>
+              <th>Load</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Playwright · bez throttlingu</td>
+              <td>Chrome 158</td>
+              <td>806 ms</td>
+              <td>4,89 MB</td>
+              <td>4724 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>6353 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · bez throttlingu</td>
+              <td>Edge 158</td>
+              <td>809 ms</td>
+              <td>4,89 MB</td>
+              <td>4752 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>6360 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · bez throttlingu</td>
+              <td>Firefox 159</td>
+              <td>823 ms</td>
+              <td>4,79 MB</td>
+              <td>4610 ms</td>
+              <td>—</td>
+              <td>52</td>
+              <td>4667 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · bez throttlingu</td>
+              <td>WebKit 27.2</td>
+              <td>809 ms</td>
+              <td>4,59 MB</td>
+              <td>4624 ms</td>
+              <td>—</td>
+              <td>52</td>
+              <td>8661 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · Cable</td>
+              <td>Chrome 158</td>
+              <td>814 ms</td>
+              <td>4,89 MB</td>
+              <td>6516 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>11 488 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright · Cable</td>
+              <td>Edge 158</td>
+              <td>815 ms</td>
+              <td>4,89 MB</td>
+              <td>6480 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>11 430 ms</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · W1 Mediolan · WiFi</td>
+              <td>Chrome 152</td>
+              <td>1165 ms</td>
+              <td>4,81 MB</td>
+              <td>5324 ms</td>
+              <td>0 ms</td>
+              <td>50</td>
+              <td>6654 ms</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · Instant Test</td>
+              <td>Firefox</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · Instant Test</td>
+              <td>Edge</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+              <td class="tbd">n/d</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Chrome i Edge (ten sam silnik Chromium) dają niemal identyczne wyniki — różnice
+          poniżej 1%. LCP we wszystkich przeglądarkach mieści się w przedziale 4,6–4,8 s, bo
+          wyznaczają go opóźnienia serwera i blokujące skrypty w <code>&lt;head&gt;</code>,
+          a nie silnik. Najbardziej różni się czas <em>Load</em>: Firefox 4,7 s, Chromium 6,4 s,
+          WebKit 8,7 s. Prawdopodobną przyczyną jest inna obsługa <code>loading="lazy"</code>
+          i kolejności pobierania obrazów. WebPageTest bez konta testuje wyłącznie Chrome,
+          dlatego Firefox i Edge w WebPageTest oznaczono jako n/d — porównanie przeglądarek opiera się
+          na pomiarach lokalnych.
+        </p>
+      </section>
+
+      <section class="report-section" id="lacza">
+        <h2>7. Profile łącza</h2>
+        <p>Chrome, First View, mediana z 3 przebiegów (Edge — wyniki zgodne w granicach 2%). WebPageTest: Mediolan, 1 przebieg; kolumna <em>Load</em> = Document Complete.</p>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Narzędzie</th>
+              <th>Łącze</th>
+              <th>TTFB</th>
+              <th>Page weight</th>
+              <th>LCP</th>
+              <th>TBT</th>
+              <th>Requests</th>
+              <th>Load</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Playwright</td>
+              <td>bez throttlingu</td>
+              <td>806 ms</td>
+              <td>4,89 MB</td>
+              <td>4724 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>6353 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright</td>
+              <td>Cable 5/1 Mbps, 28 ms</td>
+              <td>814 ms</td>
+              <td>4,89 MB</td>
+              <td>6516 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>11 488 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright</td>
+              <td>4G 9/9 Mbps, 170 ms</td>
+              <td>815 ms</td>
+              <td>4,89 MB</td>
+              <td>5468 ms</td>
+              <td>—</td>
+              <td>54</td>
+              <td>9006 ms</td>
+            </tr>
+            <tr>
+              <td>Playwright</td>
+              <td>3G Fast 1,6 Mbps, 150 ms</td>
+              <td>816 ms</td>
+              <td>4,92 MB</td>
+              <td>11 744 ms</td>
+              <td>—</td>
+              <td>56</td>
+              <td>26 161 ms</td>
+            </tr>
+            <tr>
+              <td>Lighthouse · mobile (sym. Slow 4G, CPU 4×)</td>
+              <td>1,6 Mbps, 150 ms</td>
+              <td>806 ms</td>
+              <td>4,76 MB</td>
+              <td>15 746 ms</td>
+              <td>0 ms</td>
+              <td>46</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · W1 Mediolan</td>
+              <td>WiFi 240/120 Mbps, 2 ms</td>
+              <td>1165 ms</td>
+              <td>4,81 MB</td>
+              <td>5324 ms</td>
+              <td>0 ms</td>
+              <td>50</td>
+              <td>6654 ms</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · W4 Mediolan</td>
+              <td>4G 9 Mbps, 170 ms</td>
+              <td>1712 ms</td>
+              <td>4,89 MB</td>
+              <td>6896 ms</td>
+              <td>0 ms</td>
+              <td>56</td>
+              <td>11 496 ms</td>
+            </tr>
+            <tr>
+              <td>WebPageTest · W5 Mediolan</td>
+              <td>3G Fast 1,6 Mbps, 150 ms</td>
+              <td>1681 ms</td>
+              <td>ok. 4 MB (niepełne)</td>
+              <td>13 372 ms</td>
+              <td>0 ms</td>
+              <td>49 (niepełne)</td>
+              <td>nie osiągnięto (limit 30 s)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Przy ~5 MB strona jest ograniczona przepustowością, a nie opóźnieniem. Profil 4G
+          (9 Mbps, RTT 170 ms) daje krótszy <em>Load</em> niż Cable (5 Mbps, RTT 28 ms) —
+          9,0 s wobec 11,5 s — mimo sześciokrotnie większego RTT. Na 3G Fast pełne załadowanie
+          trwa 26,2 s (4,1× dłużej niż bez throttlingu), a LCP 11,7 s.
+        </p>
+        <p>
+          WebPageTest potwierdza ten obraz na prawdziwej sieci: przy 4G Document Complete
+          rośnie z 6,7 s (WiFi) do 11,5 s, a LCP z 5,3 s do 6,9 s. Na 3G Fast LCP wynosi 13,4 s,
+          a test przerwał pomiar po limicie 30 s, zanim strona zdążyła się w pełni załadować —
+          zarejestrowano tylko ok. 4 MB i 49 żądań. Wartości WebPageTest są wyższe niż lokalne,
+          bo dochodzi realne RTT do agenta w Mediolanie i przez tunel.
+        </p>
+      </section>
+
+      <section class="report-section" id="lighthouse">
+        <h2>8. Lighthouse</h2>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Konfiguracja</th>
+              <th>Widok</th>
+              <th>Performance</th>
+              <th>TTFB</th>
+              <th>FCP</th>
+              <th>LCP</th>
+              <th>TBT</th>
+              <th>Speed Index</th>
+              <th>Waga</th>
+              <th>Requests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Desktop</td>
+              <td>FV</td>
+              <td>58</td>
+              <td>810 ms</td>
+              <td>4388 ms</td>
+              <td>4388 ms</td>
+              <td>0 ms</td>
+              <td>6210 ms</td>
+              <td>4,89 MB</td>
+              <td>54</td>
+            </tr>
+            <tr>
+              <td>Desktop</td>
+              <td>RV</td>
+              <td>58</td>
+              <td>813 ms</td>
+              <td>4397 ms</td>
+              <td>4397 ms</td>
+              <td>0 ms</td>
+              <td>6066 ms</td>
+              <td>4,55 MB</td>
+              <td>53</td>
+            </tr>
+            <tr>
+              <td>Mobile</td>
+              <td>FV</td>
+              <td>55</td>
+              <td>806 ms</td>
+              <td>13 381 ms</td>
+              <td>15 746 ms</td>
+              <td>0 ms</td>
+              <td>13 381 ms</td>
+              <td>4,76 MB</td>
+              <td>46</td>
+            </tr>
+            <tr>
+              <td>Mobile</td>
+              <td>RV</td>
+              <td>55</td>
+              <td>809 ms</td>
+              <td>13 326 ms</td>
+              <td>14 236 ms</td>
+              <td>0 ms</td>
+              <td>13 326 ms</td>
+              <td>4,42 MB</td>
+              <td>45</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="callout callout-note">
+          <p>
+            <strong>TBT = 0 ms mimo ciężkiego JS.</strong> TBT sumuje długie zadania dopiero
+            po FCP. Skrypt <code>heavy-main-thread.js</code> (1,5 s pętli) i synchroniczne XHR
+            telemetrii wykonują się w <code>&lt;head&gt;</code>, czyli przed pierwszym
+            renderem. Ich koszt przesuwa więc FCP i LCP, a nie TBT. Pomiar Long Tasks API
+            w Chrome pokazuje łącznie 2716 ms długich zadań (Cable: 4448 ms), wszystkie przed
+            FCP.
+          </p>
+        </aside>
+      </section>
+
+      <section class="report-section" id="analiza">
+        <h2>9. Wstępna analiza</h2>
+        <ol>
+          <li>
+            <strong>Cache prawie nie działa.</strong> Repeat View zmniejsza wagę tylko o 6,8%,
+            a czasu ładowania nie skraca. To główny argument za krokiem 3 (<code>Cache-Control</code>
+            dla zasobów statycznych).
+          </li>
+          <li>
+            <strong>Waga dominuje na wolnych łączach.</strong> Ok. 4,9 MB, z czego 787 kB
+            to nieskompresowany JSON telemetrii. Na 3G Fast daje to 26 s ładowania. Kompresja
+            (krok 2) najbardziej skróci przesył własnych zasobów tekstowych (JSON telemetrii, HTML, CSS, JS);
+            biblioteki z CDN są już skompresowane.
+          </li>
+          <li>
+            <strong>LCP wyznacza łańcuch blokujący, a nie obrazy.</strong> Bez throttlingu LCP
+            ≈ 4,4–4,7 s składa się z opóźnień HTML (800 ms), CSS/JS (480 ms), synchronicznego XHR
+            (1200 ms + 787 kB) i 1,5 s pracy CPU — zanim przeglądarka cokolwiek wyrenderuje.
+            Rozwiązaniem jest <code>defer</code> i usunięcie synchronicznego XHR.
+          </li>
+          <li>
+            <strong>Przeglądarki:</strong> Chromium (Chrome = Edge) zachowuje się powtarzalnie.
+            Firefox kończy <em>Load</em> najszybciej, WebKit najwolniej. LCP jest zbliżony
+            we wszystkich, bo zależy od serwera.
+          </li>
+          <li>
+            <strong>Lokalizacje:</strong> odległość od serwera wydłuża każde z ~50 żądań.
+            Względem Mediolanu: Ohio +85 ms TTFB i +0,4 s LCP, Tokio +586 ms TTFB, +1,2 s LCP
+            i +1,6 s Document Complete. CDN dla statycznych zasobów (poza zakresem kursu)
+            ograniczyłby ten efekt.
+          </li>
+        </ol>
+      </section>
+
+      <section class="report-section" id="postep">
+        <h2>10. Postęp prac</h2>
+        <ul class="checklist">
+          <li class="is-done">Krok 1 — obrazy WebP, <code>srcset</code>, lazy loading.</li>
+          <li class="is-done">Strona testowa ~5 MB i bramka <code>npm run measure:weight</code>.</li>
+          <li class="is-done">Pomiary lokalne (4 przeglądarki, 4 profile łącza, FV/RV) i Lighthouse.</li>
+          <li class="is-done">Publiczny URL (Cloudflare Tunnel) bez kompresji po drodze.</li>
+          <li class="is-done">WebPageTest: 3 lokalizacje i 3 profile łącza (First View).</li>
+          <li class="is-todo">WebPageTest z kontem: Repeat View, Firefox/Edge, 3 przebiegi — opcjonalnie.</li>
+          <li class="is-todo">Krok 2 — kompresja Gzip/Brotli.</li>
+          <li class="is-todo">Krok 3 — cache HTTP i <code>defer</code>.</li>
+        </ul>
+      </section>
+
+      <aside class="callout callout-portal" id="eportal">
+        <p><strong>Skrót do e-portalu</strong></p>
+        <p>
+          Stronę testową EventHub (<code>/gallery.html</code>) rozbudowano do ok. 4,9 MB
+          (karuzela 12 obrazów 1600 px, plakaty 960 px, ikony) i wykonano rzeczywiste pomiary
+          w Chrome, Edge, Firefox i WebKit, przy czterech profilach łącza oraz dla pierwszej
+          i powtórnej wizyty. Repeat View oszczędza tylko 6,8% danych, bo zasoby aplikacji
+          mają <code>no-store</code>. Na 3G Fast ładowanie trwa 26 s, a LCP (4,4–4,7 s bez
+          throttlingu) wyznaczają opóźnienia serwera i blokujące skrypty. WebPageTest z Mediolanu,
+          Ohio i Tokio pokazał wzrost LCP z 5,3 do 6,5 s wraz z odległością od serwera.
+        </p>
+      </aside>
+
+      <footer class="report-footer">
+        <p>EventHub · Optymalizacja wydajności WWW · <a href="../index.html">Spis raportów</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

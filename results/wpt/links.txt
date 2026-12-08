@@ -1,0 +1,8 @@
+# WebPageTest (Catchpoint Instant Test, bez logowania): 1 przebieg, tylko First View, Chrome v152, Desktop.
+# Tunel: https://apr-exhaust-rachel-commit.trycloudflare.com/gallery.html
+W1 europe-wifi   https://public.catchpoint.com/UI/Entry/WPTITP/AREs-D-E-B2AEhQajfVL4z1MAA-N
+W2 us-wifi       https://public.catchpoint.com/UI/Entry/WPTITP/AREu-D-E-B2AEhQgjfVL4z1MAA-N
+W3 asia-wifi     https://public.catchpoint.com/UI/Entry/WPTITP/AREv-D-E-B2AEhQhjfVL4z1MAA-N
+W4 europe-4g     https://public.catchpoint.com/UI/Entry/WPTITP/AREw-D-E-B2AEhQijfVL4z1MAA-N
+W5 europe-3gfast https://public.catchpoint.com/UI/Entry/WPTITP/AREy-D-E-B2AEhQkjfVL4z1MAA-N
+# W1b europe-wifi (powtórzenie) — nie wykonano: kolejka Instant Test przekroczyła limit czasu
