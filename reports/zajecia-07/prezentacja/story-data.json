@@ -1,0 +1,6409 @@
+{
+  "generatedAt": "2026-12-08T10:22:28.807Z",
+  "page": "/gallery.html",
+  "tunnel": {
+    "url": "https://apr-exhaust-rachel-commit.trycloudflare.com/gallery.html",
+    "edge": "Cloudflare waw03"
+  },
+  "sources": {
+    "local": "results/local/2026-12-08/matrix.json",
+    "lighthouse": "results/lighthouse/2026-12-08/",
+    "catchpoint": "results/wpt/catchpoint-raw.jsonl",
+    "instant": "results/wpt/wpt.json"
+  },
+  "headline": {
+    "bytes": 4886811,
+    "requests": 54,
+    "lcpMs": 4724,
+    "loadMs": 6353,
+    "ttfbMs": 806,
+    "lighthouseDesktop": {
+      "performanceScore": 58,
+      "ttfbMs": 810,
+      "fcpMs": 4388,
+      "lcpMs": 4388,
+      "tbtMs": 0,
+      "speedIndexMs": 6210,
+      "cls": 0,
+      "totalByteWeight": 4886355,
+      "requests": 54,
+      "mainDocumentTransferSize": 21017
+    },
+    "lighthouseMobile": {
+      "performanceScore": 55,
+      "ttfbMs": 806,
+      "fcpMs": 13381,
+      "lcpMs": 15746,
+      "tbtMs": 0,
+      "speedIndexMs": 13381,
+      "cls": 0,
+      "totalByteWeight": 4756488,
+      "requests": 46,
+      "mainDocumentTransferSize": 21017
+    }
+  },
+  "anatomy": [
+    {
+      "group": "karuzela",
+      "label": "Karuzela: 12 × WebP 1600 px",
+      "bytes": 2900466,
+      "count": 12
+    },
+    {
+      "group": "telemetria",
+      "label": "Telemetria JSON (sync XHR)",
+      "bytes": 786795,
+      "count": 1
+    },
+    {
+      "group": "plakaty",
+      "label": "Plakaty: 12 × WebP 960 px",
+      "bytes": 704900,
+      "count": 12
+    },
+    {
+      "group": "ikony",
+      "label": "Font Awesome (CSS + fonty)",
+      "bytes": 202798,
+      "count": 3
+    },
+    {
+      "group": "galeria",
+      "label": "Galeria: WebP 480 px (lazy)",
+      "bytes": 129684,
+      "count": 8
+    },
+    {
+      "group": "cdn",
+      "label": "jQuery + Bootstrap (CDN)",
+      "bytes": 129010,
+      "count": 3
+    },
+    {
+      "group": "html",
+      "label": "HTML",
+      "bytes": 21017,
+      "count": 1
+    },
+    {
+      "group": "wlasne",
+      "label": "Własne CSS + JS",
+      "bytes": 11703,
+      "count": 13
+    },
+    {
+      "group": "inne",
+      "label": "Inne",
+      "bytes": 422,
+      "count": 1
+    }
+  ],
+  "waterfall": {
+    "source": "Lighthouse 12.8.2, desktop, first view, run 1 (localhost)",
+    "requests": [
+      {
+        "url": "/gallery.html",
+        "name": "gallery.html",
+        "group": "html",
+        "type": "Document",
+        "startMs": 1,
+        "endMs": 814,
+        "bytes": 21017
+      },
+      {
+        "url": "/css/reset.css",
+        "name": "reset.css",
+        "group": "wlasne",
+        "type": "Stylesheet",
+        "startMs": 855,
+        "endMs": 1343,
+        "bytes": 576
+      },
+      {
+        "url": "/css/layout.css",
+        "name": "layout.css",
+        "group": "wlasne",
+        "type": "Stylesheet",
+        "startMs": 855,
+        "endMs": 1343,
+        "bytes": 1220
+      },
+      {
+        "url": "/css/components.css",
+        "name": "components.css",
+        "group": "wlasne",
+        "type": "Stylesheet",
+        "startMs": 855,
+        "endMs": 1343,
+        "bytes": 1804
+      },
+      {
+        "url": "/css/gallery.css",
+        "name": "gallery.css",
+        "group": "wlasne",
+        "type": "Stylesheet",
+        "startMs": 855,
+        "endMs": 1343,
+        "bytes": 2042
+      },
+      {
+        "url": "/css/extras-a.css",
+        "name": "extras-a.css",
+        "group": "wlasne",
+        "type": "Stylesheet",
+        "startMs": 856,
+        "endMs": 1343,
+        "bytes": 655
+      },
+      {
+        "url": "/css/extras-b.css",
+        "name": "extras-b.css",
+        "group": "wlasne",
+        "type": "Stylesheet",
+        "startMs": 856,
+        "endMs": 1344,
+        "bytes": 537
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+        "name": "bootstrap.min.css",
+        "group": "cdn",
+        "type": "Stylesheet",
+        "startMs": 856,
+        "endMs": 904,
+        "bytes": 23454
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
+        "name": "all.min.css",
+        "group": "ikony",
+        "type": "Stylesheet",
+        "startMs": 857,
+        "endMs": 895,
+        "bytes": 19514
+      },
+      {
+        "url": "https://code.jquery.com/jquery-3.7.1.js",
+        "name": "jquery-3.7.1.js",
+        "group": "cdn",
+        "type": "Script",
+        "startMs": 857,
+        "endMs": 963,
+        "bytes": 84021
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+        "name": "bootstrap.bundle.min.js",
+        "group": "cdn",
+        "type": "Script",
+        "startMs": 857,
+        "endMs": 906,
+        "bytes": 21535
+      },
+      {
+        "url": "/js/sync-telemetry.js",
+        "name": "sync-telemetry.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 858,
+        "endMs": 1828,
+        "bytes": 638
+      },
+      {
+        "url": "/js/heavy-main-thread.js",
+        "name": "heavy-main-thread.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 858,
+        "endMs": 1828,
+        "bytes": 673
+      },
+      {
+        "url": "/js/analytics-stub.js",
+        "name": "analytics-stub.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 858,
+        "endMs": 1828,
+        "bytes": 851
+      },
+      {
+        "url": "/js/legacy-widgets.js",
+        "name": "legacy-widgets.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 858,
+        "endMs": 1828,
+        "bytes": 465
+      },
+      {
+        "url": "/js/carousel.js",
+        "name": "carousel.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 858,
+        "endMs": 1828,
+        "bytes": 783
+      },
+      {
+        "url": "/js/modal.js",
+        "name": "modal.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 859,
+        "endMs": 1828,
+        "bytes": 767
+      },
+      {
+        "url": "/js/filters.js",
+        "name": "filters.js",
+        "group": "wlasne",
+        "type": "Script",
+        "startMs": 859,
+        "endMs": 2324,
+        "bytes": 692
+      },
+      {
+        "url": "/images/optimized/gallery-01-1600.webp",
+        "name": "gallery-01-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 859,
+        "endMs": 2293,
+        "bytes": 241877
+      },
+      {
+        "url": "/images/optimized/gallery-02-1600.webp",
+        "name": "gallery-02-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 1828,
+        "endMs": 2293,
+        "bytes": 241659
+      },
+      {
+        "url": "/images/optimized/gallery-03-1600.webp",
+        "name": "gallery-03-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 1829,
+        "endMs": 2293,
+        "bytes": 241811
+      },
+      {
+        "url": "/images/optimized/gallery-04-1600.webp",
+        "name": "gallery-04-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 3042,
+        "endMs": 3506,
+        "bytes": 242765
+      },
+      {
+        "url": "/images/optimized/gallery-05-1600.webp",
+        "name": "gallery-05-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 3042,
+        "endMs": 3506,
+        "bytes": 242753
+      },
+      {
+        "url": "/images/optimized/gallery-06-1600.webp",
+        "name": "gallery-06-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4547,
+        "endMs": 4999,
+        "bytes": 242745
+      },
+      {
+        "url": "/images/optimized/gallery-07-1600.webp",
+        "name": "gallery-07-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4547,
+        "endMs": 4999,
+        "bytes": 231695
+      },
+      {
+        "url": "/images/optimized/gallery-08-1600.webp",
+        "name": "gallery-08-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4547,
+        "endMs": 4999,
+        "bytes": 243417
+      },
+      {
+        "url": "/images/optimized/gallery-09-1600.webp",
+        "name": "gallery-09-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4547,
+        "endMs": 4999,
+        "bytes": 243541
+      },
+      {
+        "url": "/images/optimized/gallery-10-1600.webp",
+        "name": "gallery-10-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4547,
+        "endMs": 4999,
+        "bytes": 243649
+      },
+      {
+        "url": "/images/optimized/gallery-11-1600.webp",
+        "name": "gallery-11-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4548,
+        "endMs": 5000,
+        "bytes": 242545
+      },
+      {
+        "url": "/images/optimized/gallery-12-1600.webp",
+        "name": "gallery-12-1600.webp",
+        "group": "karuzela",
+        "type": "Image",
+        "startMs": 4580,
+        "endMs": 5452,
+        "bytes": 242009
+      },
+      {
+        "url": "/images/optimized/gallery-01-960.webp",
+        "name": "gallery-01-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 4999,
+        "endMs": 5451,
+        "bytes": 58748
+      },
+      {
+        "url": "/images/optimized/gallery-02-960.webp",
+        "name": "gallery-02-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 4999,
+        "endMs": 5451,
+        "bytes": 58872
+      },
+      {
+        "url": "/images/optimized/gallery-03-960.webp",
+        "name": "gallery-03-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5000,
+        "endMs": 5451,
+        "bytes": 58310
+      },
+      {
+        "url": "/images/optimized/gallery-04-960.webp",
+        "name": "gallery-04-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5000,
+        "endMs": 5451,
+        "bytes": 58582
+      },
+      {
+        "url": "/images/optimized/gallery-05-960.webp",
+        "name": "gallery-05-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5000,
+        "endMs": 5451,
+        "bytes": 58610
+      },
+      {
+        "url": "/images/optimized/gallery-06-960.webp",
+        "name": "gallery-06-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5451,
+        "endMs": 5905,
+        "bytes": 58456
+      },
+      {
+        "url": "/images/optimized/gallery-07-960.webp",
+        "name": "gallery-07-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5452,
+        "endMs": 5905,
+        "bytes": 58482
+      },
+      {
+        "url": "/images/optimized/gallery-08-960.webp",
+        "name": "gallery-08-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5452,
+        "endMs": 5905,
+        "bytes": 58828
+      },
+      {
+        "url": "/images/optimized/gallery-09-960.webp",
+        "name": "gallery-09-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5452,
+        "endMs": 5905,
+        "bytes": 59064
+      },
+      {
+        "url": "/images/optimized/gallery-10-960.webp",
+        "name": "gallery-10-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5452,
+        "endMs": 5905,
+        "bytes": 59096
+      },
+      {
+        "url": "/images/optimized/gallery-11-960.webp",
+        "name": "gallery-11-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5452,
+        "endMs": 5905,
+        "bytes": 59018
+      },
+      {
+        "url": "/images/optimized/gallery-12-960.webp",
+        "name": "gallery-12-960.webp",
+        "group": "plakaty",
+        "type": "Image",
+        "startMs": 5905,
+        "endMs": 6372,
+        "bytes": 58834
+      },
+      {
+        "url": "/images/optimized/gallery-01-480.webp",
+        "name": "gallery-01-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 859,
+        "endMs": 2293,
+        "bytes": 15892
+      },
+      {
+        "url": "/api/telemetry/bootstrap",
+        "name": "bootstrap",
+        "group": "telemetria",
+        "type": "XHR",
+        "startMs": 1830,
+        "endMs": 3041,
+        "bytes": 786795
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2",
+        "name": "fa-solid-900.woff2",
+        "group": "ikony",
+        "type": "Font",
+        "startMs": 4553,
+        "endMs": 4600,
+        "bytes": 157197
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-regular-400.woff2",
+        "name": "fa-regular-400.woff2",
+        "group": "ikony",
+        "type": "Font",
+        "startMs": 4553,
+        "endMs": 4603,
+        "bytes": 26087
+      },
+      {
+        "url": "/images/optimized/gallery-06-480.webp",
+        "name": "gallery-06-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 5905,
+        "endMs": 6372,
+        "bytes": 16342
+      },
+      {
+        "url": "/images/optimized/gallery-07-480.webp",
+        "name": "gallery-07-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 5905,
+        "endMs": 6372,
+        "bytes": 16030
+      },
+      {
+        "url": "/images/optimized/gallery-08-480.webp",
+        "name": "gallery-08-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 5905,
+        "endMs": 6372,
+        "bytes": 16340
+      },
+      {
+        "url": "/images/optimized/gallery-09-480.webp",
+        "name": "gallery-09-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 5905,
+        "endMs": 6372,
+        "bytes": 16096
+      },
+      {
+        "url": "/images/optimized/gallery-10-480.webp",
+        "name": "gallery-10-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 5905,
+        "endMs": 6372,
+        "bytes": 16230
+      },
+      {
+        "url": "/images/optimized/gallery-11-480.webp",
+        "name": "gallery-11-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 6372,
+        "endMs": 6826,
+        "bytes": 16458
+      },
+      {
+        "url": "/images/optimized/gallery-12-480.webp",
+        "name": "gallery-12-480.webp",
+        "group": "galeria",
+        "type": "Image",
+        "startMs": 6372,
+        "endMs": 6826,
+        "bytes": 16296
+      },
+      {
+        "url": "/favicon.ico",
+        "name": "favicon.ico",
+        "group": "inne",
+        "type": "Other",
+        "startMs": 6377,
+        "endMs": 6700,
+        "bytes": 422
+      }
+    ],
+    "longTasks": [
+      {
+        "name": "heavy-main-thread.js",
+        "startMs": 2885,
+        "durationMs": 1501
+      },
+      {
+        "name": "sync-telemetry.js",
+        "startMs": 1673,
+        "durationMs": 1212
+      }
+    ],
+    "fcpMs": 4738,
+    "lcpMs": 4738,
+    "loadMs": 6376,
+    "ttfbMs": 815
+  },
+  "locations": {
+    "catchpoint": [
+      {
+        "id": "C1",
+        "testId": 2948068,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:20:34 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 6382,
+          "lcpMs": 6382,
+          "cls": "0",
+          "ttfbMs": 1132,
+          "startRenderMs": 6400,
+          "speedIndexMs": 10715,
+          "tbtMs": 0,
+          "pageWeight": "5MB",
+          "docCompleteMs": 12088,
+          "totalTimeMs": 12470,
+          "requests": 56
+        },
+        "rv": {
+          "fcpMs": 6279,
+          "lcpMs": 6279,
+          "cls": "0",
+          "ttfbMs": 1038,
+          "startRenderMs": 6300,
+          "speedIndexMs": 10621,
+          "tbtMs": 0,
+          "pageWeight": "4MB",
+          "docCompleteMs": 11978,
+          "totalTimeMs": 12349,
+          "requests": 50
+        },
+        "medianRun": 1,
+        "fvMedian": {
+          "lcpMs": 6382,
+          "docCompleteMs": 12006,
+          "testCompleteMs": 12394,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 6379,
+          "docCompleteMs": 12221,
+          "testCompleteMs": 12595,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12088,
+            "lcpMs": 6382,
+            "testCompleteMs": 12470,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 11978,
+            "lcpMs": 6279,
+            "testCompleteMs": 12349,
+            "bytes": 4575476
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12006,
+            "lcpMs": 6382,
+            "testCompleteMs": 12350,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 11300,
+            "docCompleteMs": 27155,
+            "lcpMs": 11302,
+            "testCompleteMs": 27508,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 6200,
+            "docCompleteMs": 11972,
+            "lcpMs": 6229,
+            "testCompleteMs": 12394,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12221,
+            "lcpMs": 6379,
+            "testCompleteMs": 12595,
+            "bytes": 4575476
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "testId": 2948083,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948083/Details",
+        "location": "Dulles, Virginia, USA",
+        "city": "Dulles (USA)",
+        "distanceKm": 7198,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:26:08 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 7303,
+          "lcpMs": 7303,
+          "cls": "0",
+          "ttfbMs": 1363,
+          "startRenderMs": 7300,
+          "speedIndexMs": 11615,
+          "tbtMs": 0,
+          "pageWeight": "5MB",
+          "docCompleteMs": 13464,
+          "totalTimeMs": 13884,
+          "requests": 56
+        },
+        "rv": {
+          "fcpMs": 6963,
+          "lcpMs": 6963,
+          "cls": "0",
+          "ttfbMs": 1238,
+          "startRenderMs": 7000,
+          "speedIndexMs": 11249,
+          "tbtMs": 0,
+          "pageWeight": "4MB",
+          "docCompleteMs": 12860,
+          "totalTimeMs": 13415,
+          "requests": 50
+        },
+        "medianRun": 2,
+        "fvMedian": {
+          "lcpMs": 7303,
+          "docCompleteMs": 13464,
+          "testCompleteMs": 13884,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 6963,
+          "docCompleteMs": 12860,
+          "testCompleteMs": 13415,
+          "bytes": 4575469
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 7600,
+            "docCompleteMs": 13531,
+            "lcpMs": 7592,
+            "testCompleteMs": 14051,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6700,
+            "docCompleteMs": 11693,
+            "lcpMs": 6690,
+            "testCompleteMs": 12230,
+            "bytes": 4559380
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 7300,
+            "docCompleteMs": 13464,
+            "lcpMs": 7303,
+            "testCompleteMs": 13884,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 7000,
+            "docCompleteMs": 12860,
+            "lcpMs": 6963,
+            "testCompleteMs": 13415,
+            "bytes": 4575469
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 7100,
+            "docCompleteMs": 13253,
+            "lcpMs": 7125,
+            "testCompleteMs": 13738,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 7400,
+            "docCompleteMs": 13383,
+            "lcpMs": 7402,
+            "testCompleteMs": 13914,
+            "bytes": 4575470
+          }
+        ]
+      },
+      {
+        "id": "C3",
+        "testId": 2948095,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948095/Details",
+        "location": "Sao Paulo, Brazil",
+        "city": "São Paulo",
+        "distanceKm": 10660,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:31:35 EST",
+        "lighthousePerf": 55,
+        "fv": {
+          "fcpMs": 8429,
+          "lcpMs": 8429,
+          "ttfbMs": 1852,
+          "startRenderMs": 8400,
+          "speedIndexMs": 12700,
+          "tbtMs": 0,
+          "docCompleteMs": 14357,
+          "totalTimeMs": 15151,
+          "requests": 56,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 8012,
+          "lcpMs": 8012,
+          "ttfbMs": 1271,
+          "startRenderMs": 8000,
+          "speedIndexMs": 12290,
+          "tbtMs": 0,
+          "docCompleteMs": 13224,
+          "totalTimeMs": 14050,
+          "requests": 50,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 1,
+        "fvMedian": {
+          "lcpMs": 8397,
+          "docCompleteMs": 13629,
+          "testCompleteMs": 14171,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 8377,
+          "docCompleteMs": 13579,
+          "testCompleteMs": 14353,
+          "bytes": 4575325
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 8400,
+            "docCompleteMs": 14357,
+            "lcpMs": 8429,
+            "testCompleteMs": 15151,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 8000,
+            "docCompleteMs": 13224,
+            "lcpMs": 8012,
+            "testCompleteMs": 14050,
+            "bytes": 4575325
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 7100,
+            "docCompleteMs": 12984,
+            "lcpMs": 7113,
+            "testCompleteMs": 13608,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 8900,
+            "docCompleteMs": 13903,
+            "lcpMs": 8904,
+            "testCompleteMs": 14619,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 8400,
+            "docCompleteMs": 13629,
+            "lcpMs": 8397,
+            "testCompleteMs": 14171,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 8400,
+            "docCompleteMs": 13579,
+            "lcpMs": 8377,
+            "testCompleteMs": 14353,
+            "bytes": 4559380
+          }
+        ]
+      },
+      {
+        "id": "C4",
+        "testId": 2948154,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948154/Details",
+        "location": "Tokyo, Japan",
+        "city": "Tokio",
+        "distanceKm": 8578,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:37:28 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 7982,
+          "lcpMs": 7982,
+          "ttfbMs": 1263,
+          "startRenderMs": 8000,
+          "speedIndexMs": 12251,
+          "tbtMs": 0,
+          "docCompleteMs": 14029,
+          "totalTimeMs": 14598,
+          "requests": 56,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 9107,
+          "lcpMs": 9107,
+          "ttfbMs": 1908,
+          "startRenderMs": 9100,
+          "speedIndexMs": 13454,
+          "tbtMs": 0,
+          "docCompleteMs": 15047,
+          "totalTimeMs": 15799,
+          "requests": 50,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 3,
+        "fvMedian": {
+          "lcpMs": 7982,
+          "docCompleteMs": 14029,
+          "testCompleteMs": 14598,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 8218,
+          "docCompleteMs": 14196,
+          "testCompleteMs": 15031,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 8900,
+            "docCompleteMs": 14956,
+            "lcpMs": 8875,
+            "testCompleteMs": 15747,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 7800,
+            "docCompleteMs": 13751,
+            "lcpMs": 7810,
+            "testCompleteMs": 14571,
+            "bytes": 4575325
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 7400,
+            "docCompleteMs": 13295,
+            "lcpMs": 7408,
+            "testCompleteMs": 13842,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 8200,
+            "docCompleteMs": 14196,
+            "lcpMs": 8218,
+            "testCompleteMs": 15031,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 8000,
+            "docCompleteMs": 14029,
+            "lcpMs": 7982,
+            "testCompleteMs": 14598,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 9100,
+            "docCompleteMs": 15047,
+            "lcpMs": 9107,
+            "testCompleteMs": 15799,
+            "bytes": 4575476
+          }
+        ]
+      },
+      {
+        "id": "C5",
+        "testId": 2948177,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948177/Details",
+        "location": "Sydney, Australia",
+        "city": "Sydney",
+        "distanceKm": 15594,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:44:18 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 7941,
+          "lcpMs": 7941,
+          "ttfbMs": 1308,
+          "startRenderMs": 8000,
+          "speedIndexMs": 12284,
+          "tbtMs": 0,
+          "docCompleteMs": 13823,
+          "totalTimeMs": 14467,
+          "requests": 56,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 9172,
+          "lcpMs": 9172,
+          "ttfbMs": 2021,
+          "startRenderMs": 9200,
+          "speedIndexMs": 13515,
+          "tbtMs": 0,
+          "docCompleteMs": 14356,
+          "totalTimeMs": 15214,
+          "requests": 50,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 3,
+        "fvMedian": {
+          "lcpMs": 7941,
+          "docCompleteMs": 13871,
+          "testCompleteMs": 14467,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 9025,
+          "docCompleteMs": 14087,
+          "testCompleteMs": 14993,
+          "bytes": 4559406
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 9200,
+            "docCompleteMs": 14727,
+            "lcpMs": 9178,
+            "testCompleteMs": 15561,
+            "bytes": 4887687
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 9000,
+            "docCompleteMs": 14087,
+            "lcpMs": 9025,
+            "testCompleteMs": 14993,
+            "bytes": 4559406
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 7800,
+            "docCompleteMs": 13871,
+            "lcpMs": 7806,
+            "testCompleteMs": 14446,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 8200,
+            "docCompleteMs": 13259,
+            "lcpMs": 8240,
+            "testCompleteMs": 14123,
+            "bytes": 4559380
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 8000,
+            "docCompleteMs": 13823,
+            "lcpMs": 7941,
+            "testCompleteMs": 14467,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 9200,
+            "docCompleteMs": 14356,
+            "lcpMs": 9172,
+            "testCompleteMs": 15214,
+            "bytes": 4575476
+          }
+        ]
+      }
+    ],
+    "instant": [
+      {
+        "id": "W1",
+        "region": "Europe",
+        "agent": "Milan, Italy",
+        "connection": "WiFi (240/120 Mbps, 2 ms RTT)",
+        "runTimeUtc": "2026-12-08T05:00:58Z",
+        "ttfbMs": 1165,
+        "fcpMs": 5324,
+        "lcpMs": 5324,
+        "startRenderMs": 5300,
+        "speedIndexMs": 7604,
+        "tbtMs": 0,
+        "cls": 0,
+        "docCompleteMs": 6654,
+        "fullyLoadedMs": 7091,
+        "requests": 50,
+        "bytesIn": 4807749,
+        "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREs-D-E-B2AEhQajfVL4z1MAA-N",
+        "city": "Mediolan",
+        "distanceKm": 1144
+      },
+      {
+        "id": "W2",
+        "region": "US",
+        "agent": "Columbus, Ohio, USA",
+        "connection": "WiFi (240/120 Mbps, 2 ms RTT)",
+        "runTimeUtc": "2026-12-08T05:02:39Z",
+        "ttfbMs": 1250,
+        "fcpMs": 5723,
+        "lcpMs": 5723,
+        "startRenderMs": 5700,
+        "speedIndexMs": 8025,
+        "tbtMs": 0,
+        "cls": 0,
+        "docCompleteMs": 6983,
+        "fullyLoadedMs": 7560,
+        "requests": 48,
+        "bytesIn": 4775583,
+        "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREu-D-E-B2AEhQgjfVL4z1MAA-N",
+        "city": "Columbus (USA)",
+        "distanceKm": 7427
+      },
+      {
+        "id": "W3",
+        "region": "Asia",
+        "agent": "Tokyo, Japan",
+        "connection": "WiFi (240/120 Mbps, 2 ms RTT)",
+        "runTimeUtc": "2026-12-08T05:03:38Z",
+        "ttfbMs": 1751,
+        "fcpMs": 6543,
+        "lcpMs": 6543,
+        "startRenderMs": 6500,
+        "speedIndexMs": 8898,
+        "tbtMs": 0,
+        "cls": 0,
+        "docCompleteMs": 8241,
+        "fullyLoadedMs": 9003,
+        "requests": 49,
+        "bytesIn": 4791653,
+        "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREv-D-E-B2AEhQhjfVL4z1MAA-N",
+        "city": "Tokio",
+        "distanceKm": 8578
+      }
+    ]
+  },
+  "repeatView": {
+    "local": {
+      "fv": {
+        "ttfbMs": 806,
+        "fcpMs": 4724,
+        "lcpMs": 4724,
+        "domContentLoadedMs": 4562,
+        "loadMs": 6353,
+        "longTaskTbtMs": 0,
+        "longTaskTotalMs": 2716,
+        "bytes": 4886811,
+        "requests": 54,
+        "cachedRequests": 0,
+        "wallMs": 8867
+      },
+      "rv": {
+        "ttfbMs": 811,
+        "fcpMs": 4552,
+        "lcpMs": 4552,
+        "domContentLoadedMs": 4532,
+        "loadMs": 6359,
+        "longTaskTbtMs": 0,
+        "longTaskTotalMs": 2721,
+        "bytes": 4554565,
+        "requests": 53,
+        "cachedRequests": 6,
+        "wallMs": 8874
+      }
+    },
+    "catchpoint": {
+      "fv": {
+        "fcpMs": 6382,
+        "lcpMs": 6382,
+        "cls": "0",
+        "ttfbMs": 1132,
+        "startRenderMs": 6400,
+        "speedIndexMs": 10715,
+        "tbtMs": 0,
+        "pageWeight": "5MB",
+        "docCompleteMs": 12088,
+        "totalTimeMs": 12470,
+        "requests": 56
+      },
+      "rv": {
+        "fcpMs": 6279,
+        "lcpMs": 6279,
+        "cls": "0",
+        "ttfbMs": 1038,
+        "startRenderMs": 6300,
+        "speedIndexMs": 10621,
+        "tbtMs": 0,
+        "pageWeight": "4MB",
+        "docCompleteMs": 11978,
+        "totalTimeMs": 12349,
+        "requests": 50
+      },
+      "fvMedian": {
+        "lcpMs": 6382,
+        "docCompleteMs": 12006,
+        "testCompleteMs": 12394,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 6379,
+        "docCompleteMs": 12221,
+        "testCompleteMs": 12595,
+        "bytes": 4575476
+      }
+    },
+    "cachedCdn": [
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css",
+        "name": "bootstrap.min.css",
+        "group": "cdn",
+        "type": "Stylesheet",
+        "startMs": 856,
+        "endMs": 904,
+        "bytes": 23454
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
+        "name": "all.min.css",
+        "group": "ikony",
+        "type": "Stylesheet",
+        "startMs": 857,
+        "endMs": 895,
+        "bytes": 19514
+      },
+      {
+        "url": "https://code.jquery.com/jquery-3.7.1.js",
+        "name": "jquery-3.7.1.js",
+        "group": "cdn",
+        "type": "Script",
+        "startMs": 857,
+        "endMs": 963,
+        "bytes": 84021
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js",
+        "name": "bootstrap.bundle.min.js",
+        "group": "cdn",
+        "type": "Script",
+        "startMs": 857,
+        "endMs": 906,
+        "bytes": 21535
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2",
+        "name": "fa-solid-900.woff2",
+        "group": "ikony",
+        "type": "Font",
+        "startMs": 4553,
+        "endMs": 4600,
+        "bytes": 157197
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-regular-400.woff2",
+        "name": "fa-regular-400.woff2",
+        "group": "ikony",
+        "type": "Font",
+        "startMs": 4553,
+        "endMs": 4603,
+        "bytes": 26087
+      }
+    ]
+  },
+  "browsers": {
+    "local": [
+      {
+        "browser": "chrome",
+        "version": "158.0.8127.108",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 806,
+          "fcpMs": 4724,
+          "lcpMs": 4724,
+          "domContentLoadedMs": 4562,
+          "loadMs": 6353,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2716,
+          "bytes": 4886811,
+          "requests": 54,
+          "cachedRequests": 0,
+          "wallMs": 8867
+        },
+        "rv": {
+          "ttfbMs": 811,
+          "fcpMs": 4552,
+          "lcpMs": 4552,
+          "domContentLoadedMs": 4532,
+          "loadMs": 6359,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2721,
+          "bytes": 4554565,
+          "requests": 53,
+          "cachedRequests": 6,
+          "wallMs": 8874
+        }
+      },
+      {
+        "browser": "msedge",
+        "version": "158.0.4370.61",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 809,
+          "fcpMs": 4752,
+          "lcpMs": 4752,
+          "domContentLoadedMs": 4534,
+          "loadMs": 6360,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2724,
+          "bytes": 4886294,
+          "requests": 54,
+          "cachedRequests": 0,
+          "wallMs": 8880
+        },
+        "rv": {
+          "ttfbMs": 814,
+          "fcpMs": 4572,
+          "lcpMs": 4572,
+          "domContentLoadedMs": 4529,
+          "loadMs": 6386,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2717,
+          "bytes": 4554565,
+          "requests": 53,
+          "cachedRequests": 6,
+          "wallMs": 8906
+        }
+      },
+      {
+        "browser": "firefox",
+        "version": "159.0",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 823,
+          "fcpMs": 4610,
+          "lcpMs": 4610,
+          "domContentLoadedMs": 4593,
+          "loadMs": 4667,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 4792621,
+          "requests": 52,
+          "cachedRequests": 0,
+          "wallMs": 7188
+        },
+        "rv": {
+          "ttfbMs": 806,
+          "fcpMs": 4555,
+          "lcpMs": 5014,
+          "domContentLoadedMs": 4549,
+          "loadMs": 6840,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 4630673,
+          "requests": 50,
+          "cachedRequests": 3,
+          "wallMs": 9353
+        }
+      },
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 809,
+          "fcpMs": 4554,
+          "lcpMs": 4624,
+          "domContentLoadedMs": 4534,
+          "loadMs": 8661,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 4593112,
+          "requests": 52,
+          "cachedRequests": 8,
+          "wallMs": 11183
+        },
+        "rv": {
+          "ttfbMs": 806,
+          "fcpMs": 4532,
+          "lcpMs": 4576,
+          "domContentLoadedMs": 4519,
+          "loadMs": 8662,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 4575478,
+          "requests": 52,
+          "cachedRequests": 9,
+          "wallMs": 11180
+        }
+      }
+    ],
+    "catchpoint": [
+      {
+        "id": "C1",
+        "testId": 2948068,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:20:34 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 6382,
+          "lcpMs": 6382,
+          "cls": "0",
+          "ttfbMs": 1132,
+          "startRenderMs": 6400,
+          "speedIndexMs": 10715,
+          "tbtMs": 0,
+          "pageWeight": "5MB",
+          "docCompleteMs": 12088,
+          "totalTimeMs": 12470,
+          "requests": 56
+        },
+        "rv": {
+          "fcpMs": 6279,
+          "lcpMs": 6279,
+          "cls": "0",
+          "ttfbMs": 1038,
+          "startRenderMs": 6300,
+          "speedIndexMs": 10621,
+          "tbtMs": 0,
+          "pageWeight": "4MB",
+          "docCompleteMs": 11978,
+          "totalTimeMs": 12349,
+          "requests": 50
+        },
+        "medianRun": 1,
+        "fvMedian": {
+          "lcpMs": 6382,
+          "docCompleteMs": 12006,
+          "testCompleteMs": 12394,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 6379,
+          "docCompleteMs": 12221,
+          "testCompleteMs": 12595,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12088,
+            "lcpMs": 6382,
+            "testCompleteMs": 12470,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 11978,
+            "lcpMs": 6279,
+            "testCompleteMs": 12349,
+            "bytes": 4575476
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12006,
+            "lcpMs": 6382,
+            "testCompleteMs": 12350,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 11300,
+            "docCompleteMs": 27155,
+            "lcpMs": 11302,
+            "testCompleteMs": 27508,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 6200,
+            "docCompleteMs": 11972,
+            "lcpMs": 6229,
+            "testCompleteMs": 12394,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12221,
+            "lcpMs": 6379,
+            "testCompleteMs": 12595,
+            "bytes": 4575476
+          }
+        ]
+      },
+      {
+        "id": "C6",
+        "testId": 2948200,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948200/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Edge v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:51:11 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 6336,
+          "lcpMs": 6336,
+          "ttfbMs": 1034,
+          "startRenderMs": 6300,
+          "speedIndexMs": 10345,
+          "tbtMs": 0,
+          "docCompleteMs": 11139,
+          "totalTimeMs": 11513,
+          "requests": 57,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 6539,
+          "lcpMs": 6539,
+          "ttfbMs": 1230,
+          "startRenderMs": 6500,
+          "speedIndexMs": 10604,
+          "tbtMs": 0,
+          "docCompleteMs": 12419,
+          "totalTimeMs": 14575,
+          "requests": 52,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 3,
+        "fvMedian": {
+          "lcpMs": 6336,
+          "docCompleteMs": 11139,
+          "testCompleteMs": 12298,
+          "bytes": 5003910
+        },
+        "rvMedian": {
+          "lcpMs": 6534,
+          "docCompleteMs": 12419,
+          "testCompleteMs": 14514,
+          "bytes": 4560352
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 7000,
+            "docCompleteMs": 12467,
+            "lcpMs": 6984,
+            "testCompleteMs": 12848,
+            "bytes": 5036076
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 11110,
+            "lcpMs": 6355,
+            "testCompleteMs": 12788,
+            "bytes": 4543310
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 11076,
+            "lcpMs": 6321,
+            "testCompleteMs": 12298,
+            "bytes": 5003759
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 6500,
+            "docCompleteMs": 12449,
+            "lcpMs": 6534,
+            "testCompleteMs": 14514,
+            "bytes": 4576412
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 11139,
+            "lcpMs": 6336,
+            "testCompleteMs": 11513,
+            "bytes": 5003910
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 6500,
+            "docCompleteMs": 12419,
+            "lcpMs": 6539,
+            "testCompleteMs": 14575,
+            "bytes": 4560352
+          }
+        ]
+      },
+      {
+        "id": "C7",
+        "testId": 2948215,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948215/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Brave v158",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:56:24 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 6335,
+          "lcpMs": 6335,
+          "ttfbMs": 1095,
+          "startRenderMs": 6300,
+          "speedIndexMs": 10534,
+          "tbtMs": 0,
+          "docCompleteMs": 12366,
+          "totalTimeMs": 12750,
+          "requests": 57,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 6498,
+          "lcpMs": 6498,
+          "ttfbMs": 1094,
+          "startRenderMs": 6500,
+          "speedIndexMs": 10677,
+          "tbtMs": 0,
+          "docCompleteMs": 12406,
+          "totalTimeMs": 12944,
+          "requests": 50,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 2,
+        "fvMedian": {
+          "lcpMs": 6359,
+          "docCompleteMs": 12192,
+          "testCompleteMs": 12577,
+          "bytes": 4903851
+        },
+        "rvMedian": {
+          "lcpMs": 6498,
+          "docCompleteMs": 12406,
+          "testCompleteMs": 12944,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 6600,
+            "docCompleteMs": 12192,
+            "lcpMs": 6546,
+            "testCompleteMs": 12577,
+            "bytes": 4903858
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 11126,
+            "lcpMs": 6406,
+            "testCompleteMs": 11531,
+            "bytes": 4543310
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 12366,
+            "lcpMs": 6335,
+            "testCompleteMs": 12750,
+            "bytes": 4903851
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 6500,
+            "docCompleteMs": 12406,
+            "lcpMs": 6498,
+            "testCompleteMs": 12944,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 11199,
+            "lcpMs": 6359,
+            "testCompleteMs": 11536,
+            "bytes": 4871692
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 6600,
+            "docCompleteMs": 12487,
+            "lcpMs": 6573,
+            "testCompleteMs": 13016,
+            "bytes": 4575476
+          }
+        ]
+      }
+    ]
+  },
+  "connections": {
+    "local": [
+      {
+        "browser": "chrome",
+        "version": "158.0.8127.108",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 806,
+          "fcpMs": 4724,
+          "lcpMs": 4724,
+          "domContentLoadedMs": 4562,
+          "loadMs": 6353,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2716,
+          "bytes": 4886811,
+          "requests": 54,
+          "cachedRequests": 0,
+          "wallMs": 8867
+        },
+        "rv": {
+          "ttfbMs": 811,
+          "fcpMs": 4552,
+          "lcpMs": 4552,
+          "domContentLoadedMs": 4532,
+          "loadMs": 6359,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2721,
+          "bytes": 4554565,
+          "requests": 53,
+          "cachedRequests": 6,
+          "wallMs": 8874
+        }
+      },
+      {
+        "browser": "chrome",
+        "version": "158.0.8127.108",
+        "profile": "cable",
+        "profileLabel": "Cable (5/1 Mbps, 28 ms)",
+        "fv": {
+          "ttfbMs": 814,
+          "fcpMs": 6516,
+          "lcpMs": 6516,
+          "domContentLoadedMs": 6310,
+          "loadMs": 11488,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 4448,
+          "bytes": 4886814,
+          "requests": 54,
+          "cachedRequests": 0,
+          "wallMs": 13993
+        },
+        "rv": {
+          "ttfbMs": 813,
+          "fcpMs": 5928,
+          "lcpMs": 5928,
+          "domContentLoadedMs": 5890,
+          "loadMs": 11045,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 4516,
+          "bytes": 4554565,
+          "requests": 53,
+          "cachedRequests": 6,
+          "wallMs": 13561
+        }
+      },
+      {
+        "browser": "chrome",
+        "version": "158.0.8127.108",
+        "profile": "4g",
+        "profileLabel": "4G (9/9 Mbps, 170 ms)",
+        "fv": {
+          "ttfbMs": 815,
+          "fcpMs": 5468,
+          "lcpMs": 5468,
+          "domContentLoadedMs": 5279,
+          "loadMs": 9006,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 3432,
+          "bytes": 4886801,
+          "requests": 54,
+          "cachedRequests": 0,
+          "wallMs": 11523
+        },
+        "rv": {
+          "ttfbMs": 802,
+          "fcpMs": 5292,
+          "lcpMs": 5292,
+          "domContentLoadedMs": 5260,
+          "loadMs": 8719,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 3426,
+          "bytes": 4554565,
+          "requests": 53,
+          "cachedRequests": 6,
+          "wallMs": 11230
+        }
+      },
+      {
+        "browser": "chrome",
+        "version": "158.0.8127.108",
+        "profile": "3gfast",
+        "profileLabel": "3G Fast (1.6/0.768 Mbps, 150 ms)",
+        "fv": {
+          "ttfbMs": 816,
+          "fcpMs": 11744,
+          "lcpMs": 11744,
+          "domContentLoadedMs": 11546,
+          "loadMs": 26161,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 9649,
+          "bytes": 4918949,
+          "requests": 56,
+          "cachedRequests": 0,
+          "wallMs": 28671
+        },
+        "rv": {
+          "ttfbMs": 815,
+          "fcpMs": 11588,
+          "lcpMs": 11588,
+          "domContentLoadedMs": 11547,
+          "loadMs": 25263,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 9678,
+          "bytes": 4587203,
+          "requests": 55,
+          "cachedRequests": 6,
+          "wallMs": 27776
+        }
+      }
+    ],
+    "catchpoint": [
+      {
+        "id": "C1",
+        "testId": 2948068,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "Cable (5/1 Mbps 28ms RTT)",
+        "runTime": "Dec 08, 2026 00:20:34 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 6382,
+          "lcpMs": 6382,
+          "cls": "0",
+          "ttfbMs": 1132,
+          "startRenderMs": 6400,
+          "speedIndexMs": 10715,
+          "tbtMs": 0,
+          "pageWeight": "5MB",
+          "docCompleteMs": 12088,
+          "totalTimeMs": 12470,
+          "requests": 56
+        },
+        "rv": {
+          "fcpMs": 6279,
+          "lcpMs": 6279,
+          "cls": "0",
+          "ttfbMs": 1038,
+          "startRenderMs": 6300,
+          "speedIndexMs": 10621,
+          "tbtMs": 0,
+          "pageWeight": "4MB",
+          "docCompleteMs": 11978,
+          "totalTimeMs": 12349,
+          "requests": 50
+        },
+        "medianRun": 1,
+        "fvMedian": {
+          "lcpMs": 6382,
+          "docCompleteMs": 12006,
+          "testCompleteMs": 12394,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 6379,
+          "docCompleteMs": 12221,
+          "testCompleteMs": 12595,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12088,
+            "lcpMs": 6382,
+            "testCompleteMs": 12470,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6300,
+            "docCompleteMs": 11978,
+            "lcpMs": 6279,
+            "testCompleteMs": 12349,
+            "bytes": 4575476
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12006,
+            "lcpMs": 6382,
+            "testCompleteMs": 12350,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 11300,
+            "docCompleteMs": 27155,
+            "lcpMs": 11302,
+            "testCompleteMs": 27508,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 6200,
+            "docCompleteMs": 11972,
+            "lcpMs": 6229,
+            "testCompleteMs": 12394,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 12221,
+            "lcpMs": 6379,
+            "testCompleteMs": 12595,
+            "bytes": 4575476
+          }
+        ]
+      },
+      {
+        "id": "C8",
+        "testId": 2948237,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948237/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "4G (9 Mbps, 170ms RTT)",
+        "runTime": "Dec 08, 2026 01:01:53 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 6679,
+          "lcpMs": 6679,
+          "ttfbMs": 1575,
+          "startRenderMs": 6700,
+          "speedIndexMs": 8928,
+          "tbtMs": 0,
+          "docCompleteMs": 10347,
+          "totalTimeMs": 10827,
+          "requests": 56,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 6492,
+          "lcpMs": 6492,
+          "ttfbMs": 1570,
+          "startRenderMs": 6500,
+          "speedIndexMs": 8745,
+          "tbtMs": 0,
+          "docCompleteMs": 10173,
+          "totalTimeMs": 10643,
+          "requests": 50,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 3,
+        "fvMedian": {
+          "lcpMs": 6679,
+          "docCompleteMs": 10352,
+          "testCompleteMs": 10848,
+          "bytes": 4903783
+        },
+        "rvMedian": {
+          "lcpMs": 6492,
+          "docCompleteMs": 10220,
+          "testCompleteMs": 10767,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 6800,
+            "docCompleteMs": 10423,
+            "lcpMs": 6779,
+            "testCompleteMs": 10928,
+            "bytes": 4903783
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 6400,
+            "docCompleteMs": 11157,
+            "lcpMs": 6456,
+            "testCompleteMs": 11974,
+            "bytes": 4559416
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 6600,
+            "docCompleteMs": 10352,
+            "lcpMs": 6653,
+            "testCompleteMs": 10848,
+            "bytes": 4903783
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 6500,
+            "docCompleteMs": 10220,
+            "lcpMs": 6525,
+            "testCompleteMs": 10767,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 6700,
+            "docCompleteMs": 10347,
+            "lcpMs": 6679,
+            "testCompleteMs": 10827,
+            "bytes": 4903783
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 6500,
+            "docCompleteMs": 10173,
+            "lcpMs": 6492,
+            "testCompleteMs": 10643,
+            "bytes": 4575476
+          }
+        ]
+      },
+      {
+        "id": "C9",
+        "testId": 2948260,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948260/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Chrome v152",
+        "device": "Desktop",
+        "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+        "runTime": "Dec 08, 2026 01:06:44 EST",
+        "lighthousePerf": 56,
+        "fv": {
+          "fcpMs": 13315,
+          "lcpMs": 13315,
+          "ttfbMs": 1601,
+          "startRenderMs": 13300,
+          "speedIndexMs": 22373,
+          "tbtMs": 0,
+          "docCompleteMs": null,
+          "totalTimeMs": 29910,
+          "requests": 55,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 12235,
+          "lcpMs": 12235,
+          "ttfbMs": 1651,
+          "startRenderMs": 12200,
+          "speedIndexMs": 21276,
+          "tbtMs": 0,
+          "docCompleteMs": 29108,
+          "totalTimeMs": 29671,
+          "requests": 50,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 3,
+        "fvMedian": {
+          "lcpMs": null,
+          "docCompleteMs": null,
+          "testCompleteMs": null,
+          "bytes": null
+        },
+        "rvMedian": {
+          "lcpMs": 12020,
+          "docCompleteMs": 28137,
+          "testCompleteMs": 28742,
+          "bytes": 4575476
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 11800,
+            "docCompleteMs": 27165,
+            "lcpMs": 11804,
+            "testCompleteMs": 27812,
+            "bytes": 4575476
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 12200,
+            "docCompleteMs": 29108,
+            "lcpMs": 12235,
+            "testCompleteMs": 29671,
+            "bytes": 4575476
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "testId": 2948304,
+        "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948304/Details",
+        "location": "Frankfurt, Germany",
+        "city": "Frankfurt",
+        "distanceKm": 890,
+        "browser": "Chrome v152",
+        "device": "Motorola G Power",
+        "connection": "4G (9 Mbps, 170ms RTT)",
+        "runTime": "Dec 08, 2026 01:17:39 EST",
+        "lighthousePerf": 55,
+        "fv": {
+          "fcpMs": 7240,
+          "lcpMs": 7240,
+          "ttfbMs": 1578,
+          "startRenderMs": 7300,
+          "speedIndexMs": 9063,
+          "tbtMs": 0,
+          "docCompleteMs": 10574,
+          "totalTimeMs": 11140,
+          "requests": 46,
+          "pageWeight": "5MB"
+        },
+        "rv": {
+          "fcpMs": 7007,
+          "lcpMs": 7131,
+          "ttfbMs": 1678,
+          "startRenderMs": 7000,
+          "speedIndexMs": 8937,
+          "tbtMs": 41,
+          "docCompleteMs": 10554,
+          "totalTimeMs": 11035,
+          "requests": 40,
+          "pageWeight": "4MB"
+        },
+        "medianRun": 3,
+        "fvMedian": {
+          "lcpMs": 7274,
+          "docCompleteMs": 10682,
+          "testCompleteMs": 11224,
+          "bytes": 4743821
+        },
+        "rvMedian": {
+          "lcpMs": 7098,
+          "docCompleteMs": 10449,
+          "testCompleteMs": 10934,
+          "bytes": 4415514
+        },
+        "runs": [
+          {
+            "run": 1,
+            "view": "FV",
+            "startRenderMs": 7500,
+            "docCompleteMs": 10908,
+            "lcpMs": 7502,
+            "testCompleteMs": 11419,
+            "bytes": 4743814
+          },
+          {
+            "run": 1,
+            "view": "RV",
+            "startRenderMs": 7100,
+            "docCompleteMs": 10449,
+            "lcpMs": 7068,
+            "testCompleteMs": 10934,
+            "bytes": 4415514
+          },
+          {
+            "run": 2,
+            "view": "FV",
+            "startRenderMs": 7300,
+            "docCompleteMs": 10682,
+            "lcpMs": 7274,
+            "testCompleteMs": 11224,
+            "bytes": 4743821
+          },
+          {
+            "run": 2,
+            "view": "RV",
+            "startRenderMs": 7000,
+            "docCompleteMs": 10226,
+            "lcpMs": 7098,
+            "testCompleteMs": 10732,
+            "bytes": 4415514
+          },
+          {
+            "run": 3,
+            "view": "FV",
+            "startRenderMs": 7300,
+            "docCompleteMs": 10574,
+            "lcpMs": 7240,
+            "testCompleteMs": 11140,
+            "bytes": 4743821
+          },
+          {
+            "run": 3,
+            "view": "RV",
+            "startRenderMs": 7000,
+            "docCompleteMs": 10554,
+            "lcpMs": 7131,
+            "testCompleteMs": 11035,
+            "bytes": 4415514
+          }
+        ]
+      }
+    ],
+    "instant": [
+      {
+        "id": "W1",
+        "region": "Europe",
+        "agent": "Milan, Italy",
+        "connection": "WiFi (240/120 Mbps, 2 ms RTT)",
+        "runTimeUtc": "2026-12-08T05:00:58Z",
+        "ttfbMs": 1165,
+        "fcpMs": 5324,
+        "lcpMs": 5324,
+        "startRenderMs": 5300,
+        "speedIndexMs": 7604,
+        "tbtMs": 0,
+        "cls": 0,
+        "docCompleteMs": 6654,
+        "fullyLoadedMs": 7091,
+        "requests": 50,
+        "bytesIn": 4807749,
+        "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREs-D-E-B2AEhQajfVL4z1MAA-N"
+      },
+      {
+        "id": "W4",
+        "region": "Europe",
+        "agent": "Milan, Italy",
+        "connection": "4G (9 Mbps, 170 ms RTT)",
+        "runTimeUtc": "2026-12-08T05:04:36Z",
+        "ttfbMs": 1712,
+        "fcpMs": 6896,
+        "lcpMs": 6896,
+        "startRenderMs": 6900,
+        "speedIndexMs": 11486,
+        "tbtMs": 0,
+        "cls": 0,
+        "docCompleteMs": 11496,
+        "fullyLoadedMs": 12428,
+        "requests": 56,
+        "bytesIn": 4887723,
+        "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREw-D-E-B2AEhQijfVL4z1MAA-N"
+      },
+      {
+        "id": "W5",
+        "region": "Europe",
+        "agent": "Milan, Italy",
+        "connection": "3G Fast (1.6 Mbps/768 Kbps, 150 ms RTT)",
+        "runTimeUtc": "2026-12-08T05:06:00Z",
+        "ttfbMs": 1681,
+        "fcpMs": 13372,
+        "lcpMs": 13372,
+        "startRenderMs": 13400,
+        "speedIndexMs": 23155,
+        "tbtMs": 0,
+        "cls": 0,
+        "docCompleteMs": null,
+        "fullyLoadedMs": 29990,
+        "requests": 49,
+        "bytesIn": null,
+        "pageWeightDisplayed": "4MB",
+        "timedOut": true,
+        "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREy-D-E-B2AEhQkjfVL4z1MAA-N"
+      }
+    ]
+  },
+  "catchpoint": [
+    {
+      "id": "C1",
+      "testId": 2948068,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:20:34 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 6382,
+        "lcpMs": 6382,
+        "cls": "0",
+        "ttfbMs": 1132,
+        "startRenderMs": 6400,
+        "speedIndexMs": 10715,
+        "tbtMs": 0,
+        "pageWeight": "5MB",
+        "docCompleteMs": 12088,
+        "totalTimeMs": 12470,
+        "requests": 56
+      },
+      "rv": {
+        "fcpMs": 6279,
+        "lcpMs": 6279,
+        "cls": "0",
+        "ttfbMs": 1038,
+        "startRenderMs": 6300,
+        "speedIndexMs": 10621,
+        "tbtMs": 0,
+        "pageWeight": "4MB",
+        "docCompleteMs": 11978,
+        "totalTimeMs": 12349,
+        "requests": 50
+      },
+      "medianRun": 1,
+      "fvMedian": {
+        "lcpMs": 6382,
+        "docCompleteMs": 12006,
+        "testCompleteMs": 12394,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 6379,
+        "docCompleteMs": 12221,
+        "testCompleteMs": 12595,
+        "bytes": 4575476
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 6400,
+          "docCompleteMs": 12088,
+          "lcpMs": 6382,
+          "testCompleteMs": 12470,
+          "bytes": 4903783
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 6300,
+          "docCompleteMs": 11978,
+          "lcpMs": 6279,
+          "testCompleteMs": 12349,
+          "bytes": 4575476
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 6400,
+          "docCompleteMs": 12006,
+          "lcpMs": 6382,
+          "testCompleteMs": 12350,
+          "bytes": 4903783
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 11300,
+          "docCompleteMs": 27155,
+          "lcpMs": 11302,
+          "testCompleteMs": 27508,
+          "bytes": 4575476
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 6200,
+          "docCompleteMs": 11972,
+          "lcpMs": 6229,
+          "testCompleteMs": 12394,
+          "bytes": 4903783
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 6400,
+          "docCompleteMs": 12221,
+          "lcpMs": 6379,
+          "testCompleteMs": 12595,
+          "bytes": 4575476
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "testId": 2948083,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948083/Details",
+      "location": "Dulles, Virginia, USA",
+      "city": "Dulles (USA)",
+      "distanceKm": 7198,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:26:08 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 7303,
+        "lcpMs": 7303,
+        "cls": "0",
+        "ttfbMs": 1363,
+        "startRenderMs": 7300,
+        "speedIndexMs": 11615,
+        "tbtMs": 0,
+        "pageWeight": "5MB",
+        "docCompleteMs": 13464,
+        "totalTimeMs": 13884,
+        "requests": 56
+      },
+      "rv": {
+        "fcpMs": 6963,
+        "lcpMs": 6963,
+        "cls": "0",
+        "ttfbMs": 1238,
+        "startRenderMs": 7000,
+        "speedIndexMs": 11249,
+        "tbtMs": 0,
+        "pageWeight": "4MB",
+        "docCompleteMs": 12860,
+        "totalTimeMs": 13415,
+        "requests": 50
+      },
+      "medianRun": 2,
+      "fvMedian": {
+        "lcpMs": 7303,
+        "docCompleteMs": 13464,
+        "testCompleteMs": 13884,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 6963,
+        "docCompleteMs": 12860,
+        "testCompleteMs": 13415,
+        "bytes": 4575469
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 7600,
+          "docCompleteMs": 13531,
+          "lcpMs": 7592,
+          "testCompleteMs": 14051,
+          "bytes": 4903783
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 6700,
+          "docCompleteMs": 11693,
+          "lcpMs": 6690,
+          "testCompleteMs": 12230,
+          "bytes": 4559380
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 7300,
+          "docCompleteMs": 13464,
+          "lcpMs": 7303,
+          "testCompleteMs": 13884,
+          "bytes": 4903783
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 7000,
+          "docCompleteMs": 12860,
+          "lcpMs": 6963,
+          "testCompleteMs": 13415,
+          "bytes": 4575469
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 7100,
+          "docCompleteMs": 13253,
+          "lcpMs": 7125,
+          "testCompleteMs": 13738,
+          "bytes": 4903783
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 7400,
+          "docCompleteMs": 13383,
+          "lcpMs": 7402,
+          "testCompleteMs": 13914,
+          "bytes": 4575470
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "testId": 2948095,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948095/Details",
+      "location": "Sao Paulo, Brazil",
+      "city": "São Paulo",
+      "distanceKm": 10660,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:31:35 EST",
+      "lighthousePerf": 55,
+      "fv": {
+        "fcpMs": 8429,
+        "lcpMs": 8429,
+        "ttfbMs": 1852,
+        "startRenderMs": 8400,
+        "speedIndexMs": 12700,
+        "tbtMs": 0,
+        "docCompleteMs": 14357,
+        "totalTimeMs": 15151,
+        "requests": 56,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 8012,
+        "lcpMs": 8012,
+        "ttfbMs": 1271,
+        "startRenderMs": 8000,
+        "speedIndexMs": 12290,
+        "tbtMs": 0,
+        "docCompleteMs": 13224,
+        "totalTimeMs": 14050,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 1,
+      "fvMedian": {
+        "lcpMs": 8397,
+        "docCompleteMs": 13629,
+        "testCompleteMs": 14171,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 8377,
+        "docCompleteMs": 13579,
+        "testCompleteMs": 14353,
+        "bytes": 4575325
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 8400,
+          "docCompleteMs": 14357,
+          "lcpMs": 8429,
+          "testCompleteMs": 15151,
+          "bytes": 4903783
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 8000,
+          "docCompleteMs": 13224,
+          "lcpMs": 8012,
+          "testCompleteMs": 14050,
+          "bytes": 4575325
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 7100,
+          "docCompleteMs": 12984,
+          "lcpMs": 7113,
+          "testCompleteMs": 13608,
+          "bytes": 4903783
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 8900,
+          "docCompleteMs": 13903,
+          "lcpMs": 8904,
+          "testCompleteMs": 14619,
+          "bytes": 4575476
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 8400,
+          "docCompleteMs": 13629,
+          "lcpMs": 8397,
+          "testCompleteMs": 14171,
+          "bytes": 4903783
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 8400,
+          "docCompleteMs": 13579,
+          "lcpMs": 8377,
+          "testCompleteMs": 14353,
+          "bytes": 4559380
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "testId": 2948154,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948154/Details",
+      "location": "Tokyo, Japan",
+      "city": "Tokio",
+      "distanceKm": 8578,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:37:28 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 7982,
+        "lcpMs": 7982,
+        "ttfbMs": 1263,
+        "startRenderMs": 8000,
+        "speedIndexMs": 12251,
+        "tbtMs": 0,
+        "docCompleteMs": 14029,
+        "totalTimeMs": 14598,
+        "requests": 56,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 9107,
+        "lcpMs": 9107,
+        "ttfbMs": 1908,
+        "startRenderMs": 9100,
+        "speedIndexMs": 13454,
+        "tbtMs": 0,
+        "docCompleteMs": 15047,
+        "totalTimeMs": 15799,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 7982,
+        "docCompleteMs": 14029,
+        "testCompleteMs": 14598,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 8218,
+        "docCompleteMs": 14196,
+        "testCompleteMs": 15031,
+        "bytes": 4575476
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 8900,
+          "docCompleteMs": 14956,
+          "lcpMs": 8875,
+          "testCompleteMs": 15747,
+          "bytes": 4903783
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 7800,
+          "docCompleteMs": 13751,
+          "lcpMs": 7810,
+          "testCompleteMs": 14571,
+          "bytes": 4575325
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 7400,
+          "docCompleteMs": 13295,
+          "lcpMs": 7408,
+          "testCompleteMs": 13842,
+          "bytes": 4903783
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 8200,
+          "docCompleteMs": 14196,
+          "lcpMs": 8218,
+          "testCompleteMs": 15031,
+          "bytes": 4575476
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 8000,
+          "docCompleteMs": 14029,
+          "lcpMs": 7982,
+          "testCompleteMs": 14598,
+          "bytes": 4903783
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 9100,
+          "docCompleteMs": 15047,
+          "lcpMs": 9107,
+          "testCompleteMs": 15799,
+          "bytes": 4575476
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "testId": 2948177,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948177/Details",
+      "location": "Sydney, Australia",
+      "city": "Sydney",
+      "distanceKm": 15594,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:44:18 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 7941,
+        "lcpMs": 7941,
+        "ttfbMs": 1308,
+        "startRenderMs": 8000,
+        "speedIndexMs": 12284,
+        "tbtMs": 0,
+        "docCompleteMs": 13823,
+        "totalTimeMs": 14467,
+        "requests": 56,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 9172,
+        "lcpMs": 9172,
+        "ttfbMs": 2021,
+        "startRenderMs": 9200,
+        "speedIndexMs": 13515,
+        "tbtMs": 0,
+        "docCompleteMs": 14356,
+        "totalTimeMs": 15214,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 7941,
+        "docCompleteMs": 13871,
+        "testCompleteMs": 14467,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 9025,
+        "docCompleteMs": 14087,
+        "testCompleteMs": 14993,
+        "bytes": 4559406
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 9200,
+          "docCompleteMs": 14727,
+          "lcpMs": 9178,
+          "testCompleteMs": 15561,
+          "bytes": 4887687
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 9000,
+          "docCompleteMs": 14087,
+          "lcpMs": 9025,
+          "testCompleteMs": 14993,
+          "bytes": 4559406
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 7800,
+          "docCompleteMs": 13871,
+          "lcpMs": 7806,
+          "testCompleteMs": 14446,
+          "bytes": 4903783
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 8200,
+          "docCompleteMs": 13259,
+          "lcpMs": 8240,
+          "testCompleteMs": 14123,
+          "bytes": 4559380
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 8000,
+          "docCompleteMs": 13823,
+          "lcpMs": 7941,
+          "testCompleteMs": 14467,
+          "bytes": 4903783
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 9200,
+          "docCompleteMs": 14356,
+          "lcpMs": 9172,
+          "testCompleteMs": 15214,
+          "bytes": 4575476
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "testId": 2948200,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948200/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Edge v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:51:11 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 6336,
+        "lcpMs": 6336,
+        "ttfbMs": 1034,
+        "startRenderMs": 6300,
+        "speedIndexMs": 10345,
+        "tbtMs": 0,
+        "docCompleteMs": 11139,
+        "totalTimeMs": 11513,
+        "requests": 57,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 6539,
+        "lcpMs": 6539,
+        "ttfbMs": 1230,
+        "startRenderMs": 6500,
+        "speedIndexMs": 10604,
+        "tbtMs": 0,
+        "docCompleteMs": 12419,
+        "totalTimeMs": 14575,
+        "requests": 52,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 6336,
+        "docCompleteMs": 11139,
+        "testCompleteMs": 12298,
+        "bytes": 5003910
+      },
+      "rvMedian": {
+        "lcpMs": 6534,
+        "docCompleteMs": 12419,
+        "testCompleteMs": 14514,
+        "bytes": 4560352
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 7000,
+          "docCompleteMs": 12467,
+          "lcpMs": 6984,
+          "testCompleteMs": 12848,
+          "bytes": 5036076
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 6300,
+          "docCompleteMs": 11110,
+          "lcpMs": 6355,
+          "testCompleteMs": 12788,
+          "bytes": 4543310
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 6300,
+          "docCompleteMs": 11076,
+          "lcpMs": 6321,
+          "testCompleteMs": 12298,
+          "bytes": 5003759
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 6500,
+          "docCompleteMs": 12449,
+          "lcpMs": 6534,
+          "testCompleteMs": 14514,
+          "bytes": 4576412
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 6300,
+          "docCompleteMs": 11139,
+          "lcpMs": 6336,
+          "testCompleteMs": 11513,
+          "bytes": 5003910
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 6500,
+          "docCompleteMs": 12419,
+          "lcpMs": 6539,
+          "testCompleteMs": 14575,
+          "bytes": 4560352
+        }
+      ]
+    },
+    {
+      "id": "C7",
+      "testId": 2948215,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948215/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Brave v158",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 00:56:24 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 6335,
+        "lcpMs": 6335,
+        "ttfbMs": 1095,
+        "startRenderMs": 6300,
+        "speedIndexMs": 10534,
+        "tbtMs": 0,
+        "docCompleteMs": 12366,
+        "totalTimeMs": 12750,
+        "requests": 57,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 6498,
+        "lcpMs": 6498,
+        "ttfbMs": 1094,
+        "startRenderMs": 6500,
+        "speedIndexMs": 10677,
+        "tbtMs": 0,
+        "docCompleteMs": 12406,
+        "totalTimeMs": 12944,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 2,
+      "fvMedian": {
+        "lcpMs": 6359,
+        "docCompleteMs": 12192,
+        "testCompleteMs": 12577,
+        "bytes": 4903851
+      },
+      "rvMedian": {
+        "lcpMs": 6498,
+        "docCompleteMs": 12406,
+        "testCompleteMs": 12944,
+        "bytes": 4575476
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 6600,
+          "docCompleteMs": 12192,
+          "lcpMs": 6546,
+          "testCompleteMs": 12577,
+          "bytes": 4903858
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 6400,
+          "docCompleteMs": 11126,
+          "lcpMs": 6406,
+          "testCompleteMs": 11531,
+          "bytes": 4543310
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 6300,
+          "docCompleteMs": 12366,
+          "lcpMs": 6335,
+          "testCompleteMs": 12750,
+          "bytes": 4903851
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 6500,
+          "docCompleteMs": 12406,
+          "lcpMs": 6498,
+          "testCompleteMs": 12944,
+          "bytes": 4575476
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 6400,
+          "docCompleteMs": 11199,
+          "lcpMs": 6359,
+          "testCompleteMs": 11536,
+          "bytes": 4871692
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 6600,
+          "docCompleteMs": 12487,
+          "lcpMs": 6573,
+          "testCompleteMs": 13016,
+          "bytes": 4575476
+        }
+      ]
+    },
+    {
+      "id": "C8",
+      "testId": 2948237,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948237/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "4G (9 Mbps, 170ms RTT)",
+      "runTime": "Dec 08, 2026 01:01:53 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 6679,
+        "lcpMs": 6679,
+        "ttfbMs": 1575,
+        "startRenderMs": 6700,
+        "speedIndexMs": 8928,
+        "tbtMs": 0,
+        "docCompleteMs": 10347,
+        "totalTimeMs": 10827,
+        "requests": 56,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 6492,
+        "lcpMs": 6492,
+        "ttfbMs": 1570,
+        "startRenderMs": 6500,
+        "speedIndexMs": 8745,
+        "tbtMs": 0,
+        "docCompleteMs": 10173,
+        "totalTimeMs": 10643,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 6679,
+        "docCompleteMs": 10352,
+        "testCompleteMs": 10848,
+        "bytes": 4903783
+      },
+      "rvMedian": {
+        "lcpMs": 6492,
+        "docCompleteMs": 10220,
+        "testCompleteMs": 10767,
+        "bytes": 4575476
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 6800,
+          "docCompleteMs": 10423,
+          "lcpMs": 6779,
+          "testCompleteMs": 10928,
+          "bytes": 4903783
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 6400,
+          "docCompleteMs": 11157,
+          "lcpMs": 6456,
+          "testCompleteMs": 11974,
+          "bytes": 4559416
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 6600,
+          "docCompleteMs": 10352,
+          "lcpMs": 6653,
+          "testCompleteMs": 10848,
+          "bytes": 4903783
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 6500,
+          "docCompleteMs": 10220,
+          "lcpMs": 6525,
+          "testCompleteMs": 10767,
+          "bytes": 4575476
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 6700,
+          "docCompleteMs": 10347,
+          "lcpMs": 6679,
+          "testCompleteMs": 10827,
+          "bytes": 4903783
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 6500,
+          "docCompleteMs": 10173,
+          "lcpMs": 6492,
+          "testCompleteMs": 10643,
+          "bytes": 4575476
+        }
+      ]
+    },
+    {
+      "id": "C9",
+      "testId": 2948260,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948260/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+      "runTime": "Dec 08, 2026 01:06:44 EST",
+      "lighthousePerf": 56,
+      "fv": {
+        "fcpMs": 13315,
+        "lcpMs": 13315,
+        "ttfbMs": 1601,
+        "startRenderMs": 13300,
+        "speedIndexMs": 22373,
+        "tbtMs": 0,
+        "docCompleteMs": null,
+        "totalTimeMs": 29910,
+        "requests": 55,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 12235,
+        "lcpMs": 12235,
+        "ttfbMs": 1651,
+        "startRenderMs": 12200,
+        "speedIndexMs": 21276,
+        "tbtMs": 0,
+        "docCompleteMs": 29108,
+        "totalTimeMs": 29671,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": null,
+        "docCompleteMs": null,
+        "testCompleteMs": null,
+        "bytes": null
+      },
+      "rvMedian": {
+        "lcpMs": 12020,
+        "docCompleteMs": 28137,
+        "testCompleteMs": 28742,
+        "bytes": 4575476
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 11800,
+          "docCompleteMs": 27165,
+          "lcpMs": 11804,
+          "testCompleteMs": 27812,
+          "bytes": 4575476
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 12200,
+          "docCompleteMs": 29108,
+          "lcpMs": 12235,
+          "testCompleteMs": 29671,
+          "bytes": 4575476
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "testId": 2948304,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948304/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Motorola G Power",
+      "connection": "4G (9 Mbps, 170ms RTT)",
+      "runTime": "Dec 08, 2026 01:17:39 EST",
+      "lighthousePerf": 55,
+      "fv": {
+        "fcpMs": 7240,
+        "lcpMs": 7240,
+        "ttfbMs": 1578,
+        "startRenderMs": 7300,
+        "speedIndexMs": 9063,
+        "tbtMs": 0,
+        "docCompleteMs": 10574,
+        "totalTimeMs": 11140,
+        "requests": 46,
+        "pageWeight": "5MB"
+      },
+      "rv": {
+        "fcpMs": 7007,
+        "lcpMs": 7131,
+        "ttfbMs": 1678,
+        "startRenderMs": 7000,
+        "speedIndexMs": 8937,
+        "tbtMs": 41,
+        "docCompleteMs": 10554,
+        "totalTimeMs": 11035,
+        "requests": 40,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 7274,
+        "docCompleteMs": 10682,
+        "testCompleteMs": 11224,
+        "bytes": 4743821
+      },
+      "rvMedian": {
+        "lcpMs": 7098,
+        "docCompleteMs": 10449,
+        "testCompleteMs": 10934,
+        "bytes": 4415514
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 7500,
+          "docCompleteMs": 10908,
+          "lcpMs": 7502,
+          "testCompleteMs": 11419,
+          "bytes": 4743814
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 7100,
+          "docCompleteMs": 10449,
+          "lcpMs": 7068,
+          "testCompleteMs": 10934,
+          "bytes": 4415514
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 7300,
+          "docCompleteMs": 10682,
+          "lcpMs": 7274,
+          "testCompleteMs": 11224,
+          "bytes": 4743821
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 7000,
+          "docCompleteMs": 10226,
+          "lcpMs": 7098,
+          "testCompleteMs": 10732,
+          "bytes": 4415514
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 7300,
+          "docCompleteMs": 10574,
+          "lcpMs": 7240,
+          "testCompleteMs": 11140,
+          "bytes": 4743821
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 7000,
+          "docCompleteMs": 10554,
+          "lcpMs": 7131,
+          "testCompleteMs": 11035,
+          "bytes": 4415514
+        }
+      ]
+    },
+    {
+      "id": "K1",
+      "testId": 2948676,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948676/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 02:23:47 EST",
+      "lighthousePerf": 57,
+      "fv": {
+        "fcpMs": 4851,
+        "lcpMs": 4851,
+        "ttfbMs": 1071,
+        "startRenderMs": 4800,
+        "speedIndexMs": 9114,
+        "tbtMs": 0,
+        "docCompleteMs": 10566,
+        "totalTimeMs": 10951,
+        "requests": 56,
+        "pageWeight": "4MB"
+      },
+      "rv": {
+        "fcpMs": 5020,
+        "lcpMs": 5020,
+        "ttfbMs": 1136,
+        "startRenderMs": 5000,
+        "speedIndexMs": 9354,
+        "tbtMs": 0,
+        "docCompleteMs": 10760,
+        "totalTimeMs": 11161,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 2,
+      "fvMedian": {
+        "lcpMs": 4851,
+        "docCompleteMs": 10566,
+        "testCompleteMs": 10951,
+        "bytes": 4095691
+      },
+      "rvMedian": {
+        "lcpMs": 4978,
+        "docCompleteMs": 10760,
+        "testCompleteMs": 11161,
+        "bytes": 3767385
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 5100,
+          "docCompleteMs": 10789,
+          "lcpMs": 5100,
+          "testCompleteMs": 11135,
+          "bytes": 4095691
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 4900,
+          "docCompleteMs": 10539,
+          "lcpMs": 4908,
+          "testCompleteMs": 11012,
+          "bytes": 3767385
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 4800,
+          "docCompleteMs": 10566,
+          "lcpMs": 4851,
+          "testCompleteMs": 10951,
+          "bytes": 4095692
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 5000,
+          "docCompleteMs": 10760,
+          "lcpMs": 5020,
+          "testCompleteMs": 11161,
+          "bytes": 3767391
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 4800,
+          "docCompleteMs": 9668,
+          "lcpMs": 4848,
+          "testCompleteMs": 10099,
+          "bytes": 4063531
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 5000,
+          "docCompleteMs": 11005,
+          "lcpMs": 4978,
+          "testCompleteMs": 11375,
+          "bytes": 3767384
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "testId": 2948702,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948702/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "4G (9 Mbps, 170ms RTT)",
+      "runTime": "Dec 08, 2026 02:28:52 EST",
+      "lighthousePerf": 57,
+      "fv": {
+        "fcpMs": 5876,
+        "lcpMs": 5876,
+        "ttfbMs": 1592,
+        "startRenderMs": 5900,
+        "speedIndexMs": 8096,
+        "tbtMs": 0,
+        "docCompleteMs": 9502,
+        "totalTimeMs": 9984,
+        "requests": 56,
+        "pageWeight": "4MB"
+      },
+      "rv": {
+        "fcpMs": 5718,
+        "lcpMs": 5718,
+        "ttfbMs": 1625,
+        "startRenderMs": 5700,
+        "speedIndexMs": 9957,
+        "tbtMs": 0,
+        "docCompleteMs": 10992,
+        "totalTimeMs": 11830,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 5876,
+        "docCompleteMs": 9502,
+        "testCompleteMs": 10013,
+        "bytes": 4095697
+      },
+      "rvMedian": {
+        "lcpMs": 5775,
+        "docCompleteMs": 9510,
+        "testCompleteMs": 10102,
+        "bytes": 3767385
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 6000,
+          "docCompleteMs": 9666,
+          "lcpMs": 5994,
+          "testCompleteMs": 10176,
+          "bytes": 4095698
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 5800,
+          "docCompleteMs": 9483,
+          "lcpMs": 5775,
+          "testCompleteMs": 9956,
+          "bytes": 3767378
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 5700,
+          "docCompleteMs": 9466,
+          "lcpMs": 5717,
+          "testCompleteMs": 10013,
+          "bytes": 4095697
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 5800,
+          "docCompleteMs": 9510,
+          "lcpMs": 5825,
+          "testCompleteMs": 10102,
+          "bytes": 3767391
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 5900,
+          "docCompleteMs": 9502,
+          "lcpMs": 5876,
+          "testCompleteMs": 9984,
+          "bytes": 4095691
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 5700,
+          "docCompleteMs": 10992,
+          "lcpMs": 5718,
+          "testCompleteMs": 11830,
+          "bytes": 3767385
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "testId": 2948751,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948751/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+      "runTime": "Dec 08, 2026 02:33:48 EST",
+      "lighthousePerf": 57,
+      "fv": {
+        "fcpMs": 7671,
+        "lcpMs": 7671,
+        "ttfbMs": 1586,
+        "startRenderMs": 7700,
+        "speedIndexMs": 19459,
+        "tbtMs": 0,
+        "docCompleteMs": 25573,
+        "totalTimeMs": 26073,
+        "requests": 56,
+        "pageWeight": "4MB"
+      },
+      "rv": {
+        "fcpMs": 7004,
+        "lcpMs": 7004,
+        "ttfbMs": 1619,
+        "startRenderMs": 7000,
+        "speedIndexMs": 18762,
+        "tbtMs": 0,
+        "docCompleteMs": 24692,
+        "totalTimeMs": 25171,
+        "requests": 50,
+        "pageWeight": "4MB"
+      },
+      "medianRun": 2,
+      "fvMedian": {
+        "lcpMs": 7716,
+        "docCompleteMs": 25676,
+        "testCompleteMs": 26261,
+        "bytes": 4095697
+      },
+      "rvMedian": {
+        "lcpMs": 6681,
+        "docCompleteMs": 23990,
+        "testCompleteMs": 24491,
+        "bytes": 3782983
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 7700,
+          "docCompleteMs": 25676,
+          "lcpMs": 7716,
+          "testCompleteMs": 26261,
+          "bytes": 4095692
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 6700,
+          "docCompleteMs": 23990,
+          "lcpMs": 6681,
+          "testCompleteMs": 24491,
+          "bytes": 3782983
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 7700,
+          "docCompleteMs": 25573,
+          "lcpMs": 7671,
+          "testCompleteMs": 26073,
+          "bytes": 4095697
+        },
+        {
+          "run": 2,
+          "view": "RV",
+          "startRenderMs": 7000,
+          "docCompleteMs": 24692,
+          "lcpMs": 7004,
+          "testCompleteMs": 25171,
+          "bytes": 3767385
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 7900,
+          "docCompleteMs": 25755,
+          "lcpMs": 7875,
+          "testCompleteMs": 26267,
+          "bytes": 4095698
+        },
+        {
+          "run": 3,
+          "view": "RV",
+          "startRenderMs": 6600,
+          "docCompleteMs": 23880,
+          "lcpMs": 6618,
+          "testCompleteMs": 24441,
+          "bytes": 3782983
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "testId": 2949801,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949801/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 05:06:35 EST",
+      "lighthousePerf": 98,
+      "fv": {
+        "fcpMs": 537,
+        "lcpMs": 1592,
+        "ttfbMs": 247,
+        "startRenderMs": 500,
+        "speedIndexMs": 1200,
+        "tbtMs": 5,
+        "docCompleteMs": 1682,
+        "totalTimeMs": 1729,
+        "requests": 20,
+        "pageWeight": "626KB"
+      },
+      "rv": {
+        "fcpMs": 644,
+        "lcpMs": 720,
+        "ttfbMs": 238,
+        "startRenderMs": 600,
+        "speedIndexMs": 653,
+        "tbtMs": 15,
+        "docCompleteMs": 713,
+        "totalTimeMs": 941,
+        "requests": 3,
+        "pageWeight": "5KB"
+      },
+      "medianRun": 3,
+      "fvMedian": {
+        "lcpMs": 1592,
+        "docCompleteMs": 1637,
+        "testCompleteMs": 1764,
+        "bytes": 639743
+      },
+      "rvMedian": {
+        "lcpMs": 740,
+        "docCompleteMs": 605,
+        "testCompleteMs": 916,
+        "bytes": 3939
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 700,
+          "docCompleteMs": 1637,
+          "lcpMs": 1636,
+          "testCompleteMs": 1836,
+          "bytes": 639743
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 600,
+          "docCompleteMs": 605,
+          "lcpMs": 740,
+          "testCompleteMs": 916,
+          "bytes": 3939
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 500,
+          "docCompleteMs": 1533,
+          "lcpMs": 1369,
+          "testCompleteMs": 1764,
+          "bytes": 639743
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 500,
+          "docCompleteMs": 1682,
+          "lcpMs": 1592,
+          "testCompleteMs": 1729,
+          "bytes": 640771
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "testId": 2949812,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949812/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "4G (9 Mbps, 170ms RTT)",
+      "runTime": "Dec 08, 2026 05:09:59 EST",
+      "lighthousePerf": 99,
+      "fv": {
+        "fcpMs": 1106,
+        "lcpMs": 1836,
+        "ttfbMs": 915,
+        "startRenderMs": 1100,
+        "speedIndexMs": 1590,
+        "tbtMs": 0,
+        "docCompleteMs": 2222,
+        "totalTimeMs": 2552,
+        "requests": 20,
+        "pageWeight": "626KB"
+      },
+      "rv": {
+        "fcpMs": 1099,
+        "lcpMs": 1099,
+        "ttfbMs": 786,
+        "startRenderMs": 1100,
+        "speedIndexMs": 1170,
+        "tbtMs": 0,
+        "docCompleteMs": 1049,
+        "totalTimeMs": 1405,
+        "requests": 3,
+        "pageWeight": "5KB"
+      },
+      "medianRun": 1,
+      "fvMedian": {
+        "lcpMs": 1836,
+        "docCompleteMs": 2199,
+        "testCompleteMs": 2480,
+        "bytes": 639750
+      },
+      "rvMedian": {
+        "lcpMs": 1099,
+        "docCompleteMs": 1049,
+        "testCompleteMs": 1405,
+        "bytes": 3932
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 1100,
+          "docCompleteMs": 2222,
+          "lcpMs": 1836,
+          "testCompleteMs": 2552,
+          "bytes": 639750
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 1100,
+          "docCompleteMs": 1049,
+          "lcpMs": 1099,
+          "testCompleteMs": 1405,
+          "bytes": 3932
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 1000,
+          "docCompleteMs": 2187,
+          "lcpMs": 1789,
+          "testCompleteMs": 2480,
+          "bytes": 639743
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 1100,
+          "docCompleteMs": 2199,
+          "lcpMs": 1840,
+          "testCompleteMs": 2457,
+          "bytes": 639901
+        }
+      ]
+    },
+    {
+      "id": "K6",
+      "testId": 2949825,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949825/Details",
+      "location": "Frankfurt, Germany",
+      "city": "Frankfurt",
+      "distanceKm": 890,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+      "runTime": "Dec 08, 2026 05:13:59 EST",
+      "lighthousePerf": 97,
+      "fv": {
+        "fcpMs": 1065,
+        "lcpMs": 3517,
+        "ttfbMs": 852,
+        "startRenderMs": 1100,
+        "speedIndexMs": 2110,
+        "tbtMs": 0,
+        "docCompleteMs": 4700,
+        "totalTimeMs": 4961,
+        "requests": 20,
+        "pageWeight": "626KB"
+      },
+      "rv": {
+        "fcpMs": 1021,
+        "lcpMs": 1021,
+        "ttfbMs": 768,
+        "startRenderMs": 1000,
+        "speedIndexMs": 1140,
+        "tbtMs": 0,
+        "docCompleteMs": 860,
+        "totalTimeMs": 1266,
+        "requests": 3,
+        "pageWeight": "5KB"
+      },
+      "medianRun": 2,
+      "fvMedian": {
+        "lcpMs": 3517,
+        "docCompleteMs": 4700,
+        "testCompleteMs": 4961,
+        "bytes": 639894
+      },
+      "rvMedian": {
+        "lcpMs": 934,
+        "docCompleteMs": 994,
+        "testCompleteMs": 1287,
+        "bytes": 3932
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 1100,
+          "docCompleteMs": 4781,
+          "lcpMs": 3602,
+          "testCompleteMs": 5021,
+          "bytes": 640771
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 900,
+          "docCompleteMs": 994,
+          "lcpMs": 934,
+          "testCompleteMs": 1287,
+          "bytes": 3932
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 1100,
+          "docCompleteMs": 4700,
+          "lcpMs": 3517,
+          "testCompleteMs": 4961,
+          "bytes": 639894
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 1000,
+          "docCompleteMs": 4581,
+          "lcpMs": 2845,
+          "testCompleteMs": 4856,
+          "bytes": 639750
+        }
+      ]
+    },
+    {
+      "id": "K7",
+      "testId": 2949842,
+      "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949842/Details",
+      "location": "Sao Paulo, Brazil",
+      "city": "São Paulo",
+      "distanceKm": 10660,
+      "browser": "Chrome v152",
+      "device": "Desktop",
+      "connection": "Cable (5/1 Mbps 28ms RTT)",
+      "runTime": "Dec 08, 2026 05:17:16 EST",
+      "lighthousePerf": 95,
+      "fv": {
+        "fcpMs": 1127,
+        "lcpMs": 2380,
+        "ttfbMs": 946,
+        "startRenderMs": 1100,
+        "speedIndexMs": 2010,
+        "tbtMs": 0,
+        "docCompleteMs": 2344,
+        "totalTimeMs": 2866,
+        "requests": 20,
+        "pageWeight": "626KB"
+      },
+      "rv": {
+        "fcpMs": 682,
+        "lcpMs": 682,
+        "ttfbMs": 375,
+        "startRenderMs": 700,
+        "speedIndexMs": 770,
+        "tbtMs": 0,
+        "docCompleteMs": 658,
+        "totalTimeMs": 1015,
+        "requests": 3,
+        "pageWeight": "5KB"
+      },
+      "medianRun": 2,
+      "fvMedian": {
+        "lcpMs": 2380,
+        "docCompleteMs": 2344,
+        "testCompleteMs": 2866,
+        "bytes": 639901
+      },
+      "rvMedian": {
+        "lcpMs": 819,
+        "docCompleteMs": 771,
+        "testCompleteMs": 1034,
+        "bytes": 4076
+      },
+      "runs": [
+        {
+          "run": 1,
+          "view": "FV",
+          "startRenderMs": 1500,
+          "docCompleteMs": 2811,
+          "lcpMs": 2639,
+          "testCompleteMs": 3418,
+          "bytes": 639901
+        },
+        {
+          "run": 1,
+          "view": "RV",
+          "startRenderMs": 700,
+          "docCompleteMs": 771,
+          "lcpMs": 819,
+          "testCompleteMs": 1034,
+          "bytes": 4076
+        },
+        {
+          "run": 2,
+          "view": "FV",
+          "startRenderMs": 1100,
+          "docCompleteMs": 2344,
+          "lcpMs": 2380,
+          "testCompleteMs": 2866,
+          "bytes": 639743
+        },
+        {
+          "run": 3,
+          "view": "FV",
+          "startRenderMs": 700,
+          "docCompleteMs": 1916,
+          "lcpMs": 1851,
+          "testCompleteMs": 2143,
+          "bytes": 640771
+        }
+      ]
+    }
+  ],
+  "derived": {
+    "totalBytes": 4886795,
+    "htmlDoneMs": 814,
+    "telemetryBytes": 786795,
+    "carouselShare": 0.5935313431400335,
+    "lcpImgDoneMs": 2293,
+    "longTaskTotalMs": 2713,
+    "localLongTaskMs": 2716,
+    "rvSavedBytes": 332246,
+    "rvSavedShare": 0.0679883056660059,
+    "cachedCount": 6,
+    "refetchCount": 48,
+    "ownTextBytes": 819515,
+    "blockingScripts": 9,
+    "browserLcpSpread": 142,
+    "firefoxLoadMs": 4667,
+    "webkitLoadMs": 8661,
+    "loadSpreadMs": 3994,
+    "farthestCity": "São Paulo",
+    "farthestTotalMs": 15151,
+    "geoHeadline": "São Paulo: główny obraz pojawia się o 2,0 s później niż we Frankfurcie",
+    "geoLede": "Łącze i przeglądarka bez zmian, zmienia się tylko miejsce agenta. Ale nie kilometry decydują: Sydney (15 594 km) wypada lepiej niż São Paulo (10 660 km). Liczy się trasa sieci.",
+    "cpRvLine": "Catchpoint, Frankfurt, Cable: 4,90 MB → 4,58 MB, LCP 6,4 s → 6,3 s",
+    "carouselCount": 12,
+    "cableMbps": "5",
+    "fourGMbps": "9",
+    "slowLine": "dobija do limitu 30 s testu WebPageTest (29,9 s, bez zdarzenia Document Complete; lokalnie: 26,2 s).",
+    "afterTotalBefore": 4886795,
+    "afterTotal": 4078937,
+    "afterSaved": 807858,
+    "afterSavedShare": 0.16531448526078954,
+    "afterTextBefore": 819515,
+    "afterTextAfter": 12562,
+    "afterTelemetry": 410,
+    "after3gBefore": 26161,
+    "after3gAfter": 21850,
+    "after3gSaved": 4311,
+    "afterCableLcpSaved": 1804,
+    "after3gLcpBefore": 11744,
+    "after3gLcpAfter": 7980,
+    "after3gLcpSaved": 3764,
+    "afterLcpBefore": 4724,
+    "afterLcpAfter": 4680,
+    "afterLhBefore": 58,
+    "afterLhAfter": 58,
+    "afterWpt3gEnd": 26073,
+    "afterWpt3gLcpSaved": 5644,
+    "k3Requests": 20,
+    "k3Bytes": 647378,
+    "k3LcpMs": 328,
+    "k3FcpMs": 328,
+    "k3LoadMs": 61,
+    "k3TtfbMs": 3,
+    "k3LcpSaved": 4396,
+    "k3LcpFactor": "14,4",
+    "k3LhFcp": 38,
+    "k3LhLcp": 38,
+    "k3LhImgDone": 7,
+    "k3LongTasks": 0,
+    "k3LhLastMs": 125,
+    "k3FloorMs": 224,
+    "k3TotalBefore": 4886795,
+    "k3Total": 647305,
+    "k3Saved": 4239490,
+    "k3SavedShare": 0.8675399725177749,
+    "k3CarouselBytes": 241965,
+    "k3RvBytes": 667,
+    "k3RvRequests": 19,
+    "k3RvCached": 18,
+    "k3RvLcp": 36,
+    "k3FvReqs": 20,
+    "k3RvRefetch": 2,
+    "k3LhBefore": 58,
+    "k3LhAfter": 100,
+    "k3LhMobileBefore": 55,
+    "k3LhMobileAfter": 99,
+    "k3TbtAfter": 0,
+    "k3MobileTbtAfter": 0,
+    "k3LhLcpMobile": 2187,
+    "k33gLcpBefore": 11744,
+    "k33gLcp": 3628,
+    "k33gLoad": 3614,
+    "k3WebkitLoad": 79,
+    "k3BrowserLcpMax": 328,
+    "k3Krok2Lcp": 4680,
+    "k3WptCableLcp": 1592,
+    "k3WptCableLcpBefore": 6382,
+    "k3WptCableRvLcp": 720,
+    "k3Wpt3gLcp": 3517,
+    "k3Wpt3gLcpBefore": 13315,
+    "k3Wpt3gEnd": 4961,
+    "k3SpLcp": 2380,
+    "k3SpLcpBefore": 8429,
+    "k3SpGap": 788,
+    "k3SpGapBefore": 2047
+  },
+  "after": {
+    "sources": {
+      "local": "results/local/2026-12-08-krok2/matrix.json",
+      "lighthouse": "results/lighthouse/2026-12-08-krok2/summary.json",
+      "catchpoint": "results/wpt/catchpoint-raw.jsonl (K1–K3)"
+    },
+    "change": "server.js: middleware compression (Brotli/Gzip, próg 1 kB); bez Cache-Control: no-transform",
+    "anatomy": [
+      {
+        "group": "karuzela",
+        "label": "Karuzela: 12 × WebP 1600 px",
+        "bytes": 2900298,
+        "count": 12
+      },
+      {
+        "group": "plakaty",
+        "label": "Plakaty: 12 × WebP 960 px",
+        "bytes": 704732,
+        "count": 12
+      },
+      {
+        "group": "ikony",
+        "label": "Font Awesome (CSS + fonty)",
+        "bytes": 202819,
+        "count": 3
+      },
+      {
+        "group": "galeria",
+        "label": "Galeria: WebP 480 px (lazy)",
+        "bytes": 129572,
+        "count": 8
+      },
+      {
+        "group": "cdn",
+        "label": "jQuery + Bootstrap (CDN)",
+        "bytes": 128509,
+        "count": 3
+      },
+      {
+        "group": "wlasne",
+        "label": "Własne CSS + JS",
+        "bytes": 9830,
+        "count": 13
+      },
+      {
+        "group": "html",
+        "label": "HTML",
+        "bytes": 2322,
+        "count": 1
+      },
+      {
+        "group": "inne",
+        "label": "Inne",
+        "bytes": 445,
+        "count": 1
+      },
+      {
+        "group": "telemetria",
+        "label": "Telemetria JSON (sync XHR)",
+        "bytes": 410,
+        "count": 1
+      }
+    ],
+    "local": {
+      "chrome": [
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "none",
+          "profileLabel": "Bez throttlingu (localhost)",
+          "fv": {
+            "ttfbMs": 817,
+            "fcpMs": 4680,
+            "lcpMs": 4680,
+            "domContentLoadedMs": 4540,
+            "loadMs": 6393,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2719,
+            "bytes": 4079432,
+            "requests": 54,
+            "cachedRequests": 0,
+            "wallMs": 8901
+          },
+          "rv": {
+            "ttfbMs": 811,
+            "fcpMs": 4560,
+            "lcpMs": 4560,
+            "domContentLoadedMs": 4523,
+            "loadMs": 6374,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2714,
+            "bytes": 3747164,
+            "requests": 53,
+            "cachedRequests": 6,
+            "wallMs": 8889
+          }
+        },
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "cable",
+          "profileLabel": "Cable (5/1 Mbps, 28 ms)",
+          "fv": {
+            "ttfbMs": 812,
+            "fcpMs": 4712,
+            "lcpMs": 4712,
+            "domContentLoadedMs": 4575,
+            "loadMs": 10389,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2729,
+            "bytes": 4112054,
+            "requests": 56,
+            "cachedRequests": 0,
+            "wallMs": 12892
+          },
+          "rv": {
+            "ttfbMs": 811,
+            "fcpMs": 4596,
+            "lcpMs": 4596,
+            "domContentLoadedMs": 4567,
+            "loadMs": 10352,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2727,
+            "bytes": 3779774,
+            "requests": 55,
+            "cachedRequests": 6,
+            "wallMs": 12861
+          }
+        },
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "4g",
+          "profileLabel": "4G (9/9 Mbps, 170 ms)",
+          "fv": {
+            "ttfbMs": 815,
+            "fcpMs": 4720,
+            "lcpMs": 4720,
+            "domContentLoadedMs": 4575,
+            "loadMs": 8081,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2730,
+            "bytes": 4079435,
+            "requests": 54,
+            "cachedRequests": 0,
+            "wallMs": 10591
+          },
+          "rv": {
+            "ttfbMs": 813,
+            "fcpMs": 4112,
+            "lcpMs": 4112,
+            "domContentLoadedMs": 4080,
+            "loadMs": 8369,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2726,
+            "bytes": 3779774,
+            "requests": 55,
+            "cachedRequests": 6,
+            "wallMs": 10882
+          }
+        },
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "3gfast",
+          "profileLabel": "3G Fast (1.6/0.768 Mbps, 150 ms)",
+          "fv": {
+            "ttfbMs": 806,
+            "fcpMs": 4760,
+            "lcpMs": 7980,
+            "domContentLoadedMs": 4607,
+            "loadMs": 21850,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2746,
+            "bytes": 4144168,
+            "requests": 58,
+            "cachedRequests": 0,
+            "wallMs": 24353
+          },
+          "rv": {
+            "ttfbMs": 806,
+            "fcpMs": 4628,
+            "lcpMs": 7292,
+            "domContentLoadedMs": 4588,
+            "loadMs": 20875,
+            "longTaskTbtMs": 0,
+            "longTaskTotalMs": 2742,
+            "bytes": 3811894,
+            "requests": 57,
+            "cachedRequests": 6,
+            "wallMs": 23393
+          }
+        }
+      ],
+      "firefox": {
+        "browser": "firefox",
+        "version": "159.0",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 823,
+          "fcpMs": 4562,
+          "lcpMs": 4562,
+          "domContentLoadedMs": 4547,
+          "loadMs": 4635,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 3985376,
+          "requests": 52,
+          "cachedRequests": 0,
+          "wallMs": 7154
+        },
+        "rv": {
+          "ttfbMs": 808,
+          "fcpMs": 4537,
+          "lcpMs": 4998,
+          "domContentLoadedMs": 4523,
+          "loadMs": 6846,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 3823758,
+          "requests": 50,
+          "cachedRequests": 3,
+          "wallMs": 9356
+        }
+      },
+      "webkit": {
+        "browser": "webkit",
+        "version": "27.2",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 819,
+          "fcpMs": 4998,
+          "lcpMs": 5032,
+          "domContentLoadedMs": 4986,
+          "loadMs": 8721,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 3785870,
+          "requests": 52,
+          "cachedRequests": 8,
+          "wallMs": 11238
+        },
+        "rv": {
+          "ttfbMs": 814,
+          "fcpMs": 4555,
+          "lcpMs": 4596,
+          "domContentLoadedMs": 4546,
+          "loadMs": 8730,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 3768234,
+          "requests": 52,
+          "cachedRequests": 9,
+          "wallMs": 11249
+        }
+      },
+      "msedge": {
+        "browser": "msedge",
+        "version": "158.0.4370.61",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 815,
+          "fcpMs": 4668,
+          "lcpMs": 4668,
+          "domContentLoadedMs": 4525,
+          "loadMs": 6372,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2713,
+          "bytes": 4079428,
+          "requests": 54,
+          "cachedRequests": 0,
+          "wallMs": 8879
+        },
+        "rv": {
+          "ttfbMs": 816,
+          "fcpMs": 4552,
+          "lcpMs": 4552,
+          "domContentLoadedMs": 4521,
+          "loadMs": 6378,
+          "longTaskTbtMs": 0,
+          "longTaskTotalMs": 2716,
+          "bytes": 3747164,
+          "requests": 53,
+          "cachedRequests": 6,
+          "wallMs": 8885
+        }
+      }
+    },
+    "lighthouse": {
+      "before": {
+        "desktop": {
+          "performanceScore": 58,
+          "ttfbMs": 810,
+          "fcpMs": 4388,
+          "lcpMs": 4388,
+          "tbtMs": 0,
+          "speedIndexMs": 6210,
+          "cls": 0,
+          "totalByteWeight": 4886355,
+          "requests": 54,
+          "mainDocumentTransferSize": 21017
+        },
+        "mobile": {
+          "performanceScore": 55,
+          "ttfbMs": 806,
+          "fcpMs": 13381,
+          "lcpMs": 15746,
+          "tbtMs": 0,
+          "speedIndexMs": 13381,
+          "cls": 0,
+          "totalByteWeight": 4756488,
+          "requests": 46,
+          "mainDocumentTransferSize": 21017
+        }
+      },
+      "after": {
+        "desktop": {
+          "performanceScore": 58,
+          "ttfbMs": 806,
+          "fcpMs": 4356,
+          "lcpMs": 4356,
+          "tbtMs": 0,
+          "speedIndexMs": 6184,
+          "cls": 0,
+          "totalByteWeight": 4078290,
+          "requests": 54,
+          "mainDocumentTransferSize": 2322
+        },
+        "mobile": {
+          "performanceScore": 55,
+          "ttfbMs": 810,
+          "fcpMs": 13190,
+          "lcpMs": 13190,
+          "tbtMs": 0,
+          "speedIndexMs": 13190,
+          "cls": 0,
+          "totalByteWeight": 3948716,
+          "requests": 46,
+          "mainDocumentTransferSize": 2322
+        }
+      }
+    },
+    "catchpoint": [
+      {
+        "before": {
+          "id": "C1",
+          "testId": 2948068,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "Cable (5/1 Mbps 28ms RTT)",
+          "runTime": "Dec 08, 2026 00:20:34 EST",
+          "lighthousePerf": 56,
+          "fv": {
+            "fcpMs": 6382,
+            "lcpMs": 6382,
+            "cls": "0",
+            "ttfbMs": 1132,
+            "startRenderMs": 6400,
+            "speedIndexMs": 10715,
+            "tbtMs": 0,
+            "pageWeight": "5MB",
+            "docCompleteMs": 12088,
+            "totalTimeMs": 12470,
+            "requests": 56
+          },
+          "rv": {
+            "fcpMs": 6279,
+            "lcpMs": 6279,
+            "cls": "0",
+            "ttfbMs": 1038,
+            "startRenderMs": 6300,
+            "speedIndexMs": 10621,
+            "tbtMs": 0,
+            "pageWeight": "4MB",
+            "docCompleteMs": 11978,
+            "totalTimeMs": 12349,
+            "requests": 50
+          },
+          "medianRun": 1,
+          "fvMedian": {
+            "lcpMs": 6382,
+            "docCompleteMs": 12006,
+            "testCompleteMs": 12394,
+            "bytes": 4903783
+          },
+          "rvMedian": {
+            "lcpMs": 6379,
+            "docCompleteMs": 12221,
+            "testCompleteMs": 12595,
+            "bytes": 4575476
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 12088,
+              "lcpMs": 6382,
+              "testCompleteMs": 12470,
+              "bytes": 4903783
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 6300,
+              "docCompleteMs": 11978,
+              "lcpMs": 6279,
+              "testCompleteMs": 12349,
+              "bytes": 4575476
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 12006,
+              "lcpMs": 6382,
+              "testCompleteMs": 12350,
+              "bytes": 4903783
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 11300,
+              "docCompleteMs": 27155,
+              "lcpMs": 11302,
+              "testCompleteMs": 27508,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 6200,
+              "docCompleteMs": 11972,
+              "lcpMs": 6229,
+              "testCompleteMs": 12394,
+              "bytes": 4903783
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 12221,
+              "lcpMs": 6379,
+              "testCompleteMs": 12595,
+              "bytes": 4575476
+            }
+          ]
+        },
+        "after": {
+          "id": "K1",
+          "testId": 2948676,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948676/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "Cable (5/1 Mbps 28ms RTT)",
+          "runTime": "Dec 08, 2026 02:23:47 EST",
+          "lighthousePerf": 57,
+          "fv": {
+            "fcpMs": 4851,
+            "lcpMs": 4851,
+            "ttfbMs": 1071,
+            "startRenderMs": 4800,
+            "speedIndexMs": 9114,
+            "tbtMs": 0,
+            "docCompleteMs": 10566,
+            "totalTimeMs": 10951,
+            "requests": 56,
+            "pageWeight": "4MB"
+          },
+          "rv": {
+            "fcpMs": 5020,
+            "lcpMs": 5020,
+            "ttfbMs": 1136,
+            "startRenderMs": 5000,
+            "speedIndexMs": 9354,
+            "tbtMs": 0,
+            "docCompleteMs": 10760,
+            "totalTimeMs": 11161,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 2,
+          "fvMedian": {
+            "lcpMs": 4851,
+            "docCompleteMs": 10566,
+            "testCompleteMs": 10951,
+            "bytes": 4095691
+          },
+          "rvMedian": {
+            "lcpMs": 4978,
+            "docCompleteMs": 10760,
+            "testCompleteMs": 11161,
+            "bytes": 3767385
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 5100,
+              "docCompleteMs": 10789,
+              "lcpMs": 5100,
+              "testCompleteMs": 11135,
+              "bytes": 4095691
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 4900,
+              "docCompleteMs": 10539,
+              "lcpMs": 4908,
+              "testCompleteMs": 11012,
+              "bytes": 3767385
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 4800,
+              "docCompleteMs": 10566,
+              "lcpMs": 4851,
+              "testCompleteMs": 10951,
+              "bytes": 4095692
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 5000,
+              "docCompleteMs": 10760,
+              "lcpMs": 5020,
+              "testCompleteMs": 11161,
+              "bytes": 3767391
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 4800,
+              "docCompleteMs": 9668,
+              "lcpMs": 4848,
+              "testCompleteMs": 10099,
+              "bytes": 4063531
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 5000,
+              "docCompleteMs": 11005,
+              "lcpMs": 4978,
+              "testCompleteMs": 11375,
+              "bytes": 3767384
+            }
+          ]
+        }
+      },
+      {
+        "before": {
+          "id": "C8",
+          "testId": 2948237,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948237/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "4G (9 Mbps, 170ms RTT)",
+          "runTime": "Dec 08, 2026 01:01:53 EST",
+          "lighthousePerf": 56,
+          "fv": {
+            "fcpMs": 6679,
+            "lcpMs": 6679,
+            "ttfbMs": 1575,
+            "startRenderMs": 6700,
+            "speedIndexMs": 8928,
+            "tbtMs": 0,
+            "docCompleteMs": 10347,
+            "totalTimeMs": 10827,
+            "requests": 56,
+            "pageWeight": "5MB"
+          },
+          "rv": {
+            "fcpMs": 6492,
+            "lcpMs": 6492,
+            "ttfbMs": 1570,
+            "startRenderMs": 6500,
+            "speedIndexMs": 8745,
+            "tbtMs": 0,
+            "docCompleteMs": 10173,
+            "totalTimeMs": 10643,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 3,
+          "fvMedian": {
+            "lcpMs": 6679,
+            "docCompleteMs": 10352,
+            "testCompleteMs": 10848,
+            "bytes": 4903783
+          },
+          "rvMedian": {
+            "lcpMs": 6492,
+            "docCompleteMs": 10220,
+            "testCompleteMs": 10767,
+            "bytes": 4575476
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 6800,
+              "docCompleteMs": 10423,
+              "lcpMs": 6779,
+              "testCompleteMs": 10928,
+              "bytes": 4903783
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 11157,
+              "lcpMs": 6456,
+              "testCompleteMs": 11974,
+              "bytes": 4559416
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 6600,
+              "docCompleteMs": 10352,
+              "lcpMs": 6653,
+              "testCompleteMs": 10848,
+              "bytes": 4903783
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 6500,
+              "docCompleteMs": 10220,
+              "lcpMs": 6525,
+              "testCompleteMs": 10767,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 6700,
+              "docCompleteMs": 10347,
+              "lcpMs": 6679,
+              "testCompleteMs": 10827,
+              "bytes": 4903783
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 6500,
+              "docCompleteMs": 10173,
+              "lcpMs": 6492,
+              "testCompleteMs": 10643,
+              "bytes": 4575476
+            }
+          ]
+        },
+        "after": {
+          "id": "K2",
+          "testId": 2948702,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948702/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "4G (9 Mbps, 170ms RTT)",
+          "runTime": "Dec 08, 2026 02:28:52 EST",
+          "lighthousePerf": 57,
+          "fv": {
+            "fcpMs": 5876,
+            "lcpMs": 5876,
+            "ttfbMs": 1592,
+            "startRenderMs": 5900,
+            "speedIndexMs": 8096,
+            "tbtMs": 0,
+            "docCompleteMs": 9502,
+            "totalTimeMs": 9984,
+            "requests": 56,
+            "pageWeight": "4MB"
+          },
+          "rv": {
+            "fcpMs": 5718,
+            "lcpMs": 5718,
+            "ttfbMs": 1625,
+            "startRenderMs": 5700,
+            "speedIndexMs": 9957,
+            "tbtMs": 0,
+            "docCompleteMs": 10992,
+            "totalTimeMs": 11830,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 3,
+          "fvMedian": {
+            "lcpMs": 5876,
+            "docCompleteMs": 9502,
+            "testCompleteMs": 10013,
+            "bytes": 4095697
+          },
+          "rvMedian": {
+            "lcpMs": 5775,
+            "docCompleteMs": 9510,
+            "testCompleteMs": 10102,
+            "bytes": 3767385
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 6000,
+              "docCompleteMs": 9666,
+              "lcpMs": 5994,
+              "testCompleteMs": 10176,
+              "bytes": 4095698
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 5800,
+              "docCompleteMs": 9483,
+              "lcpMs": 5775,
+              "testCompleteMs": 9956,
+              "bytes": 3767378
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 5700,
+              "docCompleteMs": 9466,
+              "lcpMs": 5717,
+              "testCompleteMs": 10013,
+              "bytes": 4095697
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 5800,
+              "docCompleteMs": 9510,
+              "lcpMs": 5825,
+              "testCompleteMs": 10102,
+              "bytes": 3767391
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 5900,
+              "docCompleteMs": 9502,
+              "lcpMs": 5876,
+              "testCompleteMs": 9984,
+              "bytes": 4095691
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 5700,
+              "docCompleteMs": 10992,
+              "lcpMs": 5718,
+              "testCompleteMs": 11830,
+              "bytes": 3767385
+            }
+          ]
+        }
+      },
+      {
+        "before": {
+          "id": "C9",
+          "testId": 2948260,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948260/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+          "runTime": "Dec 08, 2026 01:06:44 EST",
+          "lighthousePerf": 56,
+          "fv": {
+            "fcpMs": 13315,
+            "lcpMs": 13315,
+            "ttfbMs": 1601,
+            "startRenderMs": 13300,
+            "speedIndexMs": 22373,
+            "tbtMs": 0,
+            "docCompleteMs": null,
+            "totalTimeMs": 29910,
+            "requests": 55,
+            "pageWeight": "5MB"
+          },
+          "rv": {
+            "fcpMs": 12235,
+            "lcpMs": 12235,
+            "ttfbMs": 1651,
+            "startRenderMs": 12200,
+            "speedIndexMs": 21276,
+            "tbtMs": 0,
+            "docCompleteMs": 29108,
+            "totalTimeMs": 29671,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 3,
+          "fvMedian": {
+            "lcpMs": null,
+            "docCompleteMs": null,
+            "testCompleteMs": null,
+            "bytes": null
+          },
+          "rvMedian": {
+            "lcpMs": 12020,
+            "docCompleteMs": 28137,
+            "testCompleteMs": 28742,
+            "bytes": 4575476
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 11800,
+              "docCompleteMs": 27165,
+              "lcpMs": 11804,
+              "testCompleteMs": 27812,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 12200,
+              "docCompleteMs": 29108,
+              "lcpMs": 12235,
+              "testCompleteMs": 29671,
+              "bytes": 4575476
+            }
+          ]
+        },
+        "after": {
+          "id": "K3",
+          "testId": 2948751,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948751/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+          "runTime": "Dec 08, 2026 02:33:48 EST",
+          "lighthousePerf": 57,
+          "fv": {
+            "fcpMs": 7671,
+            "lcpMs": 7671,
+            "ttfbMs": 1586,
+            "startRenderMs": 7700,
+            "speedIndexMs": 19459,
+            "tbtMs": 0,
+            "docCompleteMs": 25573,
+            "totalTimeMs": 26073,
+            "requests": 56,
+            "pageWeight": "4MB"
+          },
+          "rv": {
+            "fcpMs": 7004,
+            "lcpMs": 7004,
+            "ttfbMs": 1619,
+            "startRenderMs": 7000,
+            "speedIndexMs": 18762,
+            "tbtMs": 0,
+            "docCompleteMs": 24692,
+            "totalTimeMs": 25171,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 2,
+          "fvMedian": {
+            "lcpMs": 7716,
+            "docCompleteMs": 25676,
+            "testCompleteMs": 26261,
+            "bytes": 4095697
+          },
+          "rvMedian": {
+            "lcpMs": 6681,
+            "docCompleteMs": 23990,
+            "testCompleteMs": 24491,
+            "bytes": 3782983
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 7700,
+              "docCompleteMs": 25676,
+              "lcpMs": 7716,
+              "testCompleteMs": 26261,
+              "bytes": 4095692
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 6700,
+              "docCompleteMs": 23990,
+              "lcpMs": 6681,
+              "testCompleteMs": 24491,
+              "bytes": 3782983
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 7700,
+              "docCompleteMs": 25573,
+              "lcpMs": 7671,
+              "testCompleteMs": 26073,
+              "bytes": 4095697
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 7000,
+              "docCompleteMs": 24692,
+              "lcpMs": 7004,
+              "testCompleteMs": 25171,
+              "bytes": 3767385
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 7900,
+              "docCompleteMs": 25755,
+              "lcpMs": 7875,
+              "testCompleteMs": 26267,
+              "bytes": 4095698
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 6600,
+              "docCompleteMs": 23880,
+              "lcpMs": 6618,
+              "testCompleteMs": 24441,
+              "bytes": 3782983
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "krok3": {
+    "sources": {
+      "local": "results/local/2026-12-08-krok3/matrix.json",
+      "lighthouse": "results/lighthouse/2026-12-08-krok3/summary.json",
+      "catchpoint": "results/wpt/catchpoint-raw.jsonl (K4–K7)"
+    },
+    "lhRun": 2,
+    "change": "gallery.krok3.html: CSS w <style>, jeden skrypt z defer, preload obrazu LCP, karuzela i plakaty lazy, telemetria (fetch) i ciężki JS po load w kawałkach po 10 ms, bez jQuery/Bootstrap; server.js: Cache-Control (obrazy rok immutable, CSS/JS dzień, HTML no-cache + ETag), bez sztucznych opóźnień odpowiedzi",
+    "anatomy": [
+      {
+        "group": "karuzela",
+        "label": "Karuzela: 12 × WebP 1600 px",
+        "bytes": 241965,
+        "count": 1
+      },
+      {
+        "group": "ikony",
+        "label": "Font Awesome (CSS + fonty)",
+        "bytes": 202718,
+        "count": 3
+      },
+      {
+        "group": "galeria",
+        "label": "Galeria: WebP 480 px (lazy)",
+        "bytes": 195514,
+        "count": 12
+      },
+      {
+        "group": "html",
+        "label": "HTML",
+        "bytes": 4126,
+        "count": 1
+      },
+      {
+        "group": "wlasne",
+        "label": "Własne CSS + JS",
+        "bytes": 2127,
+        "count": 1
+      },
+      {
+        "group": "inne",
+        "label": "Inne",
+        "bytes": 445,
+        "count": 1
+      },
+      {
+        "group": "telemetria",
+        "label": "Telemetria JSON (sync XHR)",
+        "bytes": 410,
+        "count": 1
+      }
+    ],
+    "waterfall": {
+      "source": "Lighthouse 12.8.2, desktop, first view, run 2 (mediana LCP z 3, localhost), krok 3",
+      "requests": [
+        {
+          "url": "/gallery.html",
+          "name": "gallery.html",
+          "group": "html",
+          "type": "Document",
+          "startMs": 0,
+          "endMs": 2,
+          "bytes": 4126,
+          "rvBytes": 257
+        },
+        {
+          "url": "/images/optimized/gallery-01-1600.webp",
+          "name": "gallery-01-1600.webp",
+          "group": "karuzela",
+          "type": "Image",
+          "startMs": 5,
+          "endMs": 7,
+          "bytes": 241965,
+          "rvBytes": 0
+        },
+        {
+          "url": "/js/gallery-krok3.js",
+          "name": "gallery-krok3.js",
+          "group": "wlasne",
+          "type": "Script",
+          "startMs": 6,
+          "endMs": 8,
+          "bytes": 2127,
+          "rvBytes": 0
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css",
+          "name": "all.min.css",
+          "group": "ikony",
+          "type": "Stylesheet",
+          "startMs": 8,
+          "endMs": 28,
+          "bytes": 19488,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-01-480.webp",
+          "name": "gallery-01-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 31,
+          "endMs": 34,
+          "bytes": 15979,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-02-480.webp",
+          "name": "gallery-02-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 31,
+          "endMs": 34,
+          "bytes": 16401,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-03-480.webp",
+          "name": "gallery-03-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 31,
+          "endMs": 37,
+          "bytes": 15921,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-04-480.webp",
+          "name": "gallery-04-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 31,
+          "endMs": 37,
+          "bytes": 16419,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-05-480.webp",
+          "name": "gallery-05-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 31,
+          "endMs": 37,
+          "bytes": 16393,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-06-480.webp",
+          "name": "gallery-06-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 31,
+          "endMs": 37,
+          "bytes": 16429,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-07-480.webp",
+          "name": "gallery-07-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 34,
+          "endMs": 45,
+          "bytes": 16117,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-08-480.webp",
+          "name": "gallery-08-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 34,
+          "endMs": 45,
+          "bytes": 16427,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-09-480.webp",
+          "name": "gallery-09-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 37,
+          "endMs": 45,
+          "bytes": 16183,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-10-480.webp",
+          "name": "gallery-10-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 37,
+          "endMs": 45,
+          "bytes": 16317,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-11-480.webp",
+          "name": "gallery-11-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 37,
+          "endMs": 55,
+          "bytes": 16545,
+          "rvBytes": 0
+        },
+        {
+          "url": "/images/optimized/gallery-12-480.webp",
+          "name": "gallery-12-480.webp",
+          "group": "galeria",
+          "type": "Image",
+          "startMs": 37,
+          "endMs": 55,
+          "bytes": 16383,
+          "rvBytes": 0
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2",
+          "name": "fa-solid-900.woff2",
+          "group": "ikony",
+          "type": "Font",
+          "startMs": 55,
+          "endMs": 99,
+          "bytes": 157137,
+          "rvBytes": 0
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-regular-400.woff2",
+          "name": "fa-regular-400.woff2",
+          "group": "ikony",
+          "type": "Font",
+          "startMs": 57,
+          "endMs": 103,
+          "bytes": 26093,
+          "rvBytes": 0
+        },
+        {
+          "url": "/favicon.ico",
+          "name": "favicon.ico",
+          "group": "inne",
+          "type": "Other",
+          "startMs": 76,
+          "endMs": 77,
+          "bytes": 445,
+          "rvBytes": 0
+        },
+        {
+          "url": "/api/telemetry/bootstrap",
+          "name": "bootstrap",
+          "group": "telemetria",
+          "type": "Fetch",
+          "startMs": 119,
+          "endMs": 125,
+          "bytes": 410,
+          "rvBytes": 409
+        }
+      ],
+      "longTasks": [],
+      "fcpMs": 38,
+      "lcpMs": 38,
+      "loadMs": 44,
+      "ttfbMs": 122
+    },
+    "local": {
+      "chrome": [
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "none",
+          "profileLabel": "Bez throttlingu (localhost)",
+          "fv": {
+            "ttfbMs": 3,
+            "fcpMs": 328,
+            "lcpMs": 328,
+            "domContentLoadedMs": 30,
+            "loadMs": 61,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 647378,
+            "requests": 20,
+            "cachedRequests": 0,
+            "wallMs": 2570
+          },
+          "rv": {
+            "ttfbMs": 1,
+            "fcpMs": 36,
+            "lcpMs": 36,
+            "domContentLoadedMs": 7,
+            "loadMs": 18,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 667,
+            "requests": 19,
+            "cachedRequests": 17,
+            "wallMs": 2532
+          }
+        },
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "cable",
+          "profileLabel": "Cable (5/1 Mbps, 28 ms)",
+          "fv": {
+            "ttfbMs": 29,
+            "fcpMs": 372,
+            "lcpMs": 1164,
+            "domContentLoadedMs": 102,
+            "loadMs": 1145,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 647385,
+            "requests": 20,
+            "cachedRequests": 0,
+            "wallMs": 3660
+          },
+          "rv": {
+            "ttfbMs": 29,
+            "fcpMs": 100,
+            "lcpMs": 100,
+            "domContentLoadedMs": 63,
+            "loadMs": 74,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 667,
+            "requests": 19,
+            "cachedRequests": 17,
+            "wallMs": 2580
+          }
+        },
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "4g",
+          "profileLabel": "4G (9/9 Mbps, 170 ms)",
+          "fv": {
+            "ttfbMs": 171,
+            "fcpMs": 408,
+            "lcpMs": 888,
+            "domContentLoadedMs": 400,
+            "loadMs": 1004,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 647392,
+            "requests": 20,
+            "cachedRequests": 0,
+            "wallMs": 3516
+          },
+          "rv": {
+            "ttfbMs": 171,
+            "fcpMs": 236,
+            "lcpMs": 236,
+            "domContentLoadedMs": 207,
+            "loadMs": 216,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 667,
+            "requests": 19,
+            "cachedRequests": 17,
+            "wallMs": 2726
+          }
+        },
+        {
+          "browser": "chrome",
+          "version": "158.0.8127.108",
+          "profile": "3gfast",
+          "profileLabel": "3G Fast (1.6/0.768 Mbps, 150 ms)",
+          "fv": {
+            "ttfbMs": 151,
+            "fcpMs": 396,
+            "lcpMs": 3628,
+            "domContentLoadedMs": 384,
+            "loadMs": 3614,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 647392,
+            "requests": 20,
+            "cachedRequests": 0,
+            "wallMs": 6127
+          },
+          "rv": {
+            "ttfbMs": 151,
+            "fcpMs": 216,
+            "lcpMs": 216,
+            "domContentLoadedMs": 189,
+            "loadMs": 199,
+            "longTaskTbtMs": null,
+            "longTaskTotalMs": null,
+            "bytes": 667,
+            "requests": 19,
+            "cachedRequests": 17,
+            "wallMs": 2709
+          }
+        }
+      ],
+      "msedge": {
+        "browser": "msedge",
+        "version": "158.0.4370.61",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 3,
+          "fcpMs": 308,
+          "lcpMs": 308,
+          "domContentLoadedMs": 28,
+          "loadMs": 60,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 647391,
+          "requests": 20,
+          "cachedRequests": 0,
+          "wallMs": 2579
+        },
+        "rv": {
+          "ttfbMs": 2,
+          "fcpMs": 44,
+          "lcpMs": 44,
+          "domContentLoadedMs": 8,
+          "loadMs": 18,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 667,
+          "requests": 19,
+          "cachedRequests": 17,
+          "wallMs": 2529
+        }
+      },
+      "firefox": {
+        "browser": "firefox",
+        "version": "159.0",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 10,
+          "fcpMs": 133,
+          "lcpMs": 141,
+          "domContentLoadedMs": 137,
+          "loadMs": 279,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 561607,
+          "requests": 16,
+          "cachedRequests": 0,
+          "wallMs": 2790
+        },
+        "rv": {
+          "ttfbMs": 2,
+          "fcpMs": 23,
+          "lcpMs": 23,
+          "domContentLoadedMs": 10,
+          "loadMs": 23,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 4437,
+          "requests": 5,
+          "cachedRequests": 3,
+          "wallMs": 2528
+        }
+      },
+      "webkit": {
+        "browser": "webkit",
+        "version": "27.2",
+        "profile": "none",
+        "profileLabel": "Bez throttlingu (localhost)",
+        "fv": {
+          "ttfbMs": 2,
+          "fcpMs": 21,
+          "lcpMs": 64,
+          "domContentLoadedMs": 10,
+          "loadMs": 79,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 268229,
+          "requests": 15,
+          "cachedRequests": 10,
+          "wallMs": 2593
+        },
+        "rv": {
+          "ttfbMs": 0,
+          "fcpMs": 38,
+          "lcpMs": 64,
+          "domContentLoadedMs": 12,
+          "loadMs": 23,
+          "longTaskTbtMs": null,
+          "longTaskTotalMs": null,
+          "bytes": 19764,
+          "requests": 15,
+          "cachedRequests": 12,
+          "wallMs": 2534
+        }
+      }
+    },
+    "lighthouse": {
+      "desktop": {
+        "performanceScore": 100,
+        "ttfbMs": 1,
+        "fcpMs": 172,
+        "lcpMs": 564,
+        "tbtMs": 0,
+        "speedIndexMs": 172,
+        "cls": 0,
+        "totalByteWeight": 647305,
+        "requests": 20,
+        "mainDocumentTransferSize": 4126
+      },
+      "mobile": {
+        "performanceScore": 99,
+        "ttfbMs": 1,
+        "fcpMs": 641,
+        "lcpMs": 2187,
+        "tbtMs": 0,
+        "speedIndexMs": 641,
+        "cls": 0.002,
+        "totalByteWeight": 1003119,
+        "requests": 27,
+        "mainDocumentTransferSize": 4126
+      },
+      "desktopRv": {
+        "performanceScore": 100,
+        "ttfbMs": 0,
+        "fcpMs": 184,
+        "lcpMs": 184,
+        "tbtMs": 0,
+        "speedIndexMs": 184,
+        "cls": 0,
+        "totalByteWeight": 667,
+        "requests": 19,
+        "mainDocumentTransferSize": 257
+      }
+    },
+    "catchpoint": [
+      {
+        "before": {
+          "id": "C1",
+          "testId": 2948068,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948068/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "Cable (5/1 Mbps 28ms RTT)",
+          "runTime": "Dec 08, 2026 00:20:34 EST",
+          "lighthousePerf": 56,
+          "fv": {
+            "fcpMs": 6382,
+            "lcpMs": 6382,
+            "cls": "0",
+            "ttfbMs": 1132,
+            "startRenderMs": 6400,
+            "speedIndexMs": 10715,
+            "tbtMs": 0,
+            "pageWeight": "5MB",
+            "docCompleteMs": 12088,
+            "totalTimeMs": 12470,
+            "requests": 56
+          },
+          "rv": {
+            "fcpMs": 6279,
+            "lcpMs": 6279,
+            "cls": "0",
+            "ttfbMs": 1038,
+            "startRenderMs": 6300,
+            "speedIndexMs": 10621,
+            "tbtMs": 0,
+            "pageWeight": "4MB",
+            "docCompleteMs": 11978,
+            "totalTimeMs": 12349,
+            "requests": 50
+          },
+          "medianRun": 1,
+          "fvMedian": {
+            "lcpMs": 6382,
+            "docCompleteMs": 12006,
+            "testCompleteMs": 12394,
+            "bytes": 4903783
+          },
+          "rvMedian": {
+            "lcpMs": 6379,
+            "docCompleteMs": 12221,
+            "testCompleteMs": 12595,
+            "bytes": 4575476
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 12088,
+              "lcpMs": 6382,
+              "testCompleteMs": 12470,
+              "bytes": 4903783
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 6300,
+              "docCompleteMs": 11978,
+              "lcpMs": 6279,
+              "testCompleteMs": 12349,
+              "bytes": 4575476
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 12006,
+              "lcpMs": 6382,
+              "testCompleteMs": 12350,
+              "bytes": 4903783
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 11300,
+              "docCompleteMs": 27155,
+              "lcpMs": 11302,
+              "testCompleteMs": 27508,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 6200,
+              "docCompleteMs": 11972,
+              "lcpMs": 6229,
+              "testCompleteMs": 12394,
+              "bytes": 4903783
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 12221,
+              "lcpMs": 6379,
+              "testCompleteMs": 12595,
+              "bytes": 4575476
+            }
+          ]
+        },
+        "after": {
+          "id": "K4",
+          "testId": 2949801,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949801/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "Cable (5/1 Mbps 28ms RTT)",
+          "runTime": "Dec 08, 2026 05:06:35 EST",
+          "lighthousePerf": 98,
+          "fv": {
+            "fcpMs": 537,
+            "lcpMs": 1592,
+            "ttfbMs": 247,
+            "startRenderMs": 500,
+            "speedIndexMs": 1200,
+            "tbtMs": 5,
+            "docCompleteMs": 1682,
+            "totalTimeMs": 1729,
+            "requests": 20,
+            "pageWeight": "626KB"
+          },
+          "rv": {
+            "fcpMs": 644,
+            "lcpMs": 720,
+            "ttfbMs": 238,
+            "startRenderMs": 600,
+            "speedIndexMs": 653,
+            "tbtMs": 15,
+            "docCompleteMs": 713,
+            "totalTimeMs": 941,
+            "requests": 3,
+            "pageWeight": "5KB"
+          },
+          "medianRun": 3,
+          "fvMedian": {
+            "lcpMs": 1592,
+            "docCompleteMs": 1637,
+            "testCompleteMs": 1764,
+            "bytes": 639743
+          },
+          "rvMedian": {
+            "lcpMs": 740,
+            "docCompleteMs": 605,
+            "testCompleteMs": 916,
+            "bytes": 3939
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 700,
+              "docCompleteMs": 1637,
+              "lcpMs": 1636,
+              "testCompleteMs": 1836,
+              "bytes": 639743
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 600,
+              "docCompleteMs": 605,
+              "lcpMs": 740,
+              "testCompleteMs": 916,
+              "bytes": 3939
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 500,
+              "docCompleteMs": 1533,
+              "lcpMs": 1369,
+              "testCompleteMs": 1764,
+              "bytes": 639743
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 500,
+              "docCompleteMs": 1682,
+              "lcpMs": 1592,
+              "testCompleteMs": 1729,
+              "bytes": 640771
+            }
+          ]
+        }
+      },
+      {
+        "before": {
+          "id": "C8",
+          "testId": 2948237,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948237/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "4G (9 Mbps, 170ms RTT)",
+          "runTime": "Dec 08, 2026 01:01:53 EST",
+          "lighthousePerf": 56,
+          "fv": {
+            "fcpMs": 6679,
+            "lcpMs": 6679,
+            "ttfbMs": 1575,
+            "startRenderMs": 6700,
+            "speedIndexMs": 8928,
+            "tbtMs": 0,
+            "docCompleteMs": 10347,
+            "totalTimeMs": 10827,
+            "requests": 56,
+            "pageWeight": "5MB"
+          },
+          "rv": {
+            "fcpMs": 6492,
+            "lcpMs": 6492,
+            "ttfbMs": 1570,
+            "startRenderMs": 6500,
+            "speedIndexMs": 8745,
+            "tbtMs": 0,
+            "docCompleteMs": 10173,
+            "totalTimeMs": 10643,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 3,
+          "fvMedian": {
+            "lcpMs": 6679,
+            "docCompleteMs": 10352,
+            "testCompleteMs": 10848,
+            "bytes": 4903783
+          },
+          "rvMedian": {
+            "lcpMs": 6492,
+            "docCompleteMs": 10220,
+            "testCompleteMs": 10767,
+            "bytes": 4575476
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 6800,
+              "docCompleteMs": 10423,
+              "lcpMs": 6779,
+              "testCompleteMs": 10928,
+              "bytes": 4903783
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 6400,
+              "docCompleteMs": 11157,
+              "lcpMs": 6456,
+              "testCompleteMs": 11974,
+              "bytes": 4559416
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 6600,
+              "docCompleteMs": 10352,
+              "lcpMs": 6653,
+              "testCompleteMs": 10848,
+              "bytes": 4903783
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 6500,
+              "docCompleteMs": 10220,
+              "lcpMs": 6525,
+              "testCompleteMs": 10767,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 6700,
+              "docCompleteMs": 10347,
+              "lcpMs": 6679,
+              "testCompleteMs": 10827,
+              "bytes": 4903783
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 6500,
+              "docCompleteMs": 10173,
+              "lcpMs": 6492,
+              "testCompleteMs": 10643,
+              "bytes": 4575476
+            }
+          ]
+        },
+        "after": {
+          "id": "K5",
+          "testId": 2949812,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949812/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "4G (9 Mbps, 170ms RTT)",
+          "runTime": "Dec 08, 2026 05:09:59 EST",
+          "lighthousePerf": 99,
+          "fv": {
+            "fcpMs": 1106,
+            "lcpMs": 1836,
+            "ttfbMs": 915,
+            "startRenderMs": 1100,
+            "speedIndexMs": 1590,
+            "tbtMs": 0,
+            "docCompleteMs": 2222,
+            "totalTimeMs": 2552,
+            "requests": 20,
+            "pageWeight": "626KB"
+          },
+          "rv": {
+            "fcpMs": 1099,
+            "lcpMs": 1099,
+            "ttfbMs": 786,
+            "startRenderMs": 1100,
+            "speedIndexMs": 1170,
+            "tbtMs": 0,
+            "docCompleteMs": 1049,
+            "totalTimeMs": 1405,
+            "requests": 3,
+            "pageWeight": "5KB"
+          },
+          "medianRun": 1,
+          "fvMedian": {
+            "lcpMs": 1836,
+            "docCompleteMs": 2199,
+            "testCompleteMs": 2480,
+            "bytes": 639750
+          },
+          "rvMedian": {
+            "lcpMs": 1099,
+            "docCompleteMs": 1049,
+            "testCompleteMs": 1405,
+            "bytes": 3932
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 1100,
+              "docCompleteMs": 2222,
+              "lcpMs": 1836,
+              "testCompleteMs": 2552,
+              "bytes": 639750
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 1100,
+              "docCompleteMs": 1049,
+              "lcpMs": 1099,
+              "testCompleteMs": 1405,
+              "bytes": 3932
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 1000,
+              "docCompleteMs": 2187,
+              "lcpMs": 1789,
+              "testCompleteMs": 2480,
+              "bytes": 639743
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 1100,
+              "docCompleteMs": 2199,
+              "lcpMs": 1840,
+              "testCompleteMs": 2457,
+              "bytes": 639901
+            }
+          ]
+        }
+      },
+      {
+        "before": {
+          "id": "C9",
+          "testId": 2948260,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948260/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+          "runTime": "Dec 08, 2026 01:06:44 EST",
+          "lighthousePerf": 56,
+          "fv": {
+            "fcpMs": 13315,
+            "lcpMs": 13315,
+            "ttfbMs": 1601,
+            "startRenderMs": 13300,
+            "speedIndexMs": 22373,
+            "tbtMs": 0,
+            "docCompleteMs": null,
+            "totalTimeMs": 29910,
+            "requests": 55,
+            "pageWeight": "5MB"
+          },
+          "rv": {
+            "fcpMs": 12235,
+            "lcpMs": 12235,
+            "ttfbMs": 1651,
+            "startRenderMs": 12200,
+            "speedIndexMs": 21276,
+            "tbtMs": 0,
+            "docCompleteMs": 29108,
+            "totalTimeMs": 29671,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 3,
+          "fvMedian": {
+            "lcpMs": null,
+            "docCompleteMs": null,
+            "testCompleteMs": null,
+            "bytes": null
+          },
+          "rvMedian": {
+            "lcpMs": 12020,
+            "docCompleteMs": 28137,
+            "testCompleteMs": 28742,
+            "bytes": 4575476
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 11800,
+              "docCompleteMs": 27165,
+              "lcpMs": 11804,
+              "testCompleteMs": 27812,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 12200,
+              "docCompleteMs": 29108,
+              "lcpMs": 12235,
+              "testCompleteMs": 29671,
+              "bytes": 4575476
+            }
+          ]
+        },
+        "after": {
+          "id": "K6",
+          "testId": 2949825,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949825/Details",
+          "location": "Frankfurt, Germany",
+          "city": "Frankfurt",
+          "distanceKm": 890,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "3G Fast (1.6 Mbps/768 Kbps 150ms RTT)",
+          "runTime": "Dec 08, 2026 05:13:59 EST",
+          "lighthousePerf": 97,
+          "fv": {
+            "fcpMs": 1065,
+            "lcpMs": 3517,
+            "ttfbMs": 852,
+            "startRenderMs": 1100,
+            "speedIndexMs": 2110,
+            "tbtMs": 0,
+            "docCompleteMs": 4700,
+            "totalTimeMs": 4961,
+            "requests": 20,
+            "pageWeight": "626KB"
+          },
+          "rv": {
+            "fcpMs": 1021,
+            "lcpMs": 1021,
+            "ttfbMs": 768,
+            "startRenderMs": 1000,
+            "speedIndexMs": 1140,
+            "tbtMs": 0,
+            "docCompleteMs": 860,
+            "totalTimeMs": 1266,
+            "requests": 3,
+            "pageWeight": "5KB"
+          },
+          "medianRun": 2,
+          "fvMedian": {
+            "lcpMs": 3517,
+            "docCompleteMs": 4700,
+            "testCompleteMs": 4961,
+            "bytes": 639894
+          },
+          "rvMedian": {
+            "lcpMs": 934,
+            "docCompleteMs": 994,
+            "testCompleteMs": 1287,
+            "bytes": 3932
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 1100,
+              "docCompleteMs": 4781,
+              "lcpMs": 3602,
+              "testCompleteMs": 5021,
+              "bytes": 640771
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 900,
+              "docCompleteMs": 994,
+              "lcpMs": 934,
+              "testCompleteMs": 1287,
+              "bytes": 3932
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 1100,
+              "docCompleteMs": 4700,
+              "lcpMs": 3517,
+              "testCompleteMs": 4961,
+              "bytes": 639894
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 1000,
+              "docCompleteMs": 4581,
+              "lcpMs": 2845,
+              "testCompleteMs": 4856,
+              "bytes": 639750
+            }
+          ]
+        }
+      },
+      {
+        "before": {
+          "id": "C3",
+          "testId": 2948095,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2948095/Details",
+          "location": "Sao Paulo, Brazil",
+          "city": "São Paulo",
+          "distanceKm": 10660,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "Cable (5/1 Mbps 28ms RTT)",
+          "runTime": "Dec 08, 2026 00:31:35 EST",
+          "lighthousePerf": 55,
+          "fv": {
+            "fcpMs": 8429,
+            "lcpMs": 8429,
+            "ttfbMs": 1852,
+            "startRenderMs": 8400,
+            "speedIndexMs": 12700,
+            "tbtMs": 0,
+            "docCompleteMs": 14357,
+            "totalTimeMs": 15151,
+            "requests": 56,
+            "pageWeight": "5MB"
+          },
+          "rv": {
+            "fcpMs": 8012,
+            "lcpMs": 8012,
+            "ttfbMs": 1271,
+            "startRenderMs": 8000,
+            "speedIndexMs": 12290,
+            "tbtMs": 0,
+            "docCompleteMs": 13224,
+            "totalTimeMs": 14050,
+            "requests": 50,
+            "pageWeight": "4MB"
+          },
+          "medianRun": 1,
+          "fvMedian": {
+            "lcpMs": 8397,
+            "docCompleteMs": 13629,
+            "testCompleteMs": 14171,
+            "bytes": 4903783
+          },
+          "rvMedian": {
+            "lcpMs": 8377,
+            "docCompleteMs": 13579,
+            "testCompleteMs": 14353,
+            "bytes": 4575325
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 8400,
+              "docCompleteMs": 14357,
+              "lcpMs": 8429,
+              "testCompleteMs": 15151,
+              "bytes": 4903783
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 8000,
+              "docCompleteMs": 13224,
+              "lcpMs": 8012,
+              "testCompleteMs": 14050,
+              "bytes": 4575325
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 7100,
+              "docCompleteMs": 12984,
+              "lcpMs": 7113,
+              "testCompleteMs": 13608,
+              "bytes": 4903783
+            },
+            {
+              "run": 2,
+              "view": "RV",
+              "startRenderMs": 8900,
+              "docCompleteMs": 13903,
+              "lcpMs": 8904,
+              "testCompleteMs": 14619,
+              "bytes": 4575476
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 8400,
+              "docCompleteMs": 13629,
+              "lcpMs": 8397,
+              "testCompleteMs": 14171,
+              "bytes": 4903783
+            },
+            {
+              "run": 3,
+              "view": "RV",
+              "startRenderMs": 8400,
+              "docCompleteMs": 13579,
+              "lcpMs": 8377,
+              "testCompleteMs": 14353,
+              "bytes": 4559380
+            }
+          ]
+        },
+        "after": {
+          "id": "K7",
+          "testId": 2949842,
+          "url": "https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/2949842/Details",
+          "location": "Sao Paulo, Brazil",
+          "city": "São Paulo",
+          "distanceKm": 10660,
+          "browser": "Chrome v152",
+          "device": "Desktop",
+          "connection": "Cable (5/1 Mbps 28ms RTT)",
+          "runTime": "Dec 08, 2026 05:17:16 EST",
+          "lighthousePerf": 95,
+          "fv": {
+            "fcpMs": 1127,
+            "lcpMs": 2380,
+            "ttfbMs": 946,
+            "startRenderMs": 1100,
+            "speedIndexMs": 2010,
+            "tbtMs": 0,
+            "docCompleteMs": 2344,
+            "totalTimeMs": 2866,
+            "requests": 20,
+            "pageWeight": "626KB"
+          },
+          "rv": {
+            "fcpMs": 682,
+            "lcpMs": 682,
+            "ttfbMs": 375,
+            "startRenderMs": 700,
+            "speedIndexMs": 770,
+            "tbtMs": 0,
+            "docCompleteMs": 658,
+            "totalTimeMs": 1015,
+            "requests": 3,
+            "pageWeight": "5KB"
+          },
+          "medianRun": 2,
+          "fvMedian": {
+            "lcpMs": 2380,
+            "docCompleteMs": 2344,
+            "testCompleteMs": 2866,
+            "bytes": 639901
+          },
+          "rvMedian": {
+            "lcpMs": 819,
+            "docCompleteMs": 771,
+            "testCompleteMs": 1034,
+            "bytes": 4076
+          },
+          "runs": [
+            {
+              "run": 1,
+              "view": "FV",
+              "startRenderMs": 1500,
+              "docCompleteMs": 2811,
+              "lcpMs": 2639,
+              "testCompleteMs": 3418,
+              "bytes": 639901
+            },
+            {
+              "run": 1,
+              "view": "RV",
+              "startRenderMs": 700,
+              "docCompleteMs": 771,
+              "lcpMs": 819,
+              "testCompleteMs": 1034,
+              "bytes": 4076
+            },
+            {
+              "run": 2,
+              "view": "FV",
+              "startRenderMs": 1100,
+              "docCompleteMs": 2344,
+              "lcpMs": 2380,
+              "testCompleteMs": 2866,
+              "bytes": 639743
+            },
+            {
+              "run": 3,
+              "view": "FV",
+              "startRenderMs": 700,
+              "docCompleteMs": 1916,
+              "lcpMs": 1851,
+              "testCompleteMs": 2143,
+              "bytes": 640771
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

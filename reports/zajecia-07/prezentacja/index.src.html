@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EventHub · Zajęcia 7 — jedno ładowanie strony</title>
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="story.css" />
+</head>
+<body>
+<!-- PLIK GENEROWANY: edytuj index.src.html i uruchom `node scripts/build-story-data.js`. -->
+<main>
+
+<section class="slide s-thesis" data-t="0" data-tl="0 ms · start" aria-label="Ekran 1: teza">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Część 1 · stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h1><span class="num">{{n:headline.requests}}</span> żądania, <span class="num">{{mb1:headline.bytes}}</span> i <span class="num t-paint">{{s:headline.lcpMs}}</span> białego ekranu</h1>
+      <p class="lede">Jedno wejście na <strong>/gallery.html</strong>. Każdy pasek to jedno żądanie, ułożone w czasie. Cała prezentacja to właśnie to ładowanie. Linijka na dole pokazuje, w której sekundzie jesteśmy.</p>
+    </header>
+    <figure class="fig"><!-- chart:waterfall --><!-- /chart --></figure>
+    <p class="src">Lighthouse 12.8.2 · desktop · first view · localhost · 2026-12-08 · mediana Playwright (Chrome {{raw:browsers.local.0.version}}, 3 przebiegi): LCP {{ms:headline.lcpMs}}, load {{ms:headline.loadMs}}</p>
+  </div>
+</section>
+
+<section class="slide s-anatomy" data-t="{{raw:derived.htmlDoneMs}}" data-tl="{{ms:derived.htmlDoneMs}} · HTML dotarł" aria-label="Ekran 2: anatomia wagi">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>Trzy piąte wagi to <span class="num">{{n:derived.carouselCount}}</span> zdjęć karuzeli</h2>
+      <p class="lede">Drugie miejsce: <strong>{{kb:derived.telemetryBytes}}</strong> JSON-a telemetrii, którego użytkownik w ogóle nie widzi. Zdjęcia są już w WebP (krok 1), reszta to tekst i biblioteki.</p>
+    </header>
+    <figure class="fig"><!-- chart:waffle --><!-- /chart --></figure>
+    <p class="src">transferSize z Lighthouse (desktop, first view) · 1 kwadrat = 1% z {{mb:derived.totalBytes}}</p>
+  </div>
+</section>
+
+<section class="slide s-chain" data-t="{{raw:derived.lcpImgDoneMs}}" data-tl="{{ms:derived.lcpImgDoneMs}} · obraz LCP pobrany" aria-label="Ekran 3: łańcuch blokad">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>Obraz był gotowy po <span class="num">{{s:derived.lcpImgDoneMs}}</span>. Na ekranie pojawił się po <span class="num t-paint">{{s:waterfall.lcpMs}}</span></h2>
+      <p class="lede">Pomiędzy stoi łańcuch blokad: <strong class="t-block">CSS i JS w &lt;head&gt;</strong>, <strong class="t-cpu">synchroniczny XHR</strong> i <strong class="t-cpu">{{s:derived.longTaskTotalMs}}</strong> pracy wątku głównego. Obraz jest już pobrany, ale przeglądarka nie może go wyrenderować.</p>
+    </header>
+    <figure class="fig"><!-- chart:chain --><!-- /chart --></figure>
+    <p class="src">Lighthouse 12.8.2 · network-requests + long-tasks · desktop · first view · localhost</p>
+  </div>
+</section>
+
+<section class="slide s-tbt" data-t="{{raw:waterfall.fcpMs}}" data-tl="{{ms:waterfall.fcpMs}} · FCP" aria-label="Ekran 4: paradoks TBT">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>TBT = <span class="num">{{ms:headline.lighthouseDesktop.tbtMs}}</span>, a wątek główny stał <span class="num t-cpu">{{s:derived.longTaskTotalMs}}</span></h2>
+      <p class="lede">TBT sumuje tylko długie zadania <strong>między FCP a TTI</strong>, czyli gdy strona jest już widoczna, ale nie reaguje na kliknięcia. U nas cała blokada mija, <strong>zanim cokolwiek pojawi się na ekranie</strong>. TBT jej nie widzi, za to o tyle samo przesuwa się FCP i LCP. WebPageTest: TBT 0 ms we wszystkich testach.</p>
+    </header>
+    <figure class="fig"><!-- chart:tbt --><!-- /chart --></figure>
+    <p class="src">Lighthouse 12.8.2 · long-tasks · desktop · first view · Lighthouse TBT {{ms:headline.lighthouseDesktop.tbtMs}}, Playwright: suma długich zadań {{ms:derived.localLongTaskMs}} (Chrome, bez throttlingu)</p>
+  </div>
+</section>
+
+<section class="slide s-cache" data-t="{{raw:headline.loadMs}}" data-tl="{{ms:headline.loadMs}} · load" aria-label="Ekran 5: pierwsze i drugie wejście">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>Drugie wejście oszczędza tylko <span class="num t-paint">{{pct1:derived.rvSavedShare}}</span> bajtów</h2>
+      <p class="lede">Nasz serwer wysyła <strong>Cache-Control: no-store</strong>, więc z pamięci podręcznej przychodzi tylko {{n:derived.cachedCount}} bibliotek z CDN. Pozostałe {{n:derived.refetchCount}} żądań jedzie przez sieć jeszcze raz.</p>
+    </header>
+    <figure class="fig"><!-- chart:cache --><!-- /chart --></figure>
+    <p class="src">Playwright + CDP · Chrome · bez throttlingu · mediana 3 przebiegów · {{derived.cpRvLine}}</p>
+  </div>
+</section>
+
+<section class="slide s-browsers" data-t="{{raw:derived.webkitLoadMs}}" data-tl="{{ms:derived.webkitLoadMs}} · WebKit kończy" aria-label="Ekran 6: przeglądarki">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>LCP jest taki sam w każdej przeglądarce. Różni je koniec ładowania</h2>
+      <p class="lede">Lokalnie LCP czterech silników różni się najwyżej o <strong>{{ms:derived.browserLcpSpread}}</strong>. Koniec ładowania waha się od <strong>{{s:derived.firefoxLoadMs}}</strong> (Firefox) do <strong class="t-cpu">{{s:derived.webkitLoadMs}}</strong> (WebKit). Ta sama strona i te same bajty, a różnica sięga {{s:derived.loadSpreadMs}}.</p>
+    </header>
+    <figure class="fig"><!-- chart:browsers --><!-- /chart --></figure>
+    <p class="src">Lokalnie: Playwright, mediana 3 przebiegów, bez throttlingu (zdarzenie load) · Catchpoint WebPageTest: Frankfurt, Cable 5/1 Mb/s, mediana 3 przebiegów (Fully Loaded). Firefox niedostępny w Catchpoint.</p>
+  </div>
+</section>
+
+<section class="slide s-geo" data-t="{{raw:derived.farthestTotalMs}}" data-tl="{{ms:derived.farthestTotalMs}} · {{raw:derived.farthestCity}}" aria-label="Ekran 7: lokalizacje">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>{{raw:derived.geoHeadline}}</h2>
+      <p class="lede">{{raw:derived.geoLede}}</p>
+    </header>
+    <figure class="fig"><!-- chart:geo --><!-- /chart --></figure>
+    <p class="src">Catchpoint WebPageTest · Chrome · Desktop · Cable · 3 przebiegi, mediana wg Speed Index · odległość po kole wielkim od Warszawy</p>
+  </div>
+</section>
+
+<section class="slide s-net" data-t="30000" data-tl="30 s · limit testu" aria-label="Ekran 8: profile łącza">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>Na 4G strona ładuje się szybciej niż po kablu</h2>
+      <p class="lede">„Cable” w profilach testowych to tylko <strong>{{raw:derived.cableMbps}} Mb/s</strong>, a 4G: <strong>{{raw:derived.fourGMbps}} Mb/s</strong>. Przy {{mb1:derived.totalBytes}} wygrywa przepustowość, nie opóźnienie. Na 3G Fast strona {{raw:derived.slowLine}}</p>
+    </header>
+    <figure class="fig"><!-- chart:net --><!-- /chart --></figure>
+    <p class="src">Lokalnie: Playwright + CDP (Network.emulateNetworkConditions), Chrome, mediana 3 przebiegów · Catchpoint WebPageTest: Frankfurt, Chrome, przebieg medianowy z 3 (3G Fast: Document Complete nie osiągnięty przed limitem 30 s)</p>
+  </div>
+</section>
+
+<section class="slide s-next" data-t="30000" data-tl="co dalej" aria-label="Ekran 9: kolejne kroki">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-old"><b>Stara wersja</b>zajęcia 7 · przed optymalizacją</p>
+      <h2>Kroki 2 i 3 celują dokładnie w te paski</h2>
+      <p class="lede"><strong class="t-server">{{kb:derived.ownTextBytes}}</strong> tekstu z naszego serwera idzie dziś bez Gzip/Brotli. <strong class="t-paint">{{n:derived.refetchCount}} żądań</strong> wraca przy każdym wejściu, a <strong class="t-block">{{n:derived.blockingScripts}} skryptów</strong> blokuje renderowanie.</p>
+    </header>
+    <figure class="fig"><!-- chart:next --><!-- /chart --></figure>
+    <div class="legend-row">
+      <span class="key"><i class="k-zip"></i><b>Krok 2 · kompresja</b>&nbsp;HTML, CSS, JS, JSON z naszego serwera</span>
+      <span class="key"><i class="k-defer"></i><b>Krok 3 · defer</b>&nbsp;skrypty blokujące</span>
+      <span class="key"><i class="k-cache"></i><b>Krok 3 · cache</b>&nbsp;obrazy i statyczne pliki zamiast no-store</span>
+    </div>
+    <p class="src">Lighthouse 12.8.2 · desktop · first view · localhost · ten sam waterfall co na ekranie 1, kolory = krok optymalizacji</p>
+  </div>
+</section>
+
+<section class="slide s-how" data-t="0" data-tl="0 ms · nowe ładowanie" aria-label="Ekran 10: jak to zrobiliśmy">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Część 2 · optymalizacja</b>co zmieniliśmy i gdzie</p>
+      <h2>Ta sama strona, te same zdjęcia. Zmieniło się <span class="num t-paint">10</span> rzeczy</h2>
+      <p class="lede">Każdy wiersz to jeden problem ze starej wersji i jego poprawka. Kolejne ekrany ładują stronę od nowa, już po zmianach, i porównują ją ze starą wersją.</p>
+    </header>
+    <div class="how" role="table" aria-label="Zmiany w krokach 2 i 3">
+      <div class="how-row how-head" role="row"><span role="columnheader">Krok</span><span role="columnheader">Stara wersja</span><span role="columnheader">Zmiana</span><span role="columnheader">Gdzie</span></div>
+      <div class="how-row" role="row"><span class="how-step is-k2" role="cell">2</span><span role="cell">HTML, CSS, JS i JSON bez kompresji</span><span role="cell">Brotli/Gzip: middleware <code>compression</code></span><span class="how-file" role="cell">server.js</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">6 arkuszy CSS i Bootstrap z CDN blokują renderowanie</span><span role="cell">Potrzebny CSS (5 kB) w <code>&lt;style&gt;</code></span><span class="how-file" role="cell">gallery.krok3.html</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">8 skryptów w &lt;head&gt;, jQuery i Bootstrap nieużywane</span><span role="cell">Jeden skrypt z <code>defer</code></span><span class="how-file" role="cell">gallery-krok3.js</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">Główny obraz odkryty dopiero po CSS i JS</span><span role="cell"><code>&lt;link rel="preload" fetchpriority="high"&gt;</code></span><span class="how-file" role="cell">gallery.krok3.html</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">12 zdjęć karuzeli 1600 px pobieranych od razu</span><span role="cell">Lazy loading: <code>data-src</code>, autoplay po pierwszej interakcji</span><span class="how-file" role="cell">gallery-krok3.js</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">Plakaty 960 px dla miejsca 260 px</span><span role="cell"><code>srcset</code> 480 px i <code>loading="lazy"</code></span><span class="how-file" role="cell">gallery.krok3.html</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">Synchroniczny XHR telemetrii (787 kB) przed renderowaniem</span><span role="cell"><code>fetch</code> po zdarzeniu load, gdy przeglądarka jest bezczynna</span><span class="how-file" role="cell">gallery-krok3.js</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">1,5 s JS w jednym długim zadaniu</span><span role="cell">Po load, w kawałkach po 10 ms</span><span class="how-file" role="cell">gallery-krok3.js</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell"><code>Cache-Control: no-store</code> na wszystkim</span><span role="cell">Obrazy rok (<code>immutable</code>), CSS/JS dzień, HTML <code>no-cache</code> + ETag</span><span class="how-file" role="cell">server.js</span></div>
+      <div class="how-row" role="row"><span class="how-step" role="cell">3</span><span role="cell">Sztuczne opóźnienie serwera: HTML 800 ms, obraz 450 ms, API 1,2 s</span><span role="cell">Usunięte, serwer odpowiada od razu</span><span class="how-file" role="cell">server.js</span></div>
+    </div>
+    <p class="src">Uruchomienie: stara wersja <code>npm run start:baseline</code> · po kroku 2 <code>npm run start:krok2</code> · wersja zoptymalizowana <code>npm start</code> · wygląd strony bez zmian (porównany na zrzutach)</p>
+  </div>
+</section>
+
+<section class="slide s-bytes" data-t="{{raw:derived.afterLcpAfter}}" data-tl="{{ms:derived.afterLcpAfter}} · LCP po kroku 2" aria-label="Ekran 11: krok 2, bajty">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-k2"><b>Po kroku 2</b>kompresja · reszta jak w starej wersji</p>
+      <h2>Krok 2: Brotli oszczędza <span class="num t-paint">{{kb:derived.afterSaved}}</span> przy każdym wejściu</h2>
+      <p class="lede">Jedna linijka w <strong>server.js</strong> (middleware <strong>compression</strong>). Tekst z naszego serwera spada z <strong>{{kb:derived.afterTextBefore}}</strong> do <strong>{{kb:derived.afterTextAfter}}</strong>. Zdjęć WebP to nie dotyczy, więc strona nadal waży <strong>{{mb:derived.afterTotal}}</strong>.</p>
+    </header>
+    <figure class="fig"><!-- chart:bytes --><!-- /chart --></figure>
+    <p class="src">transferSize z Lighthouse 12.8.2 · desktop · first view · localhost · przed: zajęcia 7, po: server.js z kompresją (Brotli) · telemetria to powtarzany znak, więc kompresuje się skrajnie dobrze</p>
+  </div>
+</section>
+
+<section class="slide s-after" data-t="{{raw:derived.after3gAfter}}" data-tl="{{ms:derived.after3gAfter}} · 3G Fast po kroku 2" aria-label="Ekran 12: krok 2, czasy">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-k2"><b>Po kroku 2</b>kompresja · reszta jak w starej wersji</p>
+      <h2>Na 3G Fast LCP krótszy o <span class="num t-paint">{{s:derived.after3gLcpSaved}}</span>. Bez limitu łącza: bez zmian</h2>
+      <p class="lede">Synchroniczny XHR telemetrii przestaje czekać na 787 kB. W WebPageTest na 3G Fast LCP spada o <strong class="t-paint">{{s:derived.afterWpt3gLcpSaved}}</strong>, a strona mieści się w limicie 30 s (<strong>{{s:derived.afterWpt3gEnd}}</strong>). Bez throttlingu LCP zostaje na <strong>{{s:derived.afterLcpAfter}}</strong>, Lighthouse: <strong>{{raw:derived.afterLhAfter}} pkt</strong>. To zadanie dla kroku 3 na kolejnych ekranach.</p>
+    </header>
+    <figure class="fig"><!-- chart:ba --><!-- /chart --></figure>
+    <p class="src">Lokalnie: Playwright + CDP, Chrome, mediana 3 przebiegów (load) · WebPageTest: Catchpoint, Frankfurt, Chrome, przebieg medianowy z 3 (Fully Loaded) · jaśniejszy pasek: przed, ciemniejszy: po</p>
+  </div>
+</section>
+
+<section class="slide s-k3wf" data-t="{{raw:derived.k3LcpMs}}" data-tl="{{ms:derived.k3LcpMs}} · LCP po krokach 2 i 3" aria-label="Ekran 13: krok 3, waterfall">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Krok 3: główny obraz po <span class="num t-paint">{{s:derived.k3LcpMs}}</span> zamiast {{s:headline.lcpMs}}</h2>
+      <p class="lede">Ten sam waterfall co na ekranie 1, ale oś ma <strong>250 ms</strong>, a nie 7 s. Serwer odpowiada od razu, CSS siedzi w <strong>&lt;style&gt;</strong>, jedyny skrypt ma <strong>defer</strong>, obraz LCP zapowiada <strong>preload</strong>. Lighthouse widzi główny obraz po <strong class="t-paint">{{ms:derived.k3LhLcp}}</strong>, Playwright po {{ms:derived.k3LcpMs}}, z czego {{ms:derived.k3FloorMs}} to jego dolna granica.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3wf --><!-- /chart --></figure>
+    <p class="src">Lighthouse 12.8.2 · desktop · first view · localhost · przebieg medianowy · Playwright (Chrome, mediana 3 przebiegów): LCP {{ms:derived.k3LcpMs}}, {{n:derived.k3Requests}} żądań, {{mb:derived.k3Bytes}} · pusta strona z jednym nagłówkiem daje w Playwright FCP {{ms:derived.k3FloorMs}}: to dolna granica tego pomiaru</p>
+  </div>
+</section>
+
+<section class="slide s-k3path" data-t="{{raw:derived.k3LhLcp}}" data-tl="{{ms:derived.k3LhLcp}} · obraz na ekranie" aria-label="Ekran 14: ścieżka do pierwszego ekranu">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Łańcuch blokad zniknął, TBT nadal <span class="num">{{ms:derived.k3TbtAfter}}</span>. Tym razem uczciwie</h2>
+      <p class="lede">Telemetria idzie przez <strong>fetch po zdarzeniu load</strong>. Ciężki JS dalej liczy 1,5 s, ale po load i w kawałkach po 10 ms. Żadne zadanie nie przekracza 50 ms, nawet na 4× wolniejszym CPU telefonu, więc strona reaguje na kliknięcia, a długich zadań jest <strong class="t-paint">{{n:derived.k3LongTasks}}</strong>.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3path --><!-- /chart --></figure>
+    <p class="src">Lighthouse 12.8.2 · desktop · first view · przed: run 1, po: przebieg medianowy · localhost · TBT mobile po zmianach: {{ms:derived.k3MobileTbtAfter}}</p>
+  </div>
+</section>
+
+<section class="slide s-k3bytes" data-t="{{raw:derived.k3LcpMs}}" data-tl="{{mb:derived.k3Total}} · pierwsze wejście" aria-label="Ekran 15: waga po krokach 2 i 3">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Pierwsze wejście waży <span class="num t-paint">{{mb:derived.k3Total}}</span> zamiast {{mb1:derived.k3TotalBefore}}</h2>
+      <p class="lede">Lazy loading: karuzela pobiera 1 zdjęcie zamiast {{n:derived.carouselCount}}, a kolejne dopiero tuż przed pokazaniem. Plakaty mają <strong>srcset</strong> 480 px i <strong>loading="lazy"</strong>. jQuery i Bootstrap nie były na tej stronie używane, więc zniknęły.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3bytes --><!-- /chart --></figure>
+    <p class="src">transferSize z Lighthouse 12.8.2 · desktop · first view · localhost · przed: zajęcia 7, po: kroki 2 + 3 · obrazy poza pierwszym ekranem pobierają się dopiero przy przewijaniu</p>
+  </div>
+</section>
+
+<section class="slide s-k3cache" data-t="{{raw:derived.k3RvLcp}}" data-tl="{{ms:derived.k3RvLcp}} · LCP drugiego wejścia" aria-label="Ekran 16: drugie wejście po kroku 3">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Drugie wejście: <span class="num t-paint">{{n:derived.k3RvCached}} z {{n:derived.k3FvReqs}}</span> żądań z pamięci podręcznej</h2>
+      <p class="lede">Zamiast <strong>no-store</strong>: obrazy <strong>max-age=31536000, immutable</strong>, CSS i JS jeden dzień, HTML <strong>no-cache</strong> z ETag (odpowiedź 304). Drugie wejście pobiera <strong>{{kb:derived.k3RvBytes}}</strong>, a nie {{mb1:derived.k3TotalBefore}}.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3cache --><!-- /chart --></figure>
+    <p class="src">Playwright + CDP · Chrome · bez throttlingu · mediana 3 przebiegów (bajty) · kwadraty: żądania z Lighthouse (desktop, first view), zielone = 0 B przy repeat view</p>
+  </div>
+</section>
+
+<section class="slide s-k3browsers" data-t="{{raw:derived.k3WebkitLoad}}" data-tl="{{ms:derived.k3WebkitLoad}} · WebKit kończy" aria-label="Ekran 17: przeglądarki po krokach 2 i 3">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Każda przeglądarka pokazuje główny obraz przed <span class="num t-paint">{{s:derived.k3BrowserLcpMax}}</span></h2>
+      <p class="lede">Zmiany są w HTML i nagłówkach HTTP, więc działają w każdym silniku. Najbardziej zyskuje WebKit: load spada do <strong>{{s:derived.k3WebkitLoad}}</strong>.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3browsers --><!-- /chart --></figure>
+    <p class="src">Playwright · mediana 3 przebiegów · bez throttlingu · localhost · jaśniejszy pasek: zajęcia 7, ciemniejszy: kroki 2 + 3</p>
+  </div>
+</section>
+
+<section class="slide s-k3net" data-t="{{raw:derived.k33gLoad}}" data-tl="{{ms:derived.k33gLoad}} · 3G Fast po krokach 2 i 3" aria-label="Ekran 18: łącza po krokach 2 i 3">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Na 3G Fast LCP spada z <span class="num">{{s:derived.k33gLcpBefore}}</span> do <span class="num t-paint">{{s:derived.k33gLcp}}</span></h2>
+      <p class="lede">Na wolnym łączu liczy się każdy bajt przed pierwszym ekranem. Pobierany jest jeden obraz, a nie dwanaście, więc łącze nie dzieli przepustowości między {{n:derived.carouselCount}} zdjęć karuzeli.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3net --><!-- /chart --></figure>
+    <p class="src">Lokalnie: Playwright + CDP, Chrome, mediana 3 przebiegów (load) · WebPageTest: Catchpoint, Frankfurt, Chrome, przebieg medianowy z 3 (Fully Loaded) · jaśniejszy pasek: zajęcia 7, ciemniejszy: kroki 2 + 3</p>
+  </div>
+</section>
+<section class="slide s-k3geo" data-t="{{raw:derived.k3SpLcp}}" data-tl="{{ms:derived.k3SpLcp}} · São Paulo po krokach 2 i 3" aria-label="Ekran 19: lokalizacje po krokach 2 i 3">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>São Paulo: główny obraz po <span class="num t-paint">{{s:derived.k3SpLcp}}</span> zamiast {{s:derived.k3SpLcpBefore}}</h2>
+      <p class="lede">Każde żądanie płaci podróż do tunelu w Warszawie. Przed pierwszym ekranem jest ich teraz kilka, a nie kilkadziesiąt, więc różnica względem Frankfurtu spada z <strong>{{s:derived.k3SpGapBefore}}</strong> do <strong class="t-paint">{{s:derived.k3SpGap}}</strong>.</p>
+    </header>
+    <figure class="fig"><!-- chart:k3geo --><!-- /chart --></figure>
+    <p class="src">Catchpoint WebPageTest · Chrome · Desktop · Cable 5/1 Mb/s · 3 przebiegi, przebieg medianowy · jaśniejszy pasek: zajęcia 7, ciemniejszy: kroki 2 + 3</p>
+  </div>
+</section>
+<section class="slide s-sum" data-t="{{raw:derived.k3LcpMs}}" data-tl="{{ms:derived.k3LcpMs}} · LCP dziś" aria-label="Ekran 20: podsumowanie">
+  <div class="frame">
+    <header class="head">
+      <p class="phase is-new"><b>Wersja zoptymalizowana</b>kroki 2 + 3 · porównanie ze starą wersją</p>
+      <h2>Główny obraz <span class="num t-paint">{{raw:derived.k3LcpFactor}}×</span> szybciej, Lighthouse <span class="num">{{raw:derived.k3LhBefore}} → <span class="t-paint">{{raw:derived.k3LhAfter}}</span></span></h2>
+      <p class="lede">Lokalnie strona jest już przy dolnej granicy pomiaru (pusta strona: <strong>{{ms:derived.k3FloorMs}}</strong>). Różnicę robią teraz łącze i odległość: na 3G Fast i w São Paulo liczy się już tylko {{mb:derived.k3Total}} pierwszego wejścia i podróż przez tunel.</p>
+    </header>
+    <figure class="fig"><!-- chart:score --><!-- /chart --></figure>
+    <p class="src">Playwright (Chrome, mediana 3 przebiegów) i Lighthouse 12.8.2 (mediana 3 przebiegów) · localhost · zajęcia 7: start:baseline, krok 2: start:krok2, kroki 2 + 3: npm start</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="rail" aria-hidden="true">
+  <div class="rail-in"><div class="rail-fill"></div><div class="rail-needle"><b>0 ms</b></div></div>
+  <div class="rail-count">1 / 20</div>
+</nav>
+<p class="help"><kbd>→</kbd> dalej · <kbd>←</kbd> wstecz · <kbd>F</kbd> pełny ekran · <kbd>R</kbd> powtórz</p>
+<script src="story.js"></script>
+</body>
+</html>

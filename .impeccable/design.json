@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T06:27:29.655Z",
+  "title": "Design System: EventHub · Wodospad sieciowy",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ruled Paper",
+        "canonical": "oklch(96.8% 0.005 117.9)",
+        "tonalRamp": [
+          "oklch(15% 0.003 117.9)",
+          "oklch(27% 0.003 117.9)",
+          "oklch(39% 0.004 117.9)",
+          "oklch(51% 0.005 117.9)",
+          "oklch(63% 0.005 117.9)",
+          "oklch(75% 0.004 117.9)",
+          "oklch(86% 0.003 117.9)",
+          "oklch(95% 0.003 117.9)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "oklch(93.7% 0.010 119.6)",
+        "tonalRamp": [
+          "oklch(15% 0.005 119.6)",
+          "oklch(27% 0.006 119.6)",
+          "oklch(39% 0.008 119.6)",
+          "oklch(51% 0.009 119.6)",
+          "oklch(63% 0.009 119.6)",
+          "oklch(75% 0.007 119.6)",
+          "oklch(86% 0.006 119.6)",
+          "oklch(95% 0.005 119.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(19.9% 0.015 261.6)",
+        "tonalRamp": [
+          "oklch(15% 0.007 261.6)",
+          "oklch(27% 0.010 261.6)",
+          "oklch(39% 0.012 261.6)",
+          "oklch(51% 0.015 261.6)",
+          "oklch(63% 0.014 261.6)",
+          "oklch(75% 0.011 261.6)",
+          "oklch(86% 0.009 261.6)",
+          "oklch(95% 0.007 261.6)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(37.3% 0.021 259.4)",
+        "tonalRamp": [
+          "oklch(15% 0.010 259.4)",
+          "oklch(27% 0.013 259.4)",
+          "oklch(39% 0.017 259.4)",
+          "oklch(51% 0.020 259.4)",
+          "oklch(63% 0.019 259.4)",
+          "oklch(75% 0.016 259.4)",
+          "oklch(86% 0.013 259.4)",
+          "oklch(95% 0.010 259.4)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "oklch(50.4% 0.020 256.3)",
+        "tonalRamp": [
+          "oklch(15% 0.010 256.3)",
+          "oklch(27% 0.013 256.3)",
+          "oklch(39% 0.016 256.3)",
+          "oklch(51% 0.019 256.3)",
+          "oklch(63% 0.018 256.3)",
+          "oklch(75% 0.015 256.3)",
+          "oklch(86% 0.012 256.3)",
+          "oklch(95% 0.010 256.3)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(86.1% 0.014 124.6)",
+        "tonalRamp": [
+          "oklch(15% 0.007 124.6)",
+          "oklch(27% 0.009 124.6)",
+          "oklch(39% 0.011 124.6)",
+          "oklch(51% 0.014 124.6)",
+          "oklch(63% 0.013 124.6)",
+          "oklch(75% 0.011 124.6)",
+          "oklch(86% 0.009 124.6)",
+          "oklch(95% 0.007 124.6)"
+        ]
+      },
+      "server": {
+        "role": "primary",
+        "displayName": "Server Blue",
+        "canonical": "oklch(56.1% 0.178 260.3)",
+        "tonalRamp": [
+          "oklch(15% 0.086 260.3)",
+          "oklch(27% 0.113 260.3)",
+          "oklch(39% 0.141 260.3)",
+          "oklch(51% 0.169 260.3)",
+          "oklch(63% 0.160 260.3)",
+          "oklch(75% 0.132 260.3)",
+          "oklch(86% 0.106 260.3)",
+          "oklch(95% 0.086 260.3)"
+        ]
+      },
+      "server-ink": {
+        "role": "primary",
+        "displayName": "Server Ink",
+        "canonical": "oklch(48.3% 0.157 260.6)",
+        "tonalRamp": [
+          "oklch(15% 0.075 260.6)",
+          "oklch(27% 0.100 260.6)",
+          "oklch(39% 0.124 260.6)",
+          "oklch(51% 0.149 260.6)",
+          "oklch(63% 0.140 260.6)",
+          "oklch(75% 0.116 260.6)",
+          "oklch(86% 0.094 260.6)",
+          "oklch(95% 0.075 260.6)"
+        ]
+      },
+      "block": {
+        "role": "primary",
+        "displayName": "Blocking Orange",
+        "canonical": "oklch(73.2% 0.159 58.9)",
+        "tonalRamp": [
+          "oklch(15% 0.076 58.9)",
+          "oklch(27% 0.101 58.9)",
+          "oklch(39% 0.126 58.9)",
+          "oklch(51% 0.150 58.9)",
+          "oklch(63% 0.142 58.9)",
+          "oklch(75% 0.117 58.9)",
+          "oklch(86% 0.095 58.9)",
+          "oklch(95% 0.076 58.9)"
+        ]
+      },
+      "block-2": {
+        "role": "primary",
+        "displayName": "Pale Orange",
+        "canonical": "oklch(82.6% 0.108 66.3)",
+        "tonalRamp": [
+          "oklch(15% 0.052 66.3)",
+          "oklch(27% 0.069 66.3)",
+          "oklch(39% 0.086 66.3)",
+          "oklch(51% 0.103 66.3)",
+          "oklch(63% 0.097 66.3)",
+          "oklch(75% 0.080 66.3)",
+          "oklch(86% 0.065 66.3)",
+          "oklch(95% 0.052 66.3)"
+        ]
+      },
+      "block-ink": {
+        "role": "primary",
+        "displayName": "Orange Ink",
+        "canonical": "oklch(57.2% 0.134 55.7)",
+        "tonalRamp": [
+          "oklch(15% 0.064 55.7)",
+          "oklch(27% 0.085 55.7)",
+          "oklch(39% 0.106 55.7)",
+          "oklch(51% 0.127 55.7)",
+          "oklch(63% 0.120 55.7)",
+          "oklch(75% 0.099 55.7)",
+          "oklch(86% 0.080 55.7)",
+          "oklch(95% 0.064 55.7)"
+        ]
+      },
+      "cpu": {
+        "role": "primary",
+        "displayName": "Main-thread Red",
+        "canonical": "oklch(61.1% 0.200 31.5)",
+        "tonalRamp": [
+          "oklch(15% 0.096 31.5)",
+          "oklch(27% 0.127 31.5)",
+          "oklch(39% 0.158 31.5)",
+          "oklch(51% 0.189 31.5)",
+          "oklch(63% 0.179 31.5)",
+          "oklch(75% 0.148 31.5)",
+          "oklch(86% 0.119 31.5)",
+          "oklch(95% 0.096 31.5)"
+        ]
+      },
+      "cpu-ink": {
+        "role": "primary",
+        "displayName": "Red Ink",
+        "canonical": "oklch(51.9% 0.176 31.7)",
+        "tonalRamp": [
+          "oklch(15% 0.084 31.7)",
+          "oklch(27% 0.112 31.7)",
+          "oklch(39% 0.139 31.7)",
+          "oklch(51% 0.167 31.7)",
+          "oklch(63% 0.158 31.7)",
+          "oklch(75% 0.130 31.7)",
+          "oklch(86% 0.105 31.7)",
+          "oklch(95% 0.084 31.7)"
+        ]
+      },
+      "paint": {
+        "role": "primary",
+        "displayName": "Paint Green",
+        "canonical": "oklch(62.0% 0.122 165.2)",
+        "tonalRamp": [
+          "oklch(15% 0.059 165.2)",
+          "oklch(27% 0.078 165.2)",
+          "oklch(39% 0.097 165.2)",
+          "oklch(51% 0.116 165.2)",
+          "oklch(63% 0.109 165.2)",
+          "oklch(75% 0.090 165.2)",
+          "oklch(86% 0.073 165.2)",
+          "oklch(95% 0.059 165.2)"
+        ]
+      },
+      "paint-ink": {
+        "role": "primary",
+        "displayName": "Green Ink",
+        "canonical": "oklch(51.6% 0.102 165.0)",
+        "tonalRamp": [
+          "oklch(15% 0.049 165.0)",
+          "oklch(27% 0.065 165.0)",
+          "oklch(39% 0.081 165.0)",
+          "oklch(51% 0.097 165.0)",
+          "oklch(63% 0.092 165.0)",
+          "oklch(75% 0.076 165.0)",
+          "oklch(86% 0.061 165.0)",
+          "oklch(95% 0.049 165.0)"
+        ]
+      },
+      "img-2": {
+        "role": "neutral",
+        "displayName": "Image Grey 2",
+        "canonical": "oklch(43.6% 0.021 256.4)",
+        "tonalRamp": [
+          "oklch(15% 0.010 256.4)",
+          "oklch(27% 0.013 256.4)",
+          "oklch(39% 0.017 256.4)",
+          "oklch(51% 0.020 256.4)",
+          "oklch(63% 0.019 256.4)",
+          "oklch(75% 0.015 256.4)",
+          "oklch(86% 0.012 256.4)",
+          "oklch(95% 0.010 256.4)"
+        ]
+      },
+      "img-3": {
+        "role": "neutral",
+        "displayName": "Image Grey 3",
+        "canonical": "oklch(65.7% 0.016 254.6)",
+        "tonalRamp": [
+          "oklch(15% 0.008 254.6)",
+          "oklch(27% 0.010 254.6)",
+          "oklch(39% 0.012 254.6)",
+          "oklch(51% 0.015 254.6)",
+          "oklch(63% 0.014 254.6)",
+          "oklch(75% 0.012 254.6)",
+          "oklch(86% 0.009 254.6)",
+          "oklch(95% 0.008 254.6)"
+        ]
+      },
+      "tail": {
+        "role": "neutral",
+        "displayName": "Tail Grey",
+        "canonical": "oklch(84.3% 0.013 126.4)",
+        "tonalRamp": [
+          "oklch(15% 0.006 126.4)",
+          "oklch(27% 0.008 126.4)",
+          "oklch(39% 0.010 126.4)",
+          "oklch(51% 0.012 126.4)",
+          "oklch(63% 0.012 126.4)",
+          "oklch(75% 0.010 126.4)",
+          "oklch(86% 0.008 126.4)",
+          "oklch(95% 0.006 126.4)"
+        ]
+      },
+      "tail-cut": {
+        "role": "neutral",
+        "displayName": "Cut Tail",
+        "canonical": "oklch(85.5% 0.054 31.0)",
+        "tonalRamp": [
+          "oklch(15% 0.026 31.0)",
+          "oklch(27% 0.035 31.0)",
+          "oklch(39% 0.043 31.0)",
+          "oklch(51% 0.052 31.0)",
+          "oklch(63% 0.049 31.0)",
+          "oklch(75% 0.040 31.0)",
+          "oklch(86% 0.032 31.0)",
+          "oklch(95% 0.026 31.0)"
+        ]
+      },
+      "on-phase": {
+        "role": "neutral",
+        "displayName": "On-phase White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(39% 0 0)",
+          "oklch(51% 0 0)",
+          "oklch(63% 0 0)",
+          "oklch(75% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen 1 thesis headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One insight sentence per screen, columns 1–8."
+      },
+      "body": {
+        "displayName": "Lede",
+        "purpose": "Right-hand lede, columns 9–12, ink-2 with phase-ink strong terms."
+      },
+      "label": {
+        "displayName": "Mono label",
+        "purpose": "Source line, captions, ruler ticks: anything measured."
+      },
+      "label-strong": {
+        "displayName": "Mono label strong",
+        "purpose": "Time-ruler needle label."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All reveals, ruler fill and needle travel."
+      },
+      {
+        "name": "ease-race",
+        "value": "cubic-bezier(0.3, 0, 0.4, 1)",
+        "purpose": "Race bars, near-linear so growth reads as speed."
+      },
+      {
+        "name": "bar-grow",
+        "value": "scaleX 0→1, var(--t, 0.9s), delay = 0.2s + startMs/1000 × 0.32–0.42",
+        "purpose": "Bars replay the page load at scaled real time."
+      },
+      {
+        "name": "cell-pop",
+        "value": "scale 0.2→1, 0.5s, 22ms stagger",
+        "purpose": "Waffle and cache cells."
+      },
+      {
+        "name": "fade",
+        "value": "opacity + blur(4px)→0, 0.7s",
+        "purpose": "Annotations and markers, after the mark they describe."
+      },
+      {
+        "name": "head-rise",
+        "value": "translateY(1u) + blur(6px)→0, 0.8s; lede +0.15s",
+        "purpose": "Headline and lede on slide entry."
+      },
+      {
+        "name": "count-up",
+        "value": "1.1s, exponential ease-out (1 − 2^(−10p))",
+        "purpose": "Headline numbers count from zero."
+      },
+      {
+        "name": "ruler",
+        "value": "1.1s",
+        "purpose": "Ruler fill width and needle position."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce → no animation, final numbers, instant scroll",
+        "purpose": "Final state only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "frame",
+        "value": "16:9 letterbox via 1u = min(1vw, 1.7778vh)"
+      },
+      {
+        "name": "print",
+        "value": "@page 1600×900px, 1u = 16px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Time Ruler",
+      "kind": "nav",
+      "refersTo": "rail-needle",
+      "description": "Fixed bottom progress rail on a square-root 0–30 s scale; red fill and needle mark the current moment.",
+      "html": "<div class=\"ds-rail\"><div class=\"ds-rail-in\"><div class=\"ds-tick\" style=\"left:0%\"><span>0</span></div><div class=\"ds-tick\" style=\"left:18.3%\"><span>1 s</span></div><div class=\"ds-tick\" style=\"left:25.8%\"><span>2 s</span></div><div class=\"ds-tick\" style=\"left:40.8%\"><span>5 s</span></div><div class=\"ds-tick\" style=\"left:57.7%\"><span>10 s</span></div><div class=\"ds-tick\" style=\"left:100%\"><span>30 s</span></div><div class=\"ds-fill\" style=\"width:27.6%\"></div><div class=\"ds-needle\" style=\"left:27.6%\"><b>2 293 ms · obraz LCP pobrany</b></div></div></div>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-rail{position:relative;height:120px;background:var(--paper);padding:0 40px}.ds-rail-in{position:absolute;left:40px;right:40px;bottom:36px;height:30px;border-top:2px solid var(--ink)}.ds-tick{position:absolute;top:-2px;width:2px;height:12px;background:var(--ink);transform:translateX(-1px)}.ds-tick span{position:absolute;top:14px;left:50%;transform:translateX(-50%);font:16px var(--mono);color:var(--ink-2);white-space:nowrap}.ds-fill{position:absolute;left:0;top:-2px;height:4px;background:var(--cpu);transition:width 1.1s var(--ease)}.ds-needle{position:absolute;top:-46px;transition:left 1.1s var(--ease)}.ds-needle::after{content:'';position:absolute;left:-1px;top:27px;width:3px;height:27px;background:var(--cpu)}.ds-needle b{position:absolute;bottom:-3px;left:8px;font:600 17px var(--mono);color:#fff;background:var(--cpu-ink);padding:.25em .6em;border-radius:3px;white-space:nowrap}"
+    },
+    {
+      "name": "Slide Head",
+      "kind": "custom",
+      "refersTo": "lede",
+      "description": "Heavy Archivo insight headline with one phase-ink number, lede on the right.",
+      "html": "<header class=\"ds-head\"><h2>Drugie wejście oszczędza tylko <span class=\"ds-paint\">6,8%</span> bajtów</h2><p class=\"ds-lede\">Nasz serwer wysyła <strong>Cache-Control: no-store</strong>, więc z pamięci podręcznej przychodzi tylko 6 bibliotek z CDN.</p></header>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-head{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:end;background:var(--paper);padding:24px;color:var(--ink)}.ds-head h2{margin:0;font:850 52px/1.02 var(--display);letter-spacing:-0.035em;text-wrap:balance;font-variant-numeric:tabular-nums lining-nums}.ds-paint{color:var(--paint-ink)}.ds-lede{margin:0;font:400 20px/1.38 var(--display);color:var(--ink-2)}.ds-lede strong{color:var(--ink);font-weight:750}"
+    },
+    {
+      "name": "Source Line",
+      "kind": "custom",
+      "refersTo": "source-line",
+      "description": "Mono provenance line at the foot of every screen.",
+      "html": "<p class=\"ds-src\">Lighthouse 12.8.2 · desktop · first view · localhost · mediana 3 przebiegów</p>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-src{margin:0;padding:16px 24px;background:var(--paper);font:400 15px var(--mono);letter-spacing:.01em;color:var(--ink-2)}"
+    },
+    {
+      "name": "Lane Chart",
+      "kind": "custom",
+      "description": "Phase-coloured lane bars with Archivo lane labels, mono values, dashed paint marker and dotted red wait gap.",
+      "html": "<svg class=\"ds-ch\" viewBox=\"0 0 800 260\" xmlns=\"http://www.w3.org/2000/svg\"><line class=\"g\" x1=\"200\" x2=\"200\" y1=\"10\" y2=\"220\"/><line class=\"g\" x1=\"400\" x2=\"400\" y1=\"10\" y2=\"220\"/><line class=\"g\" x1=\"600\" x2=\"600\" y1=\"10\" y2=\"220\"/><text class=\"ll\" x=\"180\" y=\"42\" text-anchor=\"end\">HTML (serwer)</text><rect fill=\"#2f6fdb\" x=\"200\" y=\"20\" width=\"90\" height=\"34\" rx=\"3\"/><text class=\"v\" x=\"302\" y=\"44\">814 ms czekania</text><text class=\"ll\" x=\"180\" y=\"102\" text-anchor=\"end\">JS blokujące</text><rect fill=\"#f08c2b\" x=\"290\" y=\"80\" width=\"160\" height=\"34\" rx=\"3\"/><text class=\"ll\" x=\"180\" y=\"162\" text-anchor=\"end\">Wątek główny</text><rect fill=\"#e2432b\" x=\"420\" y=\"140\" width=\"200\" height=\"34\" rx=\"3\"/><text class=\"in\" x=\"606\" y=\"164\" text-anchor=\"end\">2 713 ms</text><line class=\"gap\" x1=\"450\" x2=\"700\" y1=\"200\" y2=\"200\"/><g class=\"mk\"><line x1=\"700\" x2=\"700\" y1=\"10\" y2=\"220\"/><text x=\"692\" y=\"24\" text-anchor=\"end\">LCP 4,7 s</text></g><line class=\"b\" x1=\"200\" x2=\"780\" y1=\"220\" y2=\"220\"/></svg>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-ch{display:block;width:100%;background:var(--paper)}.ds-ch text{font-family:var(--mono);fill:var(--ink-2)}.ds-ch .g{stroke:var(--rule);stroke-width:1}.ds-ch .b{stroke:var(--ink-3);stroke-width:1.5}.ds-ch .ll{font:700 20px var(--display);fill:var(--ink)}.ds-ch .v{font-size:16px}.ds-ch .in{font-size:16px;font-weight:700;fill:#fff}.ds-ch .gap{stroke:var(--cpu);stroke-width:4;stroke-dasharray:2 7;stroke-linecap:round}.ds-ch .mk line{stroke:var(--paint);stroke-width:2.5;stroke-dasharray:6 5}.ds-ch .mk text{font-size:16px;font-weight:700;fill:var(--paint-ink)}.ds-ch rect{transition:opacity .2s}.ds-ch rect:hover{opacity:.85}"
+    },
+    {
+      "name": "Leader Annotation",
+      "kind": "custom",
+      "description": "Dot on the mark, ink elbow leader, Archivo head and mono technical line.",
+      "html": "<svg class=\"ds-an\" viewBox=\"0 0 600 200\" xmlns=\"http://www.w3.org/2000/svg\"><rect fill=\"#e2432b\" x=\"200\" y=\"20\" width=\"240\" height=\"10\" rx=\"1.5\"/><circle cx=\"320\" cy=\"25\" r=\"4\" fill=\"#12161d\"/><path d=\"M320 25 L60 25 L60 120\" fill=\"none\" stroke=\"#12161d\" stroke-width=\"1.5\"/><text class=\"h\" x=\"60\" y=\"146\">Telemetria: 787 kB</text><text class=\"t\" x=\"60\" y=\"174\">synchroniczny XHR</text></svg>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-an{display:block;width:100%;background:var(--paper)}.ds-an .h{font:750 24px var(--display);fill:var(--ink)}.ds-an .t{font:400 18px var(--mono);fill:var(--ink-2)}"
+    },
+    {
+      "name": "Legend Key",
+      "kind": "chip",
+      "refersTo": "legend-key",
+      "description": "Swatch + bold term + description; used only when labels on the data cannot carry the mapping.",
+      "html": "<div class=\"ds-keys\"><span class=\"ds-key\"><i style=\"background:#2f6fdb\"></i><b>Krok 2 · kompresja</b> HTML, CSS, JS, JSON</span><span class=\"ds-key\"><i style=\"background:#f08c2b\"></i><b>Krok 3 · defer</b> skrypty blokujące</span><span class=\"ds-key\"><i style=\"background:#1f9d74\"></i><b>Krok 3 · cache</b> zamiast no-store</span></div>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-keys{display:flex;gap:40px;flex-wrap:wrap;padding:16px 24px;background:var(--paper);font:400 18px var(--display);color:var(--ink)}.ds-key{display:inline-flex;align-items:center;gap:.5em}.ds-key i{display:inline-block;width:1em;height:1em;border-radius:2px}.ds-key b{font-weight:750}"
+    },
+    {
+      "name": "Keyboard Hint",
+      "kind": "custom",
+      "description": "Mono hint revealed on pointer hover.",
+      "html": "<p class=\"ds-help\"><kbd>→</kbd> dalej · <kbd>←</kbd> wstecz · <kbd>F</kbd> pełny ekran · <kbd>R</kbd> powtórz</p>",
+      "css": ":host{--u:min(1vw,1.7778vh);--paper:#f4f5f1;--paper-2:#e9ebe4;--ink:#12161d;--ink-2:#3a414c;--ink-3:#5d6570;--rule:#cfd3c9;--server:#2f6fdb;--server-ink:#2459b5;--block:#f08c2b;--cpu:#e2432b;--cpu-ink:#b8301b;--paint:#1f9d74;--paint-ink:#157a59;--ease:cubic-bezier(0.16,1,0.3,1);--display:\"Archivo\",system-ui,sans-serif;--mono:\"Martian Mono\",ui-monospace,monospace;} .ds-help{margin:0;padding:16px 24px;background:var(--paper);font:400 13px var(--mono);color:var(--ink-3);opacity:.35;transition:opacity .4s}.ds-help:hover{opacity:1}.ds-help kbd{font-family:inherit;border:1px solid var(--rule);border-radius:3px;padding:.05em .4em;background:var(--paper)}.ds-help kbd:focus-visible{outline:3px solid var(--server);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Page Load",
+    "overview": "The presentation is a single load of `/gallery.html`, stretched across nine projected screens. Every screen is a moment on the same 0 → 30 s timeline, and the bottom time ruler doubles as the progress bar. The language is the network waterfall chart (DevTools, WebPageTest) taken seriously as a graphic tradition: hand-built SVG from measured data, a visible 12-column hairline armature behind every frame, and annotations hung on elbow leader lines.\n\nLight paper ground, because it is projected in a lit classroom. Colour is reserved for the phases of a page load and nothing else; headlines are near-black Archivo at heavy weight with one phase-coloured number at most. Measurements, axes, sources and the ruler speak in Martian Mono. Density is one insight per screen: headline + lede across the top, one chart filling the frame, one source line at the foot.",
+    "keyCharacteristics": [
+      "Phase colours are law, shared by every chart, headline accent and legend.",
+      "One unit (1u = 1/100 of the 16:9 frame) drives all type and spacing; the frame letterboxes on any viewport.",
+      "Visible 12-column hairline grid; charts sit on it.",
+      "Flat: no shadows, no cards, no gradients. Depth is order in time.",
+      "One authored replay per screen; reduced motion and print show the final state."
+    ],
+    "rules": [
+      {
+        "name": "The Ink Twin Rule",
+        "body": "Every phase colour used as text switches to its darker ink twin (server-ink, block-ink, cpu-ink, paint-ink); the saturated fill is for marks only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Recolour Rule",
+        "body": "A chart may be recoloured to answer a new question (screen 9: step 2 / step 3), but the new mapping must stay inside the law's meanings (compression = server blue, defer = blocking orange, cache = savings green) and everything off-topic drops to a hairline grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measured-in-Mono Rule",
+        "body": "Numbers that are measurements (axes, sources, chart values, the ruler) are Martian Mono. Numbers inside a headline stay Archivo with tabular lining figures and may take one phase ink.",
+        "section": "typography"
+      },
+      {
+        "name": "The Polish Number Rule",
+        "body": "Decimal comma, thin no-break space as thousands separator, no-break space before units (`4 724 ms`, `4,7 s`, `2,9 MB`). Formatting lives in the chart generator, never typed by hand.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing floats. Separation is a hairline, a lane well, or space on the grid.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do map every coloured mark to the Phase Law and use the ink twin for coloured text.",
+      "Do size type and spacing in u so the 16:9 frame scales as one image.",
+      "Do keep the 12-column hairline armature visible and set charts on it.",
+      "Do put a Martian Mono source line on every screen, naming tool, profile, view and runs.",
+      "Do label on the data (leaders, inside-bar values, marker labels) before reaching for a legend.",
+      "Do declare each screen's moment on the ruler (`data-t`, `data-tl`) so the needle tells the story's time.",
+      "Do render the final state for reduced motion and print."
+    ],
+    "donts": [
+      "Don't use any colour outside the phase law for decoration, emphasis or branding.",
+      "Don't use shadows, cards, gradients or rounded containers; the system is flat paper.",
+      "Don't put a measured number in Archivo inside a chart or source line; measurements are mono.",
+      "Don't type numbers by hand in the template; they come from `story-data.json` via the generator's Polish formatters.",
+      "Don't animate more than one authored moment per screen, or animate anything that is not a data mark, headline or number."
+    ]
+  }
+}

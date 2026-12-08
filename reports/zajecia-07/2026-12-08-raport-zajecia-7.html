@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventHub — Raport zajęcia 7 (2026-12-08)</title>
+    <link rel="stylesheet" href="../theme/report.css" />
+  </head>
+  <body class="report">
+    <div class="report-shell">
+      <nav class="report-toolbar" aria-label="Narzędzia raportu">
+        <a href="../index.html">← Spis raportów</a>
+        <a href="prezentacja/index.html">Prezentacja (wykresy)</a>
+        <button type="button" onclick="window.print()">Drukuj / PDF</button>
+      </nav>
+
+      <header class="report-header">
+        <p class="report-header__brand">EventHub · Raport zaliczeniowy</p>
+        <h1 class="report-header__title">Zajęcia 7</h1>
+        <p class="report-header__subtitle">
+          Strona testowa ~5 MB i pomiary: lokalizacje, First View vs Repeat View, przeglądarki,
+          profile łącza — oraz kroki 2 i 3: kompresja, cache i ścieżka renderowania
+        </p>
+      </header>
+
+      <dl class="report-meta">
+        <div>
+          <dt>Data przygotowania</dt>
+          <dd>2026-12-08</dd>
+        </div>
+        <div>
+          <dt>Zajęcia</dt>
+          <dd>7</dd>
+        </div>
+        <div>
+          <dt>Zespół</dt>
+          <dd>Jan Naklicki (294693), Kajetan Koński (273097)</dd>
+        </div>
+        <div>
+          <dt>Projekt</dt>
+          <dd>EventHub</dd>
+        </div>
+      </dl>
+
+      <section class="report-section" id="postep-od-zajec-5">
+        <h2>1. Postęp od zajęć 5</h2>
+        <p>
+          Po wdrożeniu kroku 1 (obrazy WebP) przygotowano stronę testową o wadze około 5 MB oraz
+          powtarzalne narzędzia pomiarowe. Wykonano pierwsze rzeczywiste pomiary aplikacji
+          w czterech wymiarach: lokalizacja testu, pierwsza wizyta vs wizyta z cache, przeglądarka
+          i profil łącza.
+        </p>
+        <ul class="checklist">
+          <li class="is-done">Strona <code>/gallery.html</code> doprowadzona do ~4,9 MB przy pierwszym wejściu.</li>
+          <li class="is-done">Skrypty pomiarowe: bramka wagi, macierz Playwright, seria Lighthouse.</li>
+          <li class="is-done">Pomiary lokalne: Chrome, Edge, Firefox, WebKit; 4 profile łącza; FV i RV; po 3 przebiegi.</li>
+          <li class="is-done">Publiczny URL przez Cloudflare Tunnel bez kompresji po drodze.</li>
+          <li class="is-done">WebPageTest z trzech lokalizacji (Mediolan, Ohio, Tokio) i trzech profili łącza (WiFi, 4G, 3G Fast).</li>
+        </ul>
+      </section>
+
+      <section class="report-section" id="strona-testowa">
+        <h2>2. Strona testowa ~5 MB</h2>
+        <p>
+          Przed zmianą <code>/gallery.html</code> pobierała przy pierwszym wejściu 3,96 MB
+          (37 żądań) — większość obrazów galerii jest ładowana leniwie. Aby uzyskać wagę
+          około 5 MB, dodano realistyczne elementy typowe dla portalu wydarzeń, nie cofając
+          optymalizacji z kroku 1.
+        </p>
+        <figure class="report-figure"><!-- chart:waffle --><svg class="ch ch-waffle" viewBox="0 0 1600 660" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch21-t ch21-d" xmlns="http://www.w3.org/2000/svg"><title id="ch21-t">Z czego składa się 4,9 MB</title><desc id="ch21-d">Siatka 100 kwadratów, każdy to 1% bajtów strony (49 kB). Karuzela: 12 × WebP 1600 px: 2 900 kB (59,4%); Telemetria JSON (sync XHR): 787 kB (16,1%); Plakaty: 12 × WebP 960 px: 705 kB (14,4%); Font Awesome (CSS + fonty): 203 kB (4,1%); Galeria: WebP 480 px (lazy): 130 kB (2,7%); jQuery + Bootstrap (CDN): 129 kB (2,6%); HTML: 21 kB (0,4%); Własne CSS + JS: 12 kB (0,2%); Inne: 0 kB (0,0%)</desc><rect class="ch-cell ph-img1" x="40" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="102" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="164" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="226" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="288" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="350" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="412" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="474" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="536" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="598" y="20" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="40" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="102" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="164" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="226" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="288" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="350" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="412" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="474" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="536" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="598" y="82" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="40" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="102" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="164" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="226" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="288" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="350" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="412" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="474" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="536" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="598" y="144" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="40" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="102" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="164" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="226" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="288" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="350" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="412" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="474" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="536" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="598" y="206" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="40" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="102" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="164" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="226" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="288" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="350" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="412" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="474" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="536" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="598" y="268" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="40" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="102" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="164" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="226" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="288" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="350" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="412" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="474" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-img1" x="536" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="598" y="330" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="40" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="102" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="164" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="226" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="288" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="350" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="412" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="474" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="536" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="598" y="392" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="40" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="102" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="164" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="226" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-cpu" x="288" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="350" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="412" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="474" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="536" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="598" y="454" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="40" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="102" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="164" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="226" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="288" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="350" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="412" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="474" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-img2" x="536" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-block2" x="598" y="516" width="56" height="56" rx="3"/><rect class="ch-cell ph-block2" x="40" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-block2" x="102" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-block2" x="164" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-img3" x="226" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-img3" x="288" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-img3" x="350" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-block" x="412" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-block" x="474" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-block" x="536" y="578" width="56" height="56" rx="3"/><rect class="ch-cell ph-muted" x="598" y="578" width="56" height="56" rx="3"/><g class="ch-anno"><rect class="ph-img1" x="706" y="34" width="22" height="22" rx="3"/><text class="ch-big" x="744" y="56">59%</text><text class="ch-anno-h" x="890" y="38">Karuzela: 12 × WebP 1600 px</text><text class="ch-anno-t" x="890" y="70">2 900 kB · 12 plików</text></g><g class="ch-anno"><rect class="ph-cpu" x="706" y="125" width="22" height="22" rx="3"/><text class="ch-big" x="744" y="147">16%</text><text class="ch-anno-h" x="890" y="129">Telemetria JSON (sync XHR)</text><text class="ch-anno-t" x="890" y="161">787 kB · 1 plik</text></g><g class="ch-anno"><rect class="ph-img2" x="706" y="216" width="22" height="22" rx="3"/><text class="ch-big" x="744" y="238">14%</text><text class="ch-anno-h" x="890" y="220">Plakaty: 12 × WebP 960 px</text><text class="ch-anno-t" x="890" y="252">705 kB · 12 plików</text></g><g class="ch-anno"><rect class="ph-block2" x="706" y="307" width="22" height="22" rx="3"/><text class="ch-big" x="744" y="329">4%</text><text class="ch-anno-h" x="890" y="311">Font Awesome (CSS + fonty)</text><text class="ch-anno-t" x="890" y="343">203 kB · 3 pliki</text></g><g class="ch-anno"><rect class="ph-img3" x="706" y="398" width="22" height="22" rx="3"/><text class="ch-big" x="744" y="420">3%</text><text class="ch-anno-h" x="890" y="402">Galeria: WebP 480 px (lazy)</text><text class="ch-anno-t" x="890" y="434">130 kB · 8 plików</text></g><g class="ch-anno"><rect class="ph-block" x="706" y="489" width="22" height="22" rx="3"/><text class="ch-big" x="744" y="511">3%</text><text class="ch-anno-h" x="890" y="493">jQuery + Bootstrap (CDN)</text><text class="ch-anno-t" x="890" y="525">129 kB · 3 pliki</text></g><g class="ch-anno"><rect class="ph-muted" x="706" y="576" width="22" height="22" rx="3"/><text class="ch-anno-t" x="744" y="594">Reszta (HTML, Własne, Inne): 33 kB · 0,7%</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 2.</strong> Skład wagi strony: 100 kwadratów, każdy to 1% bajtów pierwszego wejścia (transferSize z Lighthouse, desktop, first view).</figcaption>
+        </figure>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Zawartość</th>
+              <th>Wpływ na wagę</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Karuzela „Wyróżnione wydarzenia”</td>
+              <td>12 slajdów WebP 1600×900, ładowane od razu (jak w typowych karuzelach); obsługiwana przez istniejący <code>carousel.js</code></td>
+              <td>ok. 2,9 MB</td>
+            </tr>
+            <tr>
+              <td>Pasek „Plakaty nadchodzących wydarzeń”</td>
+              <td>12 plakatów WebP 960×540 bez lazy loading</td>
+              <td>ok. 0,7 MB</td>
+            </tr>
+            <tr>
+              <td>Ikony Font Awesome</td>
+              <td>Ikony w podpisach (data, miejsce, cena) — pobranie fontów <code>fa-solid-900.woff2</code> i <code>fa-regular-400.woff2</code></td>
+              <td>ok. 0,2 MB</td>
+            </tr>
+            <tr>
+              <td>Galeria i archiwum z kroku 1</td>
+              <td>Bez zmian: <code>srcset</code>, <code>sizes</code>, <code>loading="lazy"</code></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Pomiar (Chromium, viewport 1350×940, pusty cache)</th>
+              <th>Waga (transferred)</th>
+              <th>Żądania</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>localhost:3001</td>
+              <td>4,89 MB (4 886 392 B)</td>
+              <td>53</td>
+            </tr>
+            <tr>
+              <td>Publiczny URL (Cloudflare Tunnel)</td>
+              <td>4,92 MB (4 915 461 B)</td>
+              <td>55</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note-muted">
+          Źródło: <code>npm run measure:weight</code> (suma CDP <code>encodedDataLength</code>, z nagłówkami).
+          Największe zasoby: telemetria JSON 787 kB, 12 slajdów po ~242 kB, font Font Awesome 157 kB, jQuery 84 kB.
+        </p>
+      </section>
+
+      <section class="report-section" id="metodyka">
+        <h2>3. Metodyka</h2>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Parametr</th>
+              <th>Wartość</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Badany stan</td>
+              <td>Baseline + krok 1 (obrazy WebP); kompresja, cache i <code>defer</code> bez zmian</td>
+            </tr>
+            <tr>
+              <td>Opóźnienia serwera</td>
+              <td>HTML 800 ms, API 1200 ms, obrazy 450 ms, CSS/JS 480 ms (wartości domyślne)</td>
+            </tr>
+            <tr>
+              <td>Nagłówki</td>
+              <td><code>Cache-Control: no-store, no-transform</code> — <code>no-transform</code> blokuje kompresję w tunelu Cloudflare (zweryfikowano: brak <code>Content-Encoding</code>)</td>
+            </tr>
+            <tr>
+              <td>Przeglądarki lokalnie</td>
+              <td>Google Chrome 158.0.8127.108, Microsoft Edge 158.0.4370.61, Firefox 159.0, WebKit 27.2 (Playwright 1.65.2)</td>
+            </tr>
+            <tr>
+              <td>Profile łącza</td>
+              <td>Cable 5/1 Mbps RTT 28 ms; 4G 9/9 Mbps RTT 170 ms; 3G Fast 1,6/0,768 Mbps RTT 150 ms (jak w WebPageTest)</td>
+            </tr>
+            <tr>
+              <td>First View / Repeat View</td>
+              <td>FV — nowy kontekst przeglądarki (pusty cache); RV — drugie wejście w tym samym kontekście</td>
+            </tr>
+            <tr>
+              <td>Przebiegi</td>
+              <td>3 na konfigurację, raportowana mediana (WebPageTest: 1 przebieg, patrz niżej)</td>
+            </tr>
+            <tr>
+              <td>WebPageTest</td>
+              <td>Catchpoint WebPageTest z kontem (Starter): Desktop Chrome 152, Edge, Brave; Frankfurt, Dulles, São Paulo, Tokio, Sydney; profile Cable / 4G / 3G Fast; 3 przebiegi, First + Repeat View, Lighthouse (testy C1–C10). Wcześniej: Instant Test bez konta (W1–W5, 1 przebieg, tylko First View)</td>
+            </tr>
+            <tr>
+              <td>Lighthouse</td>
+              <td>12.8.2, Chrome headless; preset desktop oraz mobile (symulowane Slow 4G, CPU 4×)</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>Źródła metryk</h3>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Metryka</th>
+              <th>Pomiar lokalny (Playwright)</th>
+              <th>Lighthouse</th>
+              <th>WebPageTest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TTFB</td>
+              <td>Navigation Timing <code>responseStart</code></td>
+              <td><code>server-response-time</code></td>
+              <td>First Byte</td>
+            </tr>
+            <tr>
+              <td>Page weight</td>
+              <td>CDP <code>encodedDataLength</code> (Chrome/Edge); Resource Timing <code>transferSize</code> (Firefox/WebKit)</td>
+              <td>Total byte weight</td>
+              <td>Bytes In</td>
+            </tr>
+            <tr>
+              <td>LCP</td>
+              <td>PerformanceObserver <code>largest-contentful-paint</code></td>
+              <td>LCP</td>
+              <td>LCP (Web Vitals)</td>
+            </tr>
+            <tr>
+              <td>TBT</td>
+              <td>— (tylko Lighthouse)</td>
+              <td>TBT</td>
+              <td>TBT (Lighthouse w WPT)</td>
+            </tr>
+            <tr>
+              <td>Request number</td>
+              <td>CDP <code>requestWillBeSent</code> / wpisy Resource Timing</td>
+              <td>Diagnostics → numRequests</td>
+              <td>Requests</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="callout callout-note">
+          <p>
+            Throttling sieci w Playwright działa tylko w przeglądarkach Chromium (Chrome, Edge).
+            Firefox i WebKit zmierzono bez throttlingu. Różnice wagi między przeglądarkami
+            (4,59–4,89 MB) wynikają częściowo z innego sposobu liczenia: Resource Timing nie
+            obejmuje nagłówków wszystkich odpowiedzi, a WebKit nie raportuje części zasobów
+            cross-origin.
+          </p>
+        </aside>
+      </section>
+
+      <section class="report-section" id="lokalizacje">
+        <h2>4. Wyniki — lokalizacje (WebPageTest)</h2>
+        <p>
+          WebPageTest (Catchpoint, konto Starter) · Chrome 152 · Desktop · łącze Cable (5/1 Mbps,
+          RTT 28 ms) · 3 przebiegi First View + Repeat View · wartości z przebiegu medianowego wg
+          Speed Index · 2026-12-08, 05:20–05:45 UTC. Dla porównania w tabeli zostały wcześniejsze
+          Instant Testy (WiFi, 1 przebieg) i pomiar lokalny.
+        </p>
+        <figure class="report-figure"><!-- chart:geo --><svg class="ch ch-race" viewBox="0 0 1600 560" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch26-t ch26-d" xmlns="http://www.w3.org/2000/svg"><title id="ch26-t">TTFB, LCP i Fully Loaded wg lokalizacji</title><desc id="ch26-d">Frankfurt (890 km): TTFB 1 132 ms, LCP 6 382 ms, Fully Loaded 12 470 ms; Dulles (USA) (7 198 km): TTFB 1 363 ms, LCP 7 303 ms, Fully Loaded 13 884 ms; Tokio (8 578 km): TTFB 1 263 ms, LCP 7 982 ms, Fully Loaded 14 598 ms; São Paulo (10 660 km): TTFB 1 852 ms, LCP 8 429 ms, Fully Loaded 15 151 ms; Sydney (15 594 km): TTFB 1 308 ms, LCP 7 941 ms, Fully Loaded 14 467 ms</desc><g class="ch-axis"><line class="ch-grid" x1="360" x2="360" y1="14" y2="456"/><line class="ch-tick" x1="360" x2="360" y1="456" y2="464"/><text class="ch-tick-l" x="360" y="490" text-anchor="middle">0 s</text><line class="ch-grid" x1="476.3" x2="476.3" y1="14" y2="456"/><line class="ch-tick" x1="476.3" x2="476.3" y1="456" y2="464"/><text class="ch-tick-l" x="476.3" y="490" text-anchor="middle">2 s</text><line class="ch-grid" x1="592.5" x2="592.5" y1="14" y2="456"/><line class="ch-tick" x1="592.5" x2="592.5" y1="456" y2="464"/><text class="ch-tick-l" x="592.5" y="490" text-anchor="middle">4 s</text><line class="ch-grid" x1="708.8" x2="708.8" y1="14" y2="456"/><line class="ch-tick" x1="708.8" x2="708.8" y1="456" y2="464"/><text class="ch-tick-l" x="708.8" y="490" text-anchor="middle">6 s</text><line class="ch-grid" x1="825" x2="825" y1="14" y2="456"/><line class="ch-tick" x1="825" x2="825" y1="456" y2="464"/><text class="ch-tick-l" x="825" y="490" text-anchor="middle">8 s</text><line class="ch-grid" x1="941.3" x2="941.3" y1="14" y2="456"/><line class="ch-tick" x1="941.3" x2="941.3" y1="456" y2="464"/><text class="ch-tick-l" x="941.3" y="490" text-anchor="middle">10 s</text><line class="ch-grid" x1="1057.5" x2="1057.5" y1="14" y2="456"/><line class="ch-tick" x1="1057.5" x2="1057.5" y1="456" y2="464"/><text class="ch-tick-l" x="1057.5" y="490" text-anchor="middle">12 s</text><line class="ch-grid" x1="1173.8" x2="1173.8" y1="14" y2="456"/><line class="ch-tick" x1="1173.8" x2="1173.8" y1="456" y2="464"/><text class="ch-tick-l" x="1173.8" y="490" text-anchor="middle">14 s</text><line class="ch-grid" x1="1290" x2="1290" y1="14" y2="456"/><line class="ch-tick" x1="1290" x2="1290" y1="456" y2="464"/><text class="ch-tick-l" x="1290" y="490" text-anchor="middle">16 s</text><line class="ch-base" x1="360" x2="1290" y1="456" y2="456"/></g><text class="ch-lane-l" x="336" y="59" text-anchor="end">Frankfurt</text><text class="ch-lane-s" x="336" y="87" text-anchor="end">890 km</text><rect class="ch-bar ch-tail" x="360" y="36" width="724.8" height="54" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="36" width="371" height="54" rx="3"/><rect class="ch-bar ph-server" x="360" y="36" width="65.8" height="54" rx="3"/><text class="ch-in ch-in-s" x="721" y="72" text-anchor="end">6,4 s</text><text class="ch-val" x="1096.8" y="72">12,5 s</text><text class="ch-delta is-ref" x="1590" y="72" text-anchor="end">odniesienie</text><text class="ch-lane-l" x="336" y="143" text-anchor="end">Dulles (USA)</text><text class="ch-lane-s" x="336" y="171" text-anchor="end">7 198 km</text><rect class="ch-bar ch-tail" x="360" y="120" width="807" height="54" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="120" width="424.5" height="54" rx="3"/><rect class="ch-bar ph-server" x="360" y="120" width="79.2" height="54" rx="3"/><text class="ch-in ch-in-s" x="774.5" y="156" text-anchor="end">7,3 s</text><text class="ch-val" x="1179" y="156">13,9 s</text><text class="ch-delta" x="1590" y="156" text-anchor="end">LCP +0,9 s</text><text class="ch-lane-l" x="336" y="227" text-anchor="end">Tokio</text><text class="ch-lane-s" x="336" y="255" text-anchor="end">8 578 km</text><rect class="ch-bar ch-tail" x="360" y="204" width="848.5" height="54" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="204" width="464" height="54" rx="3"/><rect class="ch-bar ph-server" x="360" y="204" width="73.4" height="54" rx="3"/><text class="ch-in ch-in-s" x="814" y="240" text-anchor="end">8,0 s</text><text class="ch-val" x="1220.5" y="240">14,6 s</text><text class="ch-delta" x="1590" y="240" text-anchor="end">LCP +1,6 s</text><text class="ch-lane-l is-bad" x="336" y="311" text-anchor="end">São Paulo</text><text class="ch-lane-s" x="336" y="339" text-anchor="end">10 660 km</text><rect class="ch-bar ch-tail" x="360" y="288" width="880.7" height="54" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="288" width="489.9" height="54" rx="3"/><rect class="ch-bar ph-server" x="360" y="288" width="107.6" height="54" rx="3"/><text class="ch-in ch-in-s" x="839.9" y="324" text-anchor="end">8,4 s</text><text class="ch-val" x="1252.7" y="324">15,2 s</text><text class="ch-delta" x="1590" y="324" text-anchor="end">LCP +2,0 s</text><text class="ch-lane-l" x="336" y="395" text-anchor="end">Sydney</text><text class="ch-lane-s" x="336" y="423" text-anchor="end">15 594 km</text><rect class="ch-bar ch-tail" x="360" y="372" width="840.9" height="54" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="372" width="461.6" height="54" rx="3"/><rect class="ch-bar ph-server" x="360" y="372" width="76" height="54" rx="3"/><text class="ch-in ch-in-s" x="811.6" y="408" text-anchor="end">7,9 s</text><text class="ch-val" x="1212.9" y="408">14,5 s</text><text class="ch-delta" x="1590" y="408" text-anchor="end">LCP +1,6 s</text><g class="ch-legend"><rect class="ph-server" x="360" y="528" width="22" height="22" rx="3"/><text x="392" y="546">TTFB</text><rect class="ph-paint is-lbl" x="510" y="528" width="22" height="22" rx="3"/><text x="542" y="546">LCP</text><rect class="ch-tail" x="640" y="528" width="22" height="22" rx="3"/><text x="672" y="546">do Fully Loaded</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 4.</strong> TTFB, LCP i Fully Loaded wg lokalizacji agenta (Catchpoint WebPageTest, Chrome, Desktop, Cable 5/1 Mb/s, 3 przebiegi, mediana wg Speed Index).</figcaption>
+        </figure>
+        <!-- table:geo -->
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr><th>Test</th><th>TTFB</th><th>Page weight</th><th>LCP</th><th>TBT</th><th>Requests</th><th>Document Complete / Load</th><th>Fully Loaded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>C1 · Frankfurt (890 km) · Cable</td><td>1 132 ms</td><td>4,90 MB</td><td>6 382 ms</td><td>0 ms</td><td>56</td><td>12 088 ms</td><td>12 470 ms</td></tr>
+            <tr><td>C2 · Dulles (USA) (7 198 km) · Cable</td><td>1 363 ms</td><td>4,90 MB</td><td>7 303 ms</td><td>0 ms</td><td>56</td><td>13 464 ms</td><td>13 884 ms</td></tr>
+            <tr><td>C4 · Tokio (8 578 km) · Cable</td><td>1 263 ms</td><td>4,90 MB</td><td>7 982 ms</td><td>0 ms</td><td>56</td><td>14 029 ms</td><td>14 598 ms</td></tr>
+            <tr><td>C3 · São Paulo (10 660 km) · Cable</td><td>1 852 ms</td><td>4,90 MB</td><td>8 429 ms</td><td>0 ms</td><td>56</td><td>14 357 ms</td><td>15 151 ms</td></tr>
+            <tr><td>C5 · Sydney (15 594 km) · Cable</td><td>1 308 ms</td><td>4,90 MB</td><td>7 941 ms</td><td>0 ms</td><td>56</td><td>13 823 ms</td><td>14 467 ms</td></tr>
+            <tr><td>W1 · Mediolan · WiFi · 1 przebieg</td><td>1 165 ms</td><td>4,81 MB</td><td>5 324 ms</td><td>0 ms</td><td>50</td><td>6 654 ms</td><td>7 091 ms</td></tr>
+            <tr><td>W2 · Columbus (USA) · WiFi · 1 przebieg</td><td>1 250 ms</td><td>4,78 MB</td><td>5 723 ms</td><td>0 ms</td><td>48</td><td>6 983 ms</td><td>7 560 ms</td></tr>
+            <tr><td>W3 · Tokio · WiFi · 1 przebieg</td><td>1 751 ms</td><td>4,79 MB</td><td>6 543 ms</td><td>0 ms</td><td>49</td><td>8 241 ms</td><td>9 003 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · bez throttlingu</td><td>806 ms</td><td>4,89 MB</td><td>4 724 ms</td><td>0 ms</td><td>54</td><td>6 353 ms</td><td class="tbd">n/d</td></tr>
+          </tbody>
+        </table>
+        <!-- /table -->
+        <p>
+          Serwer działa lokalnie, a tunel łączy się z węzłem Cloudflare w Warszawie (waw03). Na tym
+          samym łączu Cable LCP rośnie z 6,4 s we Frankfurcie do 7,3 s w Dulles, 8,0 s w Tokio
+          i 8,4 s w São Paulo (+2,0 s). Opóźnienie dokłada się do każdego z 56 żądań, dlatego różnice
+          w LCP i Fully Loaded są kilka razy większe niż różnice w TTFB.
+        </p>
+        <p>
+          Odległość nie przekłada się jednak liniowo na czas: Sydney (15 594 km) wypada lepiej niż
+          São Paulo (10 660 km) — TTFB 1308 ms wobec 1852 ms. O czasie decyduje trasa w sieci
+          (agent → najbliższy węzeł Cloudflare → sieć szkieletowa → Warszawa), a nie kilometry
+          w linii prostej. We wszystkich lokalizacjach strona waży 4,90 MB, ma 56 żądań, a TBT wynosi 0 ms.
+        </p>
+        <aside class="callout callout-note">
+          <p>
+            Linki do wyników (wymagają zalogowania w portalu Catchpoint): <code>results/wpt/catchpoint-links.txt</code>,
+            dane: <code>results/wpt/catchpoint-2026-12-08.json</code>. Instant Testy W1–W5 (bez konta, 1 przebieg):
+            <code>results/wpt/links.txt</code> i <code>results/wpt/wpt.json</code>.
+          </p>
+        </aside>
+      </section>
+
+      <section class="report-section" id="fv-rv">
+        <h2>5. First View vs Repeat View</h2>
+        <figure class="report-figure"><!-- chart:cache --><svg class="ch ch-cache" viewBox="0 0 1600 560" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch24-t ch24-d" xmlns="http://www.w3.org/2000/svg"><title id="ch24-t">First View vs Repeat View</title><desc id="ch24-d">Przy drugim wejściu z pamięci podręcznej przychodzi tylko 6 z 54 żądań (biblioteki z CDN). Bajty: 4,89 MB → 4,55 MB (−6,8%). Własny serwer wysyła Cache-Control: no-store.</desc><text class="ch-h" x="40" y="40">Pierwsze wejście · 54 żądań</text><rect class="ch-cell ph-server" x="40" y="70" width="34" height="34" rx="3"><title>gallery.html</title></rect><rect class="ch-cell ph-block" x="80" y="70" width="34" height="34" rx="3"><title>reset.css</title></rect><rect class="ch-cell ph-block" x="120" y="70" width="34" height="34" rx="3"><title>layout.css</title></rect><rect class="ch-cell ph-block" x="160" y="70" width="34" height="34" rx="3"><title>components.css</title></rect><rect class="ch-cell ph-block" x="200" y="70" width="34" height="34" rx="3"><title>gallery.css</title></rect><rect class="ch-cell ph-block" x="240" y="70" width="34" height="34" rx="3"><title>extras-a.css</title></rect><rect class="ch-cell ph-block" x="280" y="70" width="34" height="34" rx="3"><title>extras-b.css</title></rect><rect class="ch-cell ph-block" x="320" y="70" width="34" height="34" rx="3"><title>bootstrap.min.css</title></rect><rect class="ch-cell ph-block2" x="360" y="70" width="34" height="34" rx="3"><title>all.min.css</title></rect><rect class="ch-cell ph-block" x="400" y="70" width="34" height="34" rx="3"><title>jquery-3.7.1.js</title></rect><rect class="ch-cell ph-block" x="440" y="70" width="34" height="34" rx="3"><title>bootstrap.bundle.min.js</title></rect><rect class="ch-cell ph-block" x="480" y="70" width="34" height="34" rx="3"><title>sync-telemetry.js</title></rect><rect class="ch-cell ph-block" x="520" y="70" width="34" height="34" rx="3"><title>heavy-main-thread.js</title></rect><rect class="ch-cell ph-block" x="560" y="70" width="34" height="34" rx="3"><title>analytics-stub.js</title></rect><rect class="ch-cell ph-block" x="600" y="70" width="34" height="34" rx="3"><title>legacy-widgets.js</title></rect><rect class="ch-cell ph-block" x="640" y="70" width="34" height="34" rx="3"><title>carousel.js</title></rect><rect class="ch-cell ph-block" x="680" y="70" width="34" height="34" rx="3"><title>modal.js</title></rect><rect class="ch-cell ph-block" x="720" y="70" width="34" height="34" rx="3"><title>filters.js</title></rect><rect class="ch-cell ph-img1" x="40" y="110" width="34" height="34" rx="3"><title>gallery-01-1600.webp</title></rect><rect class="ch-cell ph-img3" x="80" y="110" width="34" height="34" rx="3"><title>gallery-01-480.webp</title></rect><rect class="ch-cell ph-img1" x="120" y="110" width="34" height="34" rx="3"><title>gallery-02-1600.webp</title></rect><rect class="ch-cell ph-img1" x="160" y="110" width="34" height="34" rx="3"><title>gallery-03-1600.webp</title></rect><rect class="ch-cell ph-cpu" x="200" y="110" width="34" height="34" rx="3"><title>bootstrap</title></rect><rect class="ch-cell ph-img1" x="240" y="110" width="34" height="34" rx="3"><title>gallery-04-1600.webp</title></rect><rect class="ch-cell ph-img1" x="280" y="110" width="34" height="34" rx="3"><title>gallery-05-1600.webp</title></rect><rect class="ch-cell ph-img1" x="320" y="110" width="34" height="34" rx="3"><title>gallery-06-1600.webp</title></rect><rect class="ch-cell ph-img1" x="360" y="110" width="34" height="34" rx="3"><title>gallery-07-1600.webp</title></rect><rect class="ch-cell ph-img1" x="400" y="110" width="34" height="34" rx="3"><title>gallery-08-1600.webp</title></rect><rect class="ch-cell ph-img1" x="440" y="110" width="34" height="34" rx="3"><title>gallery-09-1600.webp</title></rect><rect class="ch-cell ph-img1" x="480" y="110" width="34" height="34" rx="3"><title>gallery-10-1600.webp</title></rect><rect class="ch-cell ph-img1" x="520" y="110" width="34" height="34" rx="3"><title>gallery-11-1600.webp</title></rect><rect class="ch-cell ph-block2" x="560" y="110" width="34" height="34" rx="3"><title>fa-solid-900.woff2</title></rect><rect class="ch-cell ph-block2" x="600" y="110" width="34" height="34" rx="3"><title>fa-regular-400.woff2</title></rect><rect class="ch-cell ph-img1" x="640" y="110" width="34" height="34" rx="3"><title>gallery-12-1600.webp</title></rect><rect class="ch-cell ph-img2" x="680" y="110" width="34" height="34" rx="3"><title>gallery-01-960.webp</title></rect><rect class="ch-cell ph-img2" x="720" y="110" width="34" height="34" rx="3"><title>gallery-02-960.webp</title></rect><rect class="ch-cell ph-img2" x="40" y="150" width="34" height="34" rx="3"><title>gallery-03-960.webp</title></rect><rect class="ch-cell ph-img2" x="80" y="150" width="34" height="34" rx="3"><title>gallery-04-960.webp</title></rect><rect class="ch-cell ph-img2" x="120" y="150" width="34" height="34" rx="3"><title>gallery-05-960.webp</title></rect><rect class="ch-cell ph-img2" x="160" y="150" width="34" height="34" rx="3"><title>gallery-06-960.webp</title></rect><rect class="ch-cell ph-img2" x="200" y="150" width="34" height="34" rx="3"><title>gallery-07-960.webp</title></rect><rect class="ch-cell ph-img2" x="240" y="150" width="34" height="34" rx="3"><title>gallery-08-960.webp</title></rect><rect class="ch-cell ph-img2" x="280" y="150" width="34" height="34" rx="3"><title>gallery-09-960.webp</title></rect><rect class="ch-cell ph-img2" x="320" y="150" width="34" height="34" rx="3"><title>gallery-10-960.webp</title></rect><rect class="ch-cell ph-img2" x="360" y="150" width="34" height="34" rx="3"><title>gallery-11-960.webp</title></rect><rect class="ch-cell ph-img2" x="400" y="150" width="34" height="34" rx="3"><title>gallery-12-960.webp</title></rect><rect class="ch-cell ph-img3" x="440" y="150" width="34" height="34" rx="3"><title>gallery-06-480.webp</title></rect><rect class="ch-cell ph-img3" x="480" y="150" width="34" height="34" rx="3"><title>gallery-07-480.webp</title></rect><rect class="ch-cell ph-img3" x="520" y="150" width="34" height="34" rx="3"><title>gallery-08-480.webp</title></rect><rect class="ch-cell ph-img3" x="560" y="150" width="34" height="34" rx="3"><title>gallery-09-480.webp</title></rect><rect class="ch-cell ph-img3" x="600" y="150" width="34" height="34" rx="3"><title>gallery-10-480.webp</title></rect><rect class="ch-cell ph-img3" x="640" y="150" width="34" height="34" rx="3"><title>gallery-11-480.webp</title></rect><rect class="ch-cell ph-img3" x="680" y="150" width="34" height="34" rx="3"><title>gallery-12-480.webp</title></rect><rect class="ch-cell ph-muted" x="720" y="150" width="34" height="34" rx="3"><title>favicon.ico</title></rect><text class="ch-h" x="846" y="40">Drugie wejście · 6 z cache</text><rect class="ch-cell ph-server" x="846" y="70" width="34" height="34" rx="3"><title>gallery.html: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="886" y="70" width="34" height="34" rx="3"><title>reset.css: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="926" y="70" width="34" height="34" rx="3"><title>layout.css: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="966" y="70" width="34" height="34" rx="3"><title>components.css: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1006" y="70" width="34" height="34" rx="3"><title>gallery.css: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1046" y="70" width="34" height="34" rx="3"><title>extras-a.css: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1086" y="70" width="34" height="34" rx="3"><title>extras-b.css: pobrane ponownie</title></rect><rect class="ch-cell ch-saved" x="1126" y="70" width="34" height="34" rx="3"><title>bootstrap.min.css: z cache</title></rect><rect class="ch-cell ch-saved" x="1166" y="70" width="34" height="34" rx="3"><title>all.min.css: z cache</title></rect><rect class="ch-cell ch-saved" x="1206" y="70" width="34" height="34" rx="3"><title>jquery-3.7.1.js: z cache</title></rect><rect class="ch-cell ch-saved" x="1246" y="70" width="34" height="34" rx="3"><title>bootstrap.bundle.min.js: z cache</title></rect><rect class="ch-cell ph-block" x="1286" y="70" width="34" height="34" rx="3"><title>sync-telemetry.js: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1326" y="70" width="34" height="34" rx="3"><title>heavy-main-thread.js: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1366" y="70" width="34" height="34" rx="3"><title>analytics-stub.js: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1406" y="70" width="34" height="34" rx="3"><title>legacy-widgets.js: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1446" y="70" width="34" height="34" rx="3"><title>carousel.js: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1486" y="70" width="34" height="34" rx="3"><title>modal.js: pobrane ponownie</title></rect><rect class="ch-cell ph-block" x="1526" y="70" width="34" height="34" rx="3"><title>filters.js: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="846" y="110" width="34" height="34" rx="3"><title>gallery-01-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="886" y="110" width="34" height="34" rx="3"><title>gallery-01-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="926" y="110" width="34" height="34" rx="3"><title>gallery-02-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="966" y="110" width="34" height="34" rx="3"><title>gallery-03-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-cpu" x="1006" y="110" width="34" height="34" rx="3"><title>bootstrap: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1046" y="110" width="34" height="34" rx="3"><title>gallery-04-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1086" y="110" width="34" height="34" rx="3"><title>gallery-05-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1126" y="110" width="34" height="34" rx="3"><title>gallery-06-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1166" y="110" width="34" height="34" rx="3"><title>gallery-07-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1206" y="110" width="34" height="34" rx="3"><title>gallery-08-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1246" y="110" width="34" height="34" rx="3"><title>gallery-09-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1286" y="110" width="34" height="34" rx="3"><title>gallery-10-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img1" x="1326" y="110" width="34" height="34" rx="3"><title>gallery-11-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ch-saved" x="1366" y="110" width="34" height="34" rx="3"><title>fa-solid-900.woff2: z cache</title></rect><rect class="ch-cell ch-saved" x="1406" y="110" width="34" height="34" rx="3"><title>fa-regular-400.woff2: z cache</title></rect><rect class="ch-cell ph-img1" x="1446" y="110" width="34" height="34" rx="3"><title>gallery-12-1600.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1486" y="110" width="34" height="34" rx="3"><title>gallery-01-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1526" y="110" width="34" height="34" rx="3"><title>gallery-02-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="846" y="150" width="34" height="34" rx="3"><title>gallery-03-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="886" y="150" width="34" height="34" rx="3"><title>gallery-04-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="926" y="150" width="34" height="34" rx="3"><title>gallery-05-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="966" y="150" width="34" height="34" rx="3"><title>gallery-06-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1006" y="150" width="34" height="34" rx="3"><title>gallery-07-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1046" y="150" width="34" height="34" rx="3"><title>gallery-08-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1086" y="150" width="34" height="34" rx="3"><title>gallery-09-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1126" y="150" width="34" height="34" rx="3"><title>gallery-10-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1166" y="150" width="34" height="34" rx="3"><title>gallery-11-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img2" x="1206" y="150" width="34" height="34" rx="3"><title>gallery-12-960.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1246" y="150" width="34" height="34" rx="3"><title>gallery-06-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1286" y="150" width="34" height="34" rx="3"><title>gallery-07-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1326" y="150" width="34" height="34" rx="3"><title>gallery-08-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1366" y="150" width="34" height="34" rx="3"><title>gallery-09-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1406" y="150" width="34" height="34" rx="3"><title>gallery-10-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1446" y="150" width="34" height="34" rx="3"><title>gallery-11-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-img3" x="1486" y="150" width="34" height="34" rx="3"><title>gallery-12-480.webp: pobrane ponownie</title></rect><rect class="ch-cell ph-muted" x="1526" y="150" width="34" height="34" rx="3"><title>favicon.ico: pobrane ponownie</title></rect><text class="ch-lane-l" x="40" y="284">Bajty pierwszego wejścia · 4,89 MB</text><rect class="ch-bar ph-img2" x="40" y="300" width="1520" height="52" rx="3"/><text class="ch-lane-l" x="40" y="424">Bajty drugiego wejścia · 4,55 MB</text><rect class="ch-bar ph-img2" x="40" y="440" width="1416.7" height="52" rx="3"/><rect class="ch-saved" x="1460.7" y="440" width="99.3" height="52" rx="3"/><g class="ch-anno"><text class="ch-big ch-paint-t" x="1560" y="544" text-anchor="end">−332 kB · −6,8%</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 5.</strong> Żądania i bajty pierwszego i drugiego wejścia (Playwright + CDP, Chrome, bez throttlingu, mediana z 3). Kwadraty w kolorach grup — pobrane ponownie, przerywane zielone — z pamięci podręcznej.</figcaption>
+        </figure>
+        <!-- table:fvrv -->
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr><th>Test</th><th>TTFB</th><th>Page weight</th><th>LCP</th><th>TBT</th><th>Requests</th><th>Document Complete / Load</th><th>Fully Loaded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lokalnie · Chrome · bez throttlingu · First View</td><td>806 ms</td><td>4,89 MB</td><td>4 724 ms</td><td>0 ms</td><td>54</td><td>6 353 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Chrome · bez throttlingu · Repeat View</td><td>811 ms</td><td>4,55 MB</td><td>4 552 ms</td><td>0 ms</td><td>53 (6 z cache)</td><td>6 359 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Chrome · Cable · First View</td><td>814 ms</td><td>4,89 MB</td><td>6 516 ms</td><td>0 ms</td><td>54</td><td>11 488 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Chrome · Cable · Repeat View</td><td>813 ms</td><td>4,55 MB</td><td>5 928 ms</td><td>0 ms</td><td>53 (6 z cache)</td><td>11 045 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>C1 · WPT Frankfurt · First View</td><td>1 132 ms</td><td>4,90 MB</td><td>6 382 ms</td><td>0 ms</td><td>56</td><td>12 088 ms</td><td>12 470 ms</td></tr>
+            <tr><td>C1 · WPT Frankfurt · Repeat View</td><td>1 038 ms</td><td>4,58 MB</td><td>6 279 ms</td><td>0 ms</td><td>50</td><td>11 978 ms</td><td>12 349 ms</td></tr>
+            <tr><td>C2 · WPT Dulles (USA) · First View</td><td>1 363 ms</td><td>4,90 MB</td><td>7 303 ms</td><td>0 ms</td><td>56</td><td>13 464 ms</td><td>13 884 ms</td></tr>
+            <tr><td>C2 · WPT Dulles (USA) · Repeat View</td><td>1 238 ms</td><td>4,58 MB</td><td>6 963 ms</td><td>0 ms</td><td>50</td><td>12 860 ms</td><td>13 415 ms</td></tr>
+            <tr><td>C3 · WPT São Paulo · First View</td><td>1 852 ms</td><td>4,90 MB</td><td>8 429 ms</td><td>0 ms</td><td>56</td><td>14 357 ms</td><td>15 151 ms</td></tr>
+            <tr><td>C3 · WPT São Paulo · Repeat View</td><td>1 271 ms</td><td>4,58 MB</td><td>8 012 ms</td><td>0 ms</td><td>50</td><td>13 224 ms</td><td>14 050 ms</td></tr>
+            <tr><td>C4 · WPT Tokio · First View</td><td>1 263 ms</td><td>4,90 MB</td><td>7 982 ms</td><td>0 ms</td><td>56</td><td>14 029 ms</td><td>14 598 ms</td></tr>
+            <tr><td>C4 · WPT Tokio · Repeat View</td><td>1 908 ms</td><td>4,58 MB</td><td>9 107 ms</td><td>0 ms</td><td>50</td><td>15 047 ms</td><td>15 799 ms</td></tr>
+            <tr><td>C5 · WPT Sydney · First View</td><td>1 308 ms</td><td>4,90 MB</td><td>7 941 ms</td><td>0 ms</td><td>56</td><td>13 823 ms</td><td>14 467 ms</td></tr>
+            <tr><td>C5 · WPT Sydney · Repeat View</td><td>2 021 ms</td><td>4,58 MB</td><td>9 172 ms</td><td>0 ms</td><td>50</td><td>14 356 ms</td><td>15 214 ms</td></tr>
+          </tbody>
+        </table>
+        <!-- /table -->
+        <p>
+          Wizyta powtórna oszczędza lokalnie tylko 332 kB (−6,8%). Z cache pochodzi wyłącznie 6 zasobów
+          z CDN (Bootstrap CSS/JS, Font Awesome CSS i fonty, jQuery). Wszystkie zasoby własne
+          aplikacji mają <code>Cache-Control: no-store</code> i są pobierane ponownie. Czas
+          <em>Load</em> praktycznie się nie zmienia (6353 → 6359 ms), a LCP spada o 172 ms.
+        </p>
+        <p>
+          WebPageTest potwierdza to w każdej lokalizacji: Repeat View pobiera 4,58 MB zamiast 4,90 MB
+          (50 zamiast 56 żądań). LCP przy drugim wejściu nie jest jednak krótszy — we Frankfurcie
+          6,4 → 6,3 s, a w Tokio (8,0 → 9,1 s) i Sydney (7,9 → 9,2 s) nawet dłuższy, bo przebiegi
+          Repeat View trafiły na wyższe TTFB. Oszczędność ok. 330 kB z CDN ginie w zmienności sieci;
+          realny zysk da dopiero cache zasobów własnych (krok 3).
+        </p>
+      </section>
+
+      <section class="report-section" id="przegladarki">
+        <h2>6. Przeglądarki</h2>
+        <p>First View, mediana z 3 przebiegów (lokalnie i w WebPageTest).</p>
+        <figure class="report-figure"><!-- chart:browsers --><svg class="ch ch-dumbbell" viewBox="0 0 1600 770" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch25-t ch25-d" xmlns="http://www.w3.org/2000/svg"><title id="ch25-t">LCP i koniec ładowania wg przeglądarki</title><desc id="ch25-d">Lokalnie · bez throttlingu: Chrome LCP 4 724 ms, koniec 6 353 ms; Edge LCP 4 752 ms, koniec 6 360 ms; Firefox LCP 4 610 ms, koniec 4 667 ms; WebKit (Safari) LCP 4 624 ms, koniec 8 661 ms. WebPageTest · Frankfurt · Cable: Chrome LCP 6 382 ms, koniec 12 470 ms; Edge LCP 6 336 ms, koniec 11 513 ms; Brave LCP 6 335 ms, koniec 12 750 ms</desc><g class="ch-axis"><line class="ch-grid" x1="330" x2="330" y1="10" y2="660"/><line class="ch-tick" x1="330" x2="330" y1="660" y2="668"/><text class="ch-tick-l" x="330" y="694" text-anchor="middle">0 s</text><line class="ch-grid" x1="500" x2="500" y1="10" y2="660"/><line class="ch-tick" x1="500" x2="500" y1="660" y2="668"/><text class="ch-tick-l" x="500" y="694" text-anchor="middle">2 s</text><line class="ch-grid" x1="670" x2="670" y1="10" y2="660"/><line class="ch-tick" x1="670" x2="670" y1="660" y2="668"/><text class="ch-tick-l" x="670" y="694" text-anchor="middle">4 s</text><line class="ch-grid" x1="840" x2="840" y1="10" y2="660"/><line class="ch-tick" x1="840" x2="840" y1="660" y2="668"/><text class="ch-tick-l" x="840" y="694" text-anchor="middle">6 s</text><line class="ch-grid" x1="1010" x2="1010" y1="10" y2="660"/><line class="ch-tick" x1="1010" x2="1010" y1="660" y2="668"/><text class="ch-tick-l" x="1010" y="694" text-anchor="middle">8 s</text><line class="ch-grid" x1="1180" x2="1180" y1="10" y2="660"/><line class="ch-tick" x1="1180" x2="1180" y1="660" y2="668"/><text class="ch-tick-l" x="1180" y="694" text-anchor="middle">10 s</text><line class="ch-grid" x1="1350" x2="1350" y1="10" y2="660"/><line class="ch-tick" x1="1350" x2="1350" y1="660" y2="668"/><text class="ch-tick-l" x="1350" y="694" text-anchor="middle">12 s</text><line class="ch-grid" x1="1520" x2="1520" y1="10" y2="660"/><line class="ch-tick" x1="1520" x2="1520" y1="660" y2="668"/><text class="ch-tick-l" x="1520" y="694" text-anchor="middle">14 s</text><line class="ch-base" x1="330" x2="1520" y1="660" y2="660"/></g><text class="ch-h" x="30" y="70">Lokalnie · bez throttlingu</text><text class="ch-lane-l" x="306" y="128" text-anchor="end">Chrome</text><line class="ch-db-line" x1="731.5" x2="870" y1="119" y2="119"/><circle class="ch-db-b" cx="870" cy="119" r="12"/><circle class="ch-db-a" cx="731.5" cy="119" r="9"/><text class="ch-val" x="894" y="127">6,4 s</text><text class="ch-lane-l" x="306" y="194" text-anchor="end">Edge</text><line class="ch-db-line" x1="733.9" x2="870.6" y1="185" y2="185"/><circle class="ch-db-b" cx="870.6" cy="185" r="12"/><circle class="ch-db-a" cx="733.9" cy="185" r="9"/><text class="ch-val" x="894.6" y="193">6,4 s</text><text class="ch-lane-l" x="306" y="260" text-anchor="end">Firefox</text><line class="ch-db-line" x1="721.9" x2="726.7" y1="251" y2="251"/><circle class="ch-db-b" cx="726.7" cy="251" r="12"/><circle class="ch-db-a" cx="721.9" cy="251" r="9"/><text class="ch-val" x="750.7" y="259">4,7 s</text><text class="ch-lane-l" x="306" y="326" text-anchor="end">WebKit (Safari)</text><line class="ch-db-line is-hl" x1="723" x2="1066.2" y1="317" y2="317"/><circle class="ch-db-b is-hl" cx="1066.2" cy="317" r="12"/><circle class="ch-db-a" cx="723" cy="317" r="9"/><text class="ch-val" x="1090.2" y="325">8,7 s</text><text class="ch-h" x="30" y="408">WebPageTest · Frankfurt · Cable</text><text class="ch-lane-l" x="306" y="466" text-anchor="end">Chrome</text><line class="ch-db-line" x1="872.5" x2="1390" y1="457" y2="457"/><circle class="ch-db-b" cx="1390" cy="457" r="12"/><circle class="ch-db-a" cx="872.5" cy="457" r="9"/><text class="ch-val" x="1414" y="465">12,5 s</text><text class="ch-lane-l" x="306" y="532" text-anchor="end">Edge</text><line class="ch-db-line" x1="868.6" x2="1308.6" y1="523" y2="523"/><circle class="ch-db-b" cx="1308.6" cy="523" r="12"/><circle class="ch-db-a" cx="868.6" cy="523" r="9"/><text class="ch-val" x="1332.6" y="531">11,5 s</text><text class="ch-lane-l" x="306" y="598" text-anchor="end">Brave</text><line class="ch-db-line" x1="868.5" x2="1413.8" y1="589" y2="589"/><circle class="ch-db-b" cx="1413.8" cy="589" r="12"/><circle class="ch-db-a" cx="868.5" cy="589" r="9"/><text class="ch-val" x="1437.8" y="597">12,8 s</text><g class="ch-legend"><circle class="ch-db-a" cx="330" cy="762" r="9"/><text x="348" y="769">LCP (główny obraz na ekranie)</text><circle class="ch-db-b" cx="710" cy="762" r="9"/><text x="728" y="769">koniec ładowania (load / Fully Loaded)</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 6.</strong> LCP (zielony) i koniec ładowania (czarny) wg przeglądarki. Lokalnie: zdarzenie load; WebPageTest: Fully Loaded.</figcaption>
+        </figure>
+        <!-- table:browsers -->
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr><th>Test</th><th>TTFB</th><th>Page weight</th><th>LCP</th><th>TBT</th><th>Requests</th><th>Document Complete / Load</th><th>Fully Loaded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lokalnie · Chrome 158</td><td>806 ms</td><td>4,89 MB</td><td>4 724 ms</td><td>0 ms</td><td>54</td><td>6 353 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Edge 158</td><td>809 ms</td><td>4,89 MB</td><td>4 752 ms</td><td>0 ms</td><td>54</td><td>6 360 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Firefox 159</td><td>823 ms</td><td>4,79 MB</td><td>4 610 ms</td><td class="tbd">n/d</td><td>52</td><td>4 667 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · WebKit 27</td><td>809 ms</td><td>4,59 MB</td><td>4 624 ms</td><td class="tbd">n/d</td><td>52 (8 z cache)</td><td>8 661 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>C1 · WPT Frankfurt · Chrome v152 · Cable</td><td>1 132 ms</td><td>4,90 MB</td><td>6 382 ms</td><td>0 ms</td><td>56</td><td>12 088 ms</td><td>12 470 ms</td></tr>
+            <tr><td>C6 · WPT Frankfurt · Edge v152 · Cable</td><td>1 034 ms</td><td>5,00 MB</td><td>6 336 ms</td><td>0 ms</td><td>57</td><td>11 139 ms</td><td>11 513 ms</td></tr>
+            <tr><td>C7 · WPT Frankfurt · Brave v158 · Cable</td><td>1 095 ms</td><td>4,90 MB</td><td>6 335 ms</td><td>0 ms</td><td>57</td><td>12 366 ms</td><td>12 750 ms</td></tr>
+            <tr><td>Firefox w WebPageTest</td><td class="tbd">n/d</td><td class="tbd">n/d</td><td class="tbd">n/d</td><td class="tbd">n/d</td><td class="tbd">n/d</td><td class="tbd">n/d</td><td class="tbd">n/d</td></tr>
+          </tbody>
+        </table>
+        <!-- /table -->
+        <p>
+          Lokalnie LCP we wszystkich silnikach mieści się w przedziale 4,6–4,8 s, bo wyznaczają go
+          opóźnienia serwera i blokujące skrypty w <code>&lt;head&gt;</code>, a nie silnik. Najbardziej
+          różni się czas <em>Load</em>: Firefox 4,7 s, Chromium 6,4 s, WebKit 8,7 s. Prawdopodobną
+          przyczyną jest inna obsługa <code>loading="lazy"</code> i kolejności pobierania obrazów.
+        </p>
+        <p>
+          W WebPageTest (Frankfurt, Cable) Chrome, Edge i Brave mają LCP w granicach 47 ms
+          (6,34–6,38 s), a Fully Loaded różni się o ok. 1,2 s (Edge 11,5 s, Chrome 12,5 s, Brave 12,8 s).
+          Catchpoint oferuje tylko przeglądarki oparte na Chromium, dlatego Firefox i WebKit są
+          porównane wyłącznie lokalnie.
+        </p>
+      </section>
+
+      <section class="report-section" id="lacza">
+        <h2>7. Profile łącza</h2>
+        <p>Chrome, First View, mediana z 3 przebiegów (Edge — wyniki zgodne w granicach 2%). WebPageTest: Mediolan, 1 przebieg; kolumna <em>Load</em> = Document Complete.</p>
+        <figure class="report-figure"><!-- chart:net --><svg class="ch ch-race" viewBox="0 0 1600 756" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch27-t ch27-d" xmlns="http://www.w3.org/2000/svg"><title id="ch27-t">Profile łącza</title><desc id="ch27-d">Lokalnie · bez limitu: TTFB 806 ms, LCP 4 724 ms, koniec 6 353 ms; Lokalnie · Cable: TTFB 814 ms, LCP 6 516 ms, koniec 11 488 ms; Lokalnie · 4G: TTFB 815 ms, LCP 5 468 ms, koniec 9 006 ms; Lokalnie · 3G Fast: TTFB 816 ms, LCP 11 744 ms, koniec 26 161 ms; WPT · Cable: TTFB 1 132 ms, LCP 6 382 ms, koniec 12 470 ms; WPT · 4G: TTFB 1 575 ms, LCP 6 679 ms, koniec 10 827 ms; WPT · 3G Fast: TTFB 1 601 ms, LCP 13 315 ms, koniec przerwany po 30 s; WPT · Moto G · 4G: TTFB 1 578 ms, LCP 7 240 ms, koniec 11 140 ms</desc><g class="ch-axis"><line class="ch-grid" x1="360" x2="360" y1="14" y2="652"/><line class="ch-tick" x1="360" x2="360" y1="652" y2="660"/><text class="ch-tick-l" x="360" y="686" text-anchor="middle">0 s</text><line class="ch-grid" x1="550" x2="550" y1="14" y2="652"/><line class="ch-tick" x1="550" x2="550" y1="652" y2="660"/><text class="ch-tick-l" x="550" y="686" text-anchor="middle">5 s</text><line class="ch-grid" x1="740" x2="740" y1="14" y2="652"/><line class="ch-tick" x1="740" x2="740" y1="652" y2="660"/><text class="ch-tick-l" x="740" y="686" text-anchor="middle">10 s</text><line class="ch-grid" x1="930" x2="930" y1="14" y2="652"/><line class="ch-tick" x1="930" x2="930" y1="652" y2="660"/><text class="ch-tick-l" x="930" y="686" text-anchor="middle">15 s</text><line class="ch-grid" x1="1120" x2="1120" y1="14" y2="652"/><line class="ch-tick" x1="1120" x2="1120" y1="652" y2="660"/><text class="ch-tick-l" x="1120" y="686" text-anchor="middle">20 s</text><line class="ch-grid" x1="1310" x2="1310" y1="14" y2="652"/><line class="ch-tick" x1="1310" x2="1310" y1="652" y2="660"/><text class="ch-tick-l" x="1310" y="686" text-anchor="middle">25 s</text><line class="ch-grid" x1="1500" x2="1500" y1="14" y2="652"/><line class="ch-tick" x1="1500" x2="1500" y1="652" y2="660"/><text class="ch-tick-l" x="1500" y="686" text-anchor="middle">30 s</text><line class="ch-base" x1="360" x2="1500" y1="652" y2="652"/></g><g class="ch-mark mk-cpu"><line x1="1500" x2="1500" y1="14" y2="652"/><text x="1492" y="28" text-anchor="end">limit testu WPT 30 s</text></g><text class="ch-lane-l" x="336" y="55.5" text-anchor="end">Lokalnie · bez limitu</text><text class="ch-lane-s" x="336" y="83.5" text-anchor="end">localhost</text><rect class="ch-bar ch-tail" x="360" y="36" width="241.4" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="36" width="179.5" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="36" width="30.6" height="47" rx="3"/><text class="ch-in ch-in-s" x="529.5" y="68.5" text-anchor="end">4,7 s</text><text class="ch-val" x="613.4" y="68.5">6,4 s</text><text class="ch-lane-l" x="336" y="132.5" text-anchor="end">Lokalnie · Cable</text><text class="ch-lane-s" x="336" y="160.5" text-anchor="end">5/1 Mb/s · 28 ms</text><rect class="ch-bar ch-tail" x="360" y="113" width="436.5" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="113" width="247.6" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="113" width="30.9" height="47" rx="3"/><text class="ch-in ch-in-s" x="597.6" y="145.5" text-anchor="end">6,5 s</text><text class="ch-val" x="808.5" y="145.5">11,5 s</text><text class="ch-lane-l is-hl" x="336" y="209.5" text-anchor="end">Lokalnie · 4G</text><text class="ch-lane-s" x="336" y="237.5" text-anchor="end">9/9 Mb/s · 170 ms</text><rect class="ch-bar ch-tail" x="360" y="190" width="342.2" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="190" width="207.8" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="190" width="31" height="47" rx="3"/><text class="ch-in ch-in-s" x="557.8" y="222.5" text-anchor="end">5,5 s</text><text class="ch-val" x="714.2" y="222.5">9,0 s</text><text class="ch-lane-l" x="336" y="286.5" text-anchor="end">Lokalnie · 3G Fast</text><text class="ch-lane-s" x="336" y="314.5" text-anchor="end">1,6 Mb/s · 150 ms</text><rect class="ch-bar ch-tail" x="360" y="267" width="994.1" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="267" width="446.3" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="267" width="31" height="47" rx="3"/><text class="ch-in ch-in-s" x="796.3" y="299.5" text-anchor="end">11,7 s</text><text class="ch-val" x="1366.1" y="299.5">26,2 s</text><text class="ch-lane-l" x="336" y="363.5" text-anchor="end">WPT · Cable</text><text class="ch-lane-s" x="336" y="391.5" text-anchor="end">Frankfurt · 5/1 Mb/s · 28 ms</text><rect class="ch-bar ch-tail" x="360" y="344" width="473.9" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="344" width="242.5" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="344" width="43" height="47" rx="3"/><text class="ch-in ch-in-s" x="592.5" y="376.5" text-anchor="end">6,4 s</text><text class="ch-val" x="845.9" y="376.5">12,5 s</text><text class="ch-lane-l is-hl" x="336" y="440.5" text-anchor="end">WPT · 4G</text><text class="ch-lane-s" x="336" y="468.5" text-anchor="end">Frankfurt · 9 Mb/s · 170 ms</text><rect class="ch-bar ch-tail" x="360" y="421" width="411.4" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="421" width="253.8" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="421" width="59.9" height="47" rx="3"/><text class="ch-in ch-in-s" x="603.8" y="453.5" text-anchor="end">6,7 s</text><text class="ch-val" x="783.4" y="453.5">10,8 s</text><text class="ch-lane-l" x="336" y="517.5" text-anchor="end">WPT · 3G Fast</text><text class="ch-lane-s" x="336" y="545.5" text-anchor="end">Frankfurt · 1,6 Mb/s · 150 ms</text><rect class="ch-bar ch-tail is-cut" x="360" y="498" width="1136.6" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="498" width="506" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="498" width="60.8" height="47" rx="3"/><text class="ch-in ch-in-s" x="856" y="530.5" text-anchor="end">13,3 s</text><text class="ch-val ch-cpu-t" x="1482.6" y="530.5" text-anchor="end">29,9 s · limit</text><text class="ch-lane-l" x="336" y="594.5" text-anchor="end">WPT · Moto G · 4G</text><text class="ch-lane-s" x="336" y="622.5" text-anchor="end">Frankfurt · 9 Mb/s · 170 ms</text><rect class="ch-bar ch-tail" x="360" y="575" width="423.3" height="47" rx="3"/><rect class="ch-bar ph-paint is-lbl" x="360" y="575" width="275.1" height="47" rx="3"/><rect class="ch-bar ph-server" x="360" y="575" width="60" height="47" rx="3"/><text class="ch-in ch-in-s" x="625.1" y="607.5" text-anchor="end">7,2 s</text><text class="ch-val" x="795.3" y="607.5">11,1 s</text><g class="ch-legend"><rect class="ph-server" x="360" y="724" width="22" height="22" rx="3"/><text x="392" y="742">TTFB</text><rect class="ph-paint is-lbl" x="510" y="724" width="22" height="22" rx="3"/><text x="542" y="742">LCP</text><rect class="ch-tail" x="640" y="724" width="22" height="22" rx="3"/><text x="672" y="742">do końca ładowania</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 7.</strong> TTFB, LCP i koniec ładowania wg profilu łącza (lokalnie: Playwright + CDP, mediana z 3; WebPageTest: Frankfurt, przebieg medianowy z 3; 3G Fast dobija do limitu 30 s).</figcaption>
+        </figure>
+        <!-- table:net -->
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr><th>Test</th><th>TTFB</th><th>Page weight</th><th>LCP</th><th>TBT</th><th>Requests</th><th>Document Complete / Load</th><th>Fully Loaded</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lokalnie · Chrome · Bez throttlingu (localhost)</td><td>806 ms</td><td>4,89 MB</td><td>4 724 ms</td><td>0 ms</td><td>54</td><td>6 353 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Chrome · Cable (5/1 Mbps, 28 ms)</td><td>814 ms</td><td>4,89 MB</td><td>6 516 ms</td><td>0 ms</td><td>54</td><td>11 488 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Chrome · 4G (9/9 Mbps, 170 ms)</td><td>815 ms</td><td>4,89 MB</td><td>5 468 ms</td><td>0 ms</td><td>54</td><td>9 006 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>Lokalnie · Chrome · 3G Fast (1.6/0.768 Mbps, 150 ms)</td><td>816 ms</td><td>4,92 MB</td><td>11 744 ms</td><td>0 ms</td><td>56</td><td>26 161 ms</td><td class="tbd">n/d</td></tr>
+            <tr><td>C1 · WPT Frankfurt · Chrome v152 · Cable (5/1 Mbps 28ms RTT)</td><td>1 132 ms</td><td>4,90 MB</td><td>6 382 ms</td><td>0 ms</td><td>56</td><td>12 088 ms</td><td>12 470 ms</td></tr>
+            <tr><td>C8 · WPT Frankfurt · Chrome v152 · 4G (9 Mbps, 170ms RTT)</td><td>1 575 ms</td><td>4,90 MB</td><td>6 679 ms</td><td>0 ms</td><td>56</td><td>10 347 ms</td><td>10 827 ms</td></tr>
+            <tr><td>C9 · WPT Frankfurt · Chrome v152 · 3G Fast (1.6 Mbps/768 Kbps 150ms RTT)</td><td>1 601 ms</td><td class="tbd">n/d</td><td>13 315 ms</td><td>0 ms</td><td>55</td><td class="tbd">n/d</td><td>29 910 ms</td></tr>
+            <tr><td>C10 · WPT Frankfurt · Motorola G Power · 4G (9 Mbps, 170ms RTT)</td><td>1 578 ms</td><td>4,74 MB</td><td>7 240 ms</td><td>0 ms</td><td>46</td><td>10 574 ms</td><td>11 140 ms</td></tr>
+            <tr><td>W1 · WPT Mediolan · WiFi (240/120 Mbps, 2 ms RTT) · 1 przebieg</td><td>1 165 ms</td><td>4,81 MB</td><td>5 324 ms</td><td>0 ms</td><td>50</td><td>6 654 ms</td><td>7 091 ms</td></tr>
+            <tr><td>W4 · WPT Mediolan · 4G (9 Mbps, 170 ms RTT) · 1 przebieg</td><td>1 712 ms</td><td>4,89 MB</td><td>6 896 ms</td><td>0 ms</td><td>56</td><td>11 496 ms</td><td>12 428 ms</td></tr>
+            <tr><td>W5 · WPT Mediolan · 3G Fast (1.6 Mbps/768 Kbps, 150 ms RTT) · 1 przebieg</td><td>1 681 ms</td><td>ok. 4 MB (niepełne)</td><td>13 372 ms</td><td>0 ms</td><td>49</td><td>nie osiągnięto</td><td>przerwany po 30 s</td></tr>
+          </tbody>
+        </table>
+        <!-- /table -->
+        <p>
+          Przy ~5 MB strona jest ograniczona przepustowością, a nie opóźnieniem. Profil 4G
+          (9 Mbps, RTT 170 ms) daje krótszy <em>Load</em> niż Cable (5 Mbps, RTT 28 ms) —
+          9,0 s wobec 11,5 s — mimo sześciokrotnie większego RTT. Na 3G Fast pełne załadowanie
+          trwa 26,2 s (4,1× dłużej niż bez throttlingu), a LCP 11,7 s.
+        </p>
+        <p>
+          WebPageTest z Frankfurtu (3 przebiegi) potwierdza ten obraz na prawdziwej sieci: na 4G
+          Fully Loaded wynosi 10,8 s, a na Cable 12,5 s — mimo że TTFB na 4G jest wyższe
+          (1575 ms wobec 1132 ms). LCP w obu profilach jest zbliżony (6,7 s i 6,4 s), bo wyznacza
+          go łańcuch blokad, a nie przepustowość. Na 3G Fast (C9) LCP wynosi 13,3 s, a pierwsze wejście
+          dobija do limitu 30 s (Fully Loaded 29,9 s, Document Complete nie został osiągnięty). Telefon Motorola G Power na 4G (C10)
+          pobiera 4,74 MB w 46 żądaniach (mniejsze warianty <code>srcset</code>), a LCP wynosi 7,2 s
+          — o 0,5 s więcej niż desktop na tym samym łączu, przy podobnym Fully Loaded (11,1 s). We wcześniejszym Instant Teście z Mediolanu
+          (1 przebieg) przy 4G Document Complete rośnie z 6,7 s (WiFi) do 11,5 s, a LCP z 5,3 s do 6,9 s. Na 3G Fast LCP wynosi 13,4 s,
+          a test przerwał pomiar po limicie 30 s, zanim strona zdążyła się w pełni załadować —
+          zarejestrowano tylko ok. 4 MB i 49 żądań. Wartości WebPageTest są wyższe niż lokalne,
+          bo dochodzi realne RTT do agenta w Mediolanie i przez tunel.
+        </p>
+      </section>
+
+      <section class="report-section" id="lighthouse">
+        <h2>8. Lighthouse</h2>
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr>
+              <th>Konfiguracja</th>
+              <th>Widok</th>
+              <th>Performance</th>
+              <th>TTFB</th>
+              <th>FCP</th>
+              <th>LCP</th>
+              <th>TBT</th>
+              <th>Speed Index</th>
+              <th>Waga</th>
+              <th>Requests</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Desktop</td>
+              <td>FV</td>
+              <td>58</td>
+              <td>810 ms</td>
+              <td>4388 ms</td>
+              <td>4388 ms</td>
+              <td>0 ms</td>
+              <td>6210 ms</td>
+              <td>4,89 MB</td>
+              <td>54</td>
+            </tr>
+            <tr>
+              <td>Desktop</td>
+              <td>RV</td>
+              <td>58</td>
+              <td>813 ms</td>
+              <td>4397 ms</td>
+              <td>4397 ms</td>
+              <td>0 ms</td>
+              <td>6066 ms</td>
+              <td>4,55 MB</td>
+              <td>53</td>
+            </tr>
+            <tr>
+              <td>Mobile</td>
+              <td>FV</td>
+              <td>55</td>
+              <td>806 ms</td>
+              <td>13 381 ms</td>
+              <td>15 746 ms</td>
+              <td>0 ms</td>
+              <td>13 381 ms</td>
+              <td>4,76 MB</td>
+              <td>46</td>
+            </tr>
+            <tr>
+              <td>Mobile</td>
+              <td>RV</td>
+              <td>55</td>
+              <td>809 ms</td>
+              <td>13 326 ms</td>
+              <td>14 236 ms</td>
+              <td>0 ms</td>
+              <td>13 326 ms</td>
+              <td>4,42 MB</td>
+              <td>45</td>
+            </tr>
+          </tbody>
+        </table>
+        <aside class="callout callout-note">
+          <p>
+            <strong>TBT = 0 ms mimo ciężkiego JS.</strong> TBT sumuje długie zadania dopiero
+            po FCP. Skrypt <code>heavy-main-thread.js</code> (1,5 s pętli) i synchroniczne XHR
+            telemetrii wykonują się w <code>&lt;head&gt;</code>, czyli przed pierwszym
+            renderem. Ich koszt przesuwa więc FCP i LCP, a nie TBT. Pomiar Long Tasks API
+            w Chrome pokazuje łącznie 2716 ms długich zadań (Cable: 4448 ms), wszystkie przed
+            FCP.
+          </p>
+        </aside>
+        <figure class="report-figure"><!-- chart:tbt --><svg class="ch ch-tbt" viewBox="0 0 1600 560" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch23-t ch23-d" xmlns="http://www.w3.org/2000/svg"><title id="ch23-t">TBT = 0 ms mimo 2,7 s długich zadań</title><desc id="ch23-d">Długie zadania (heavy-main-thread.js 1 501 ms, sync-telemetry.js 1 212 ms) kończą się przed FCP (4 738 ms). Total Blocking Time liczy tylko blokady między FCP a TTI, więc wynosi 0 ms.</desc><g class="ch-axis"><line class="ch-grid" x1="40" x2="40" y1="80" y2="400"/><line class="ch-tick" x1="40" x2="40" y1="400" y2="408"/><text class="ch-tick-l" x="40" y="434" text-anchor="middle">0 s</text><line class="ch-grid" x1="258.6" x2="258.6" y1="80" y2="400"/><line class="ch-tick" x1="258.6" x2="258.6" y1="400" y2="408"/><text class="ch-tick-l" x="258.6" y="434" text-anchor="middle">1 s</text><line class="ch-grid" x1="477.1" x2="477.1" y1="80" y2="400"/><line class="ch-tick" x1="477.1" x2="477.1" y1="400" y2="408"/><text class="ch-tick-l" x="477.1" y="434" text-anchor="middle">2 s</text><line class="ch-grid" x1="695.7" x2="695.7" y1="80" y2="400"/><line class="ch-tick" x1="695.7" x2="695.7" y1="400" y2="408"/><text class="ch-tick-l" x="695.7" y="434" text-anchor="middle">3 s</text><line class="ch-grid" x1="914.3" x2="914.3" y1="80" y2="400"/><line class="ch-tick" x1="914.3" x2="914.3" y1="400" y2="408"/><text class="ch-tick-l" x="914.3" y="434" text-anchor="middle">4 s</text><line class="ch-grid" x1="1132.9" x2="1132.9" y1="80" y2="400"/><line class="ch-tick" x1="1132.9" x2="1132.9" y1="400" y2="408"/><text class="ch-tick-l" x="1132.9" y="434" text-anchor="middle">5 s</text><line class="ch-grid" x1="1351.4" x2="1351.4" y1="80" y2="400"/><line class="ch-tick" x1="1351.4" x2="1351.4" y1="400" y2="408"/><text class="ch-tick-l" x="1351.4" y="434" text-anchor="middle">6 s</text><line class="ch-grid" x1="1570" x2="1570" y1="80" y2="400"/><line class="ch-tick" x1="1570" x2="1570" y1="400" y2="408"/><text class="ch-tick-l" x="1570" y="434" text-anchor="middle">7 s</text><line class="ch-base" x1="40" x2="1570" y1="400" y2="400"/></g><g><rect class="ch-window" x="1075.6" y="144" width="358" height="232" rx="4"/><text class="ch-window-t" x="1254.6" y="252" text-anchor="middle">okno TBT</text><text class="ch-window-t" x="1254.6" y="294" text-anchor="middle">FCP → TTI: 0 ms</text></g><rect class="ch-lane" x="40" y="150" width="1035.6" height="220" rx="4"/><rect class="ch-bar ph-cpu" x="670.6" y="150" width="328.1" height="220" rx="3"/><text class="ch-in" x="688.6" y="242">heavy-main-thread.js</text><text class="ch-in ch-in-v" x="688.6" y="290">1 501 ms</text><rect class="ch-bar ph-cpu" x="405.7" y="150" width="264.9" height="220" rx="3"/><text class="ch-in" x="423.7" y="242">sync-telemetry.js</text><text class="ch-in ch-in-v" x="423.7" y="290">1 212 ms</text><g class="ch-mark mk-paint"><line x1="1075.6" x2="1075.6" y1="80" y2="400"/><text x="1085.6" y="100">FCP 4,7 s</text></g><g class="ch-anno"><path class="ch-brace" d="M405.7 128 L998.7 128"/><text class="ch-anno-h" x="405.7" y="114">2 713 ms wątek główny zajęty</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 8.</strong> Długie zadania wątku głównego (Lighthouse, desktop, first view) kończą się przed FCP, więc nie wchodzą do TBT.</figcaption>
+        </figure>
+      </section>
+
+      <section class="report-section" id="analiza">
+        <h2>9. Wstępna analiza</h2>
+        <figure class="report-figure"><!-- chart:chain --><svg class="ch ch-chain" viewBox="0 0 1600 660" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch22-t ch22-d" xmlns="http://www.w3.org/2000/svg"><title id="ch22-t">Łańcuch blokad przed wyświetleniem strony</title><desc id="ch22-d">HTML 814 ms, CSS do 1 344 ms, JS do 2 324 ms, synchroniczny XHR 1 830 ms–3 041 ms, długie zadania heavy-main-thread.js 2 885 ms–4 386 ms, sync-telemetry.js 1 673 ms–2 885 ms. Obraz LCP pobrany w 2 293 ms, wyświetlony po 4 738 ms.</desc><g class="ch-axis"><line class="ch-grid" x1="330" x2="330" y1="14" y2="524"/><line class="ch-tick" x1="330" x2="330" y1="524" y2="532"/><text class="ch-tick-l" x="330" y="558" text-anchor="middle">0 s</text><line class="ch-grid" x1="442.7" x2="442.7" y1="14" y2="524"/><line class="ch-tick" x1="442.7" x2="442.7" y1="524" y2="532"/><line class="ch-grid" x1="555.5" x2="555.5" y1="14" y2="524"/><line class="ch-tick" x1="555.5" x2="555.5" y1="524" y2="532"/><text class="ch-tick-l" x="555.5" y="558" text-anchor="middle">1 s</text><line class="ch-grid" x1="668.2" x2="668.2" y1="14" y2="524"/><line class="ch-tick" x1="668.2" x2="668.2" y1="524" y2="532"/><line class="ch-grid" x1="780.9" x2="780.9" y1="14" y2="524"/><line class="ch-tick" x1="780.9" x2="780.9" y1="524" y2="532"/><text class="ch-tick-l" x="780.9" y="558" text-anchor="middle">2 s</text><line class="ch-grid" x1="893.6" x2="893.6" y1="14" y2="524"/><line class="ch-tick" x1="893.6" x2="893.6" y1="524" y2="532"/><line class="ch-grid" x1="1006.4" x2="1006.4" y1="14" y2="524"/><line class="ch-tick" x1="1006.4" x2="1006.4" y1="524" y2="532"/><text class="ch-tick-l" x="1006.4" y="558" text-anchor="middle">3 s</text><line class="ch-grid" x1="1119.1" x2="1119.1" y1="14" y2="524"/><line class="ch-tick" x1="1119.1" x2="1119.1" y1="524" y2="532"/><line class="ch-grid" x1="1231.8" x2="1231.8" y1="14" y2="524"/><line class="ch-tick" x1="1231.8" x2="1231.8" y1="524" y2="532"/><text class="ch-tick-l" x="1231.8" y="558" text-anchor="middle">4 s</text><line class="ch-grid" x1="1344.5" x2="1344.5" y1="14" y2="524"/><line class="ch-tick" x1="1344.5" x2="1344.5" y1="524" y2="532"/><line class="ch-grid" x1="1457.3" x2="1457.3" y1="14" y2="524"/><line class="ch-tick" x1="1457.3" x2="1457.3" y1="524" y2="532"/><text class="ch-tick-l" x="1457.3" y="558" text-anchor="middle">5 s</text><line class="ch-grid" x1="1570" x2="1570" y1="14" y2="524"/><line class="ch-tick" x1="1570" x2="1570" y1="524" y2="532"/><line class="ch-base" x1="330" x2="1570" y1="524" y2="524"/></g><text class="ch-lane-l" x="306" y="66" text-anchor="end">HTML (serwer)</text><rect class="ch-bar ph-server" x="330.2" y="40" width="183.3" height="40" rx="3"/><text class="ch-bar-l" x="525.5" y="67">814 ms czekania</text><text class="ch-lane-l" x="306" y="140" text-anchor="end">CSS blokujące</text><rect class="ch-bar ph-block" x="522.8" y="114" width="110.2" height="40" rx="3"/><text class="ch-bar-l" x="645" y="141">8 arkuszy, do 1 344 ms</text><text class="ch-lane-l" x="306" y="214" text-anchor="end">JS blokujące</text><rect class="ch-bar ph-block" x="523.2" y="188" width="330.7" height="40" rx="3"/><text class="ch-bar-l" x="866" y="215">9 skryptów, do 2 324 ms</text><text class="ch-lane-l" x="306" y="288" text-anchor="end">Telemetria XHR</text><rect class="ch-bar ph-cpu" x="742.6" y="262" width="273" height="40" rx="3"/><text class="ch-bar-l" x="1027.6" y="289">synchronicznie, 787 kB</text><text class="ch-lane-l" x="306" y="362" text-anchor="end">Wątek główny</text><rect class="ch-bar ph-cpu" x="980.4" y="336" width="338.4" height="40" rx="3"/><rect class="ch-bar ph-cpu" x="707.2" y="336" width="273.3" height="40" rx="3"/><text class="ch-in ch-in-s" x="1304.8" y="363" text-anchor="end">2 713 ms zajęty</text><text class="ch-lane-l" x="306" y="436" text-anchor="end">Obraz LCP</text><rect class="ch-bar ph-img1" x="523.7" y="410" width="323.3" height="40" rx="3"/><text class="ch-in ch-in-s" x="833" y="437" text-anchor="end">pobrany</text><g class="ch-gap"><line class="ch-gap-l" x1="847" x2="1398.2" y1="464" y2="464"/><text class="ch-gap-t" x="863" y="504">czeka 2,4 s na wyświetlenie</text></g><g class="ch-mark mk-paint"><line x1="1398.2" x2="1398.2" y1="14" y2="524"/><text x="1388.2" y="28" text-anchor="end">FCP = LCP 4,7 s</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 9.</strong> Łańcuch blokad przed wyświetleniem strony (Lighthouse, desktop, first view, localhost). Obraz LCP jest pobrany po ok. 2,3 s, ale wyświetlony dopiero po 4,7 s.</figcaption>
+        </figure>
+        <ol>
+          <li>
+            <strong>Cache prawie nie działa.</strong> Repeat View zmniejsza wagę tylko o 6,8%,
+            a czasu ładowania nie skraca. To główny argument za krokiem 3 (<code>Cache-Control</code>
+            dla zasobów statycznych).
+          </li>
+          <li>
+            <strong>Waga dominuje na wolnych łączach.</strong> Ok. 4,9 MB, z czego 787 kB
+            to nieskompresowany JSON telemetrii. Na 3G Fast daje to 26 s ładowania. Kompresja
+            (krok 2) najbardziej skróci przesył własnych zasobów tekstowych (JSON telemetrii, HTML, CSS, JS);
+            biblioteki z CDN są już skompresowane.
+          </li>
+          <li>
+            <strong>LCP wyznacza łańcuch blokujący, a nie obrazy.</strong> Bez throttlingu LCP
+            ≈ 4,4–4,7 s składa się z opóźnień HTML (800 ms), CSS/JS (480 ms), synchronicznego XHR
+            (1200 ms + 787 kB) i 1,5 s pracy CPU — zanim przeglądarka cokolwiek wyrenderuje.
+            Rozwiązaniem jest <code>defer</code> i usunięcie synchronicznego XHR.
+          </li>
+          <li>
+            <strong>Przeglądarki:</strong> Chromium (Chrome, Edge, Brave) zachowuje się powtarzalnie
+            — także w WebPageTest LCP różni się o mniej niż 50 ms. Firefox kończy <em>Load</em>
+            najszybciej, WebKit najwolniej. LCP jest zbliżony we wszystkich, bo zależy od serwera.
+          </li>
+          <li>
+            <strong>Lokalizacje:</strong> trasa do serwera wydłuża każde z 56 żądań. Na łączu Cable
+            względem Frankfurtu: Dulles +0,9 s LCP, Tokio i Sydney +1,6 s, São Paulo +2,0 s
+            (Fully Loaded +2,7 s). Sydney jest dalej niż São Paulo, a wypada lepiej — liczy się
+            trasa w sieci, nie kilometry. CDN dla statycznych zasobów (poza zakresem kursu)
+            ograniczyłby ten efekt.
+          </li>
+        </ol>
+      </section>
+
+      <section class="report-section" id="krok2">
+        <h2>10. Krok 2 — kompresja Brotli/Gzip (po wdrożeniu)</h2>
+        <p>
+          Zmiana: w <code>server.js</code> dodano middleware <code>compression</code> (Brotli, gdy przeglądarka
+          go akceptuje, w przeciwnym razie Gzip; próg 1 kB) i usunięto <code>no-transform</code>
+          z nagłówka <code>Cache-Control</code>. Stan „przed” można odtworzyć poleceniem
+          <code>npm run start:baseline</code>. Pomiary powtórzono tymi samymi narzędziami i z tymi
+          samymi ustawieniami (Playwright 3 przebiegi, Lighthouse 3 przebiegi, Catchpoint 3 przebiegi).
+        </p>
+        <figure class="report-figure"><!-- chart:bytes --><svg class="ch ch-bytes" viewBox="0 0 1600 470" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch28-t ch28-d" xmlns="http://www.w3.org/2000/svg"><title id="ch28-t">Bajty pierwszego wejścia przed i po kompresji</title><desc id="ch28-d">Przed: 4,89 MB, po: 4,08 MB (−16,5%). karuzela: 2 900 kB → 2 900 kB; plakaty: 705 kB → 705 kB; galeria: 130 kB → 130 kB; ikony: 203 kB → 203 kB; cdn: 129 kB → 129 kB; inne: 0 kB → 0 kB; html: 21 kB → 2 kB; wlasne: 12 kB → 10 kB; telemetria: 787 kB → 0 kB</desc><text class="ch-lane-l" x="40" y="52">Przed (zajęcia 7) · 4,89 MB</text><rect class="ch-bar ph-img1" x="40" y="70" width="900.2" height="74" rx="2"/><rect class="ch-bar ph-img2" x="942.2" y="70" width="217.3" height="74" rx="2"/><rect class="ch-bar ph-img3" x="1161.4" y="70" width="38.3" height="74" rx="2"/><rect class="ch-bar ph-block2" x="1201.8" y="70" width="61.1" height="74" rx="2"/><rect class="ch-bar ph-block" x="1264.8" y="70" width="38.1" height="74" rx="2"/><rect class="ch-bar ph-muted" x="1305" y="70" width="1" height="74" rx="2"/><rect class="ch-bar ph-server" x="1305.1" y="70" width="4.5" height="74" rx="2"/><rect class="ch-bar ph-block" x="1311.6" y="70" width="1.6" height="74" rx="2"/><rect class="ch-bar ph-cpu" x="1315.3" y="70" width="242.7" height="74" rx="2"/><text class="ch-lane-l" x="40" y="232">Po kroku 2: Brotli · 4,08 MB</text><rect class="ch-bar ph-img1" x="40" y="250" width="900.1" height="74" rx="2"/><rect class="ch-bar ph-img2" x="942.1" y="250" width="217.2" height="74" rx="2"/><rect class="ch-bar ph-img3" x="1161.3" y="250" width="38.3" height="74" rx="2"/><rect class="ch-bar ph-block2" x="1201.6" y="250" width="61.1" height="74" rx="2"/><rect class="ch-bar ph-block" x="1264.7" y="250" width="38" height="74" rx="2"/><rect class="ch-bar ph-muted" x="1304.7" y="250" width="1" height="74" rx="2"/><rect class="ch-bar ph-server" x="1304.8" y="250" width="1" height="74" rx="2"/><rect class="ch-bar ph-block" x="1305.5" y="250" width="1.1" height="74" rx="2"/><rect class="ch-bar ph-cpu" x="1308.6" y="250" width="1" height="74" rx="2"/><rect class="ch-saved" x="1311.7" y="250" width="248.3" height="74" rx="3"/><g class="ch-anno"><text class="ch-big ch-paint-t" x="1560" y="398" text-anchor="end">−808 kB · −16,5%</text></g><g class="ch-anno"><circle class="ch-dot" cx="1437.6" cy="107" r="5"/><path class="ch-lead" d="M1437.6 107 L1437.6 24 L1407.6 24"/><text class="ch-anno-h" x="1397.6" y="32" text-anchor="end">Telemetria: 787 kB → 410 B</text></g><g class="ch-anno"><path class="ch-brace is-ink" d="M40 346 L1201.6 346"/><text class="ch-anno-t" x="40" y="382">Obrazy WebP: 3,73 MB, kompresja ich nie zmienia</text></g><g class="ch-legend"><rect class="ph-cpu" x="40" y="444" width="22" height="22" rx="3"/><text x="72" y="462">tekst z naszego serwera: 820 kB → 13 kB</text><rect class="ph-block2" x="680" y="444" width="22" height="22" rx="3"/><text x="712" y="462">CDN i ikony: skompresowane już wcześniej</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 10.</strong> Bajty pierwszego wejścia przed i po kompresji, w kolorach grup z Rys. 2 (Lighthouse, desktop, first view, transferSize).</figcaption>
+        </figure>
+        <figure class="report-figure"><!-- chart:ba --><svg class="ch ch-ba" viewBox="0 0 1600 606" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch29-t ch29-d" xmlns="http://www.w3.org/2000/svg"><title id="ch29-t">LCP i koniec ładowania przed i po kompresji</title><desc id="ch29-d">Lokalnie · bez limitu: LCP 4 724 ms → 4 680 ms, koniec 6 353 ms → 6 393 ms; Lokalnie · Cable: LCP 6 516 ms → 4 712 ms, koniec 11 488 ms → 10 389 ms; Lokalnie · 4G: LCP 5 468 ms → 4 720 ms, koniec 9 006 ms → 8 081 ms; Lokalnie · 3G Fast: LCP 11 744 ms → 7 980 ms, koniec 26 161 ms → 21 850 ms; WPT · Cable: LCP 6 382 ms → 4 851 ms, koniec 12 470 ms → 10 951 ms; WPT · 4G: LCP 6 679 ms → 5 876 ms, koniec 10 827 ms → 9 984 ms; WPT · 3G Fast: LCP 13 315 ms → 7 671 ms, koniec 29 910 ms → 26 073 ms</desc><g class="ch-axis"><line class="ch-grid" x1="360" x2="360" y1="14" y2="506"/><line class="ch-tick" x1="360" x2="360" y1="506" y2="514"/><text class="ch-tick-l" x="360" y="540" text-anchor="middle">0 s</text><line class="ch-grid" x1="521.7" x2="521.7" y1="14" y2="506"/><line class="ch-tick" x1="521.7" x2="521.7" y1="506" y2="514"/><text class="ch-tick-l" x="521.7" y="540" text-anchor="middle">5 s</text><line class="ch-grid" x1="683.3" x2="683.3" y1="14" y2="506"/><line class="ch-tick" x1="683.3" x2="683.3" y1="506" y2="514"/><text class="ch-tick-l" x="683.3" y="540" text-anchor="middle">10 s</text><line class="ch-grid" x1="845" x2="845" y1="14" y2="506"/><line class="ch-tick" x1="845" x2="845" y1="506" y2="514"/><text class="ch-tick-l" x="845" y="540" text-anchor="middle">15 s</text><line class="ch-grid" x1="1006.7" x2="1006.7" y1="14" y2="506"/><line class="ch-tick" x1="1006.7" x2="1006.7" y1="506" y2="514"/><text class="ch-tick-l" x="1006.7" y="540" text-anchor="middle">20 s</text><line class="ch-grid" x1="1168.3" x2="1168.3" y1="14" y2="506"/><line class="ch-tick" x1="1168.3" x2="1168.3" y1="506" y2="514"/><text class="ch-tick-l" x="1168.3" y="540" text-anchor="middle">25 s</text><line class="ch-grid" x1="1330" x2="1330" y1="14" y2="506"/><line class="ch-tick" x1="1330" x2="1330" y1="506" y2="514"/><text class="ch-tick-l" x="1330" y="540" text-anchor="middle">30 s</text><line class="ch-base" x1="360" x2="1330" y1="506" y2="506"/></g><g class="ch-mark mk-cpu"><line x1="1330" x2="1330" y1="14" y2="506"/></g><text class="ch-lane-l" x="336" y="64" text-anchor="end">Lokalnie · bez limitu</text><text class="ch-lane-s" x="336" y="92" text-anchor="end">localhost</text><rect class="ch-bar ch-tail is-before" x="360" y="38" width="205.4" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="38" width="152.7" height="26" rx="2"/><text class="ch-ba-v is-before" x="575.4" y="58">6,4 s</text><rect class="ch-bar ch-tail is-after" x="360" y="70" width="206.7" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="70" width="151.3" height="26" rx="2"/><text class="ch-ba-v is-after" x="576.7" y="90">6,4 s</text><text class="ch-delta is-ref" x="1590" y="60" text-anchor="end">LCP bez zmian</text><text class="ch-delta is-ref" x="1590" y="92" text-anchor="end">koniec bez zmian</text><text class="ch-lane-l" x="336" y="132" text-anchor="end">Lokalnie · Cable</text><text class="ch-lane-s" x="336" y="160" text-anchor="end">5/1 Mb/s · 28 ms</text><rect class="ch-bar ch-tail is-before" x="360" y="106" width="371.4" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="106" width="210.7" height="26" rx="2"/><text class="ch-ba-v is-before" x="741.4" y="126">11,5 s</text><rect class="ch-bar ch-tail is-after" x="360" y="138" width="335.9" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="138" width="152.4" height="26" rx="2"/><text class="ch-ba-v is-after" x="705.9" y="158">10,4 s</text><text class="ch-delta is-good" x="1590" y="128" text-anchor="end">LCP −1,8 s</text><text class="ch-delta is-good" x="1590" y="160" text-anchor="end">koniec −1,1 s</text><text class="ch-lane-l" x="336" y="200" text-anchor="end">Lokalnie · 4G</text><text class="ch-lane-s" x="336" y="228" text-anchor="end">9/9 Mb/s · 170 ms</text><rect class="ch-bar ch-tail is-before" x="360" y="174" width="291.2" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="174" width="176.8" height="26" rx="2"/><text class="ch-ba-v is-before" x="661.2" y="194">9,0 s</text><rect class="ch-bar ch-tail is-after" x="360" y="206" width="261.3" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="206" width="152.6" height="26" rx="2"/><text class="ch-ba-v is-after" x="631.3" y="226">8,1 s</text><text class="ch-delta is-good" x="1590" y="196" text-anchor="end">LCP −0,7 s</text><text class="ch-delta is-good" x="1590" y="228" text-anchor="end">koniec −0,9 s</text><text class="ch-lane-l is-hl" x="336" y="268" text-anchor="end">Lokalnie · 3G Fast</text><text class="ch-lane-s" x="336" y="296" text-anchor="end">1,6 Mb/s · 150 ms</text><rect class="ch-bar ch-tail is-before" x="360" y="242" width="845.9" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="242" width="379.7" height="26" rx="2"/><text class="ch-ba-v is-before" x="1215.9" y="262">26,2 s</text><rect class="ch-bar ch-tail is-after" x="360" y="274" width="706.5" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="274" width="258" height="26" rx="2"/><text class="ch-ba-v is-after" x="1076.5" y="294">21,9 s</text><text class="ch-delta is-good" x="1590" y="264" text-anchor="end">LCP −3,8 s</text><text class="ch-delta is-good" x="1590" y="296" text-anchor="end">koniec −4,3 s</text><text class="ch-lane-l" x="336" y="336" text-anchor="end">WPT · Cable</text><text class="ch-lane-s" x="336" y="364" text-anchor="end">Frankfurt · Chrome</text><rect class="ch-bar ch-tail is-before" x="360" y="310" width="403.2" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="310" width="206.4" height="26" rx="2"/><text class="ch-ba-v is-before" x="773.2" y="330">12,5 s</text><rect class="ch-bar ch-tail is-after" x="360" y="342" width="354.1" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="342" width="156.8" height="26" rx="2"/><text class="ch-ba-v is-after" x="724.1" y="362">11,0 s</text><text class="ch-delta is-good" x="1590" y="332" text-anchor="end">LCP −1,5 s</text><text class="ch-delta is-good" x="1590" y="364" text-anchor="end">koniec −1,5 s</text><text class="ch-lane-l" x="336" y="404" text-anchor="end">WPT · 4G</text><text class="ch-lane-s" x="336" y="432" text-anchor="end">Frankfurt · Chrome</text><rect class="ch-bar ch-tail is-before" x="360" y="378" width="350.1" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="378" width="216" height="26" rx="2"/><text class="ch-ba-v is-before" x="720.1" y="398">10,8 s</text><rect class="ch-bar ch-tail is-after" x="360" y="410" width="322.8" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="410" width="190" height="26" rx="2"/><text class="ch-ba-v is-after" x="692.8" y="430">10,0 s</text><text class="ch-delta is-good" x="1590" y="400" text-anchor="end">LCP −0,8 s</text><text class="ch-delta is-good" x="1590" y="432" text-anchor="end">koniec −0,8 s</text><text class="ch-lane-l" x="336" y="472" text-anchor="end">WPT · 3G Fast</text><text class="ch-lane-s" x="336" y="500" text-anchor="end">Frankfurt · Chrome</text><rect class="ch-bar ch-tail is-before is-cut" x="360" y="446" width="967.1" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="446" width="430.5" height="26" rx="2"/><text class="ch-ba-v is-before ch-cpu-t" x="1317.1" y="466" text-anchor="end">29,9 s · limit</text><rect class="ch-bar ch-tail is-after" x="360" y="478" width="843" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="478" width="248" height="26" rx="2"/><text class="ch-ba-v is-after" x="1213" y="498">26,1 s</text><text class="ch-delta is-good" x="1590" y="468" text-anchor="end">LCP −5,6 s</text><text class="ch-delta is-good" x="1590" y="500" text-anchor="end">koniec &lt; 30 s</text><g class="ch-legend"><rect class="ph-paint is-before" x="360" y="574" width="22" height="22" rx="3"/><text x="392" y="592">LCP przed</text><rect class="ph-paint is-after" x="560" y="574" width="22" height="22" rx="3"/><text x="592" y="592">LCP po</text><rect class="ch-tail" x="750" y="574" width="22" height="22" rx="3"/><text x="782" y="592">do końca ładowania (load / Fully Loaded)</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 11.</strong> LCP i koniec ładowania przed (jaśniejszy pasek) i po kompresji (ciemniejszy). Lokalnie: Playwright + CDP, Chrome, mediana z 3; WebPageTest: Catchpoint, Frankfurt, przebieg medianowy z 3.</figcaption>
+        </figure>
+        <!-- table:krok2 -->
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr><th>Test (przed → po)</th><th>Waga strony</th><th>LCP</th><th>Load / Fully Loaded (Lighthouse: wynik)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lokalnie · Chrome · Bez throttlingu (localhost)</td><td>4,89 MB → 4,08 MB</td><td>4 724 ms → 4 680 ms</td><td>6 353 ms → 6 393 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · Cable (5/1 Mbps, 28 ms)</td><td>4,89 MB → 4,11 MB</td><td>6 516 ms → 4 712 ms</td><td>11 488 ms → 10 389 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · 4G (9/9 Mbps, 170 ms)</td><td>4,89 MB → 4,08 MB</td><td>5 468 ms → 4 720 ms</td><td>9 006 ms → 8 081 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · 3G Fast (1.6/0.768 Mbps, 150 ms)</td><td>4,92 MB → 4,14 MB</td><td>11 744 ms → 7 980 ms</td><td>26 161 ms → 21 850 ms</td></tr>
+            <tr><td>Lokalnie · Edge · bez throttlingu</td><td>4,89 MB → 4,08 MB</td><td>4 752 ms → 4 668 ms</td><td>6 360 ms → 6 372 ms</td></tr>
+            <tr><td>Lokalnie · Firefox · bez throttlingu</td><td>4,79 MB → 3,99 MB</td><td>4 610 ms → 4 562 ms</td><td>4 667 ms → 4 635 ms</td></tr>
+            <tr><td>Lokalnie · WebKit · bez throttlingu</td><td>4,59 MB → 3,79 MB</td><td>4 624 ms → 5 032 ms</td><td>8 661 ms → 8 721 ms</td></tr>
+            <tr><td>C1 → K1 · WPT Frankfurt · Cable (5/1 Mbps 28ms RTT)</td><td>4,90 MB → 4,10 MB</td><td>6 382 ms → 4 851 ms</td><td>12 470 ms → 10 951 ms</td></tr>
+            <tr><td>C8 → K2 · WPT Frankfurt · 4G (9 Mbps, 170ms RTT)</td><td>4,90 MB → 4,10 MB</td><td>6 679 ms → 5 876 ms</td><td>10 827 ms → 9 984 ms</td></tr>
+            <tr><td>C9 → K3 · WPT Frankfurt · 3G Fast (1.6 Mbps/768 Kbps 150ms RTT)</td><td>ok. 5 MB (portal) → 4,10 MB</td><td>13 315 ms → 7 671 ms</td><td>29 910 ms (limit) → 26 073 ms</td></tr>
+            <tr><td>Lighthouse desktop · wynik Performance</td><td>4,89 MB → 4,08 MB</td><td>4 388 ms → 4 356 ms</td><td>58 → 58 pkt</td></tr>
+            <tr><td>Lighthouse mobile · wynik Performance</td><td>4,76 MB → 3,95 MB</td><td>15 746 ms → 13 190 ms</td><td>55 → 55 pkt</td></tr>
+          </tbody>
+        </table>
+        <!-- /table -->
+        <p>
+          Waga pierwszego wejścia spadła z 4,89 MB do 4,08 MB (−808 kB, −16,5%). Prawie cała
+          oszczędność to JSON telemetrii (787 kB → ok. 0,4 kB) — jego wypełnienie to powtarzany
+          znak, więc kompresuje się skrajnie dobrze; realne dane JSON zmniejszyłyby się raczej
+          5–10×. HTML spadł z 21 kB do 2,3 kB. Obrazy WebP (3,73 MB) i biblioteki z CDN się nie
+          zmieniły, bo były już skompresowane.
+        </p>
+        <p>
+          Efekt zależy od łącza. Bez throttlingu LCP i <em>Load</em> są takie same jak przed zmianą
+          (4,7 s i 6,4 s), a wynik Lighthouse pozostał 58 pkt — tam wąskim gardłem są opóźnienia
+          serwera i blokujące skrypty. Na łączach z ograniczoną przepustowością kompresja wyraźnie
+          pomaga: LCP na Cable spada z 6,5 s do 4,7 s, na 4G z 5,5 s do 4,7 s, a na 3G Fast
+          z 11,7 s do 8,0 s (koniec ładowania 26,2 s → 21,9 s). Synchroniczny XHR telemetrii
+          blokował renderowanie, dopóki 787 kB nie zostało pobrane; po kompresji trwa to ułamek sekundy.
+        </p>
+        <p>
+          WebPageTest (Catchpoint, Frankfurt, Chrome, te same profile co C1, C8, C9) potwierdza
+          to na prawdziwej sieci: na Cable LCP 6,4 → 4,9 s i Fully Loaded 12,5 → 11,0 s (K1),
+          na 4G LCP 6,7 → 5,9 s i Fully Loaded 10,8 → 10,0 s (K2), a na 3G Fast LCP 13,3 → 7,7 s
+          (−5,6 s). Strona na 3G Fast mieści się teraz w limicie testu (Fully Loaded 26,1 s
+          zamiast 29,9 s bez zdarzenia Document Complete). Lighthouse w Catchpoint: 56 → 57 pkt.
+          Kolejny krok to cache HTTP i <code>defer</code> (krok 3), bo bez ograniczenia łącza LCP
+          wciąż wyznacza łańcuch blokad z Rys. 9.
+        </p>
+      </section>
+
+      <section class="report-section" id="krok3">
+        <h2>11. Krok 3 — cache HTTP, ścieżka renderowania, lazy loading i serwer bez opóźnień (po wdrożeniu)</h2>
+        <p>
+          Zmiany (<code>npm start</code>; stan po samym kroku 2: <code>npm run start:krok2</code>):
+        </p>
+        <ul>
+          <li><strong>Krytyczna ścieżka renderowania.</strong> Dla <code>/gallery.html</code> serwer zwraca
+            <code>public/gallery.krok3.html</code>: CSS (5 kB) jest wbudowany w <code>&lt;style&gt;</code> zamiast
+            sześciu arkuszy i Bootstrapa z CDN. Strona używała z Bootstrapa tylko resetu,
+            <code>.container</code> i <code>.lead</code>, więc ten podzbiór przepisano. Wygląd strony
+            sprawdzono zrzutami: jest taki sam. Zostaje jeden skrypt <code>gallery-krok3.js</code>
+            z <code>defer</code>. jQuery, Bootstrap JS, <code>legacy-widgets.js</code>,
+            <code>modal.js</code> i <code>filters.js</code> nie były na tej stronie używane.</li>
+          <li><strong>Obraz LCP.</strong> <code>&lt;link rel="preload" as="image" fetchpriority="high"&gt;</code>
+            z <code>imagesrcset</code> (480/960/1600 px). Font Awesome ładuje się bez blokowania
+            renderowania (<code>media="print"</code> + <code>onload</code>).</li>
+          <li><strong>Lazy loading.</strong> Tylko pierwszy slajd karuzeli ma <code>src</code>. Kolejne
+            dostają go tuż przed pokazaniem, a autoplay rusza dopiero po pierwszej interakcji
+            (WCAG 2.2.2), przy <code>prefers-reduced-motion</code> wcale. Plakaty: 480 px
+            z <code>srcset</code> i <code>loading="lazy"</code>; galeria w całości <code>lazy</code>.</li>
+          <li><strong>Wątek główny.</strong> Telemetria idzie przez <code>fetch</code> po zdarzeniu
+            <code>load</code> (zamiast synchronicznego XHR). Ciężki JS (1,5 s) wykonuje się po
+            <code>load</code> w kawałkach po 10 ms, więc żadne zadanie nie przekracza 50 ms, także przy
+            4× spowolnieniu CPU w Lighthouse mobile.</li>
+          <li><strong>Serwer bez sztucznych opóźnień.</strong> W <code>npm start</code> odpowiedzi
+            wychodzą od razu (zmienne <code>BASELINE_*_MS</code> nadal mogą je wymusić).</li>
+          <li><strong>Cache HTTP.</strong> Obrazy: <code>Cache-Control: public, max-age=31536000, immutable</code>;
+            CSS/JS: <code>max-age=86400</code>; HTML: <code>no-cache</code> z ETag (przy drugim wejściu odpowiedź 304).</li>
+        </ul>
+        <p>
+          W wersji zoptymalizowanej serwer nie ma też sztucznych opóźnień (wcześniej HTML 800 ms,
+          obrazy 450 ms, CSS/JS 480 ms, API 1200 ms). Stara wersja i stan po kroku 2 zachowują je,
+          więc porównanie „przed” dotyczy tej samej, wolnej strony co w poprzednich sekcjach.
+          Pomiary powtórzono tymi samymi narzędziami i ustawieniami co przy kroku 2.
+        </p>
+        <figure class="report-figure"><!-- chart:k3path --><svg class="ch ch-path" viewBox="0 0 1600 530" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch31-t ch31-d" xmlns="http://www.w3.org/2000/svg"><title id="ch31-t">Ścieżka do głównego obrazu: przed i po</title><desc id="ch31-d">Zajęcia 7: TTFB 814 ms, FCP 4 738 ms, LCP 4 738 ms, load 6 376 ms; 2 długie zadania (2 713 ms) i synchroniczny XHR przed pierwszym ekranem. Kroki 2 + 3: TTFB 2 ms, FCP 38 ms, LCP 38 ms, load 44 ms; 0 długich zadań: ciężki JS po load, w kawałkach po 10 ms</desc><g class="ch-axis"><line class="ch-grid" x1="300" x2="300" y1="30" y2="440"/><line class="ch-tick" x1="300" x2="300" y1="440" y2="448"/><text class="ch-tick-l" x="300" y="474" text-anchor="middle">0 s</text><line class="ch-grid" x1="480" x2="480" y1="30" y2="440"/><line class="ch-tick" x1="480" x2="480" y1="440" y2="448"/><text class="ch-tick-l" x="480" y="474" text-anchor="middle">1 s</text><line class="ch-grid" x1="660" x2="660" y1="30" y2="440"/><line class="ch-tick" x1="660" x2="660" y1="440" y2="448"/><text class="ch-tick-l" x="660" y="474" text-anchor="middle">2 s</text><line class="ch-grid" x1="840" x2="840" y1="30" y2="440"/><line class="ch-tick" x1="840" x2="840" y1="440" y2="448"/><text class="ch-tick-l" x="840" y="474" text-anchor="middle">3 s</text><line class="ch-grid" x1="1020" x2="1020" y1="30" y2="440"/><line class="ch-tick" x1="1020" x2="1020" y1="440" y2="448"/><text class="ch-tick-l" x="1020" y="474" text-anchor="middle">4 s</text><line class="ch-grid" x1="1200" x2="1200" y1="30" y2="440"/><line class="ch-tick" x1="1200" x2="1200" y1="440" y2="448"/><text class="ch-tick-l" x="1200" y="474" text-anchor="middle">5 s</text><line class="ch-grid" x1="1380" x2="1380" y1="30" y2="440"/><line class="ch-tick" x1="1380" x2="1380" y1="440" y2="448"/><text class="ch-tick-l" x="1380" y="474" text-anchor="middle">6 s</text><line class="ch-grid" x1="1560" x2="1560" y1="30" y2="440"/><line class="ch-tick" x1="1560" x2="1560" y1="440" y2="448"/><text class="ch-tick-l" x="1560" y="474" text-anchor="middle">7 s</text><line class="ch-base" x1="300" x2="1560" y1="440" y2="440"/></g><text class="ch-lane-l" x="276" y="100" text-anchor="end">Zajęcia 7</text><text class="ch-lane-s" x="276" y="130" text-anchor="end">baseline</text><rect class="ch-bar ch-tail" x="1152.8" y="70" width="294.8" height="64" rx="2"/><rect class="ch-bar ph-server" x="300" y="70" width="146.5" height="64" rx="2"/><rect class="ch-bar ph-block" x="448.5" y="70" width="704.3" height="64" rx="2"/><rect class="ch-bar ph-cpu" x="629.4" y="70" width="218" height="64" rx="2"/><rect class="ch-bar ph-cpu" x="819.3" y="70" width="270.2" height="64" rx="2"/><rect class="ch-bar ph-cpu" x="601.1" y="70" width="218.2" height="64" rx="2"/><g class="ch-mark mk-paint"><line x1="1152.8" x2="1152.8" y1="52" y2="148"/><text class="ch-path-v" x="1162.8" y="68">LCP 4,7 s</text></g><text class="ch-ba-v" x="1457.7" y="114">load 6,4 s</text><text class="ch-anno-t" x="300" y="180">2 długie zadania (2 713 ms) i synchroniczny XHR przed pierwszym ekranem</text><text class="ch-lane-l is-hl" x="276" y="310" text-anchor="end">Kroki 2 + 3</text><text class="ch-lane-s" x="276" y="340" text-anchor="end">wszystkie zmiany</text><rect class="ch-bar ch-tail" x="306.8" y="280" width="1.1" height="64" rx="2"/><rect class="ch-bar ph-server" x="300" y="280" width="0.4" height="64" rx="2"/><rect class="ch-bar ph-block" x="302.4" y="280" width="4.5" height="64" rx="2"/><g class="ch-mark mk-paint"><line x1="306.8" x2="306.8" y1="262" y2="358"/><text class="ch-path-v" x="316.8" y="278">LCP 38 ms</text></g><text class="ch-anno-t" x="300" y="390">load 44 ms · 0 długich zadań: ciężki JS po load, w kawałkach po 10 ms</text><rect class="ch-saved" x="312.8" y="290" width="840" height="44" rx="3"/><text class="ch-big ch-paint-t" x="1176.8" y="330">LCP −4,7 s</text><g class="ch-legend"><rect class="ph-server" x="300" y="502" width="22" height="22" rx="3"/><text x="332" y="520">serwer (TTFB)</text><rect class="ph-block" x="570" y="502" width="22" height="22" rx="3"/><text x="602" y="520">ekran czeka (CSS, JS, obraz)</text><rect class="ph-cpu" x="1030" y="502" width="22" height="22" rx="3"/><text x="1062" y="520">długie zadania JS i XHR</text><rect class="ch-tail" x="1400" y="502" width="22" height="22" rx="3"/><text x="1432" y="520">do load</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 12.</strong> Ścieżka do głównego obrazu przed zmianami i po krokach 2 + 3: czekanie na serwer (niebieski), czas, w którym ekran czeka na CSS, JS i obraz (pomarańczowy), długie zadania JS (czerwony). Lighthouse, desktop, first view, run 1, localhost.</figcaption>
+        </figure>
+        <figure class="report-figure"><!-- chart:k3bytes --><svg class="ch ch-bytes" viewBox="0 0 1600 470" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch32-t ch32-d" xmlns="http://www.w3.org/2000/svg"><title id="ch32-t">Bajty pierwszego wejścia: zajęcia 7 i po krokach 2 + 3</title><desc id="ch32-d">Przed: 4,89 MB, po: 0,65 MB (−86,8%). karuzela: 2 900 kB → 242 kB; plakaty: 705 kB → 0 kB; galeria: 130 kB → 196 kB; ikony: 203 kB → 203 kB; cdn: 129 kB → 0 kB; inne: 0 kB → 0 kB; html: 21 kB → 4 kB; wlasne: 12 kB → 2 kB; telemetria: 787 kB → 0 kB</desc><text class="ch-lane-l" x="40" y="52">Zajęcia 7 · 4,89 MB</text><rect class="ch-bar ph-img1" x="40" y="70" width="900.2" height="74" rx="2"/><rect class="ch-bar ph-img2" x="942.2" y="70" width="217.3" height="74" rx="2"/><rect class="ch-bar ph-img3" x="1161.4" y="70" width="38.3" height="74" rx="2"/><rect class="ch-bar ph-block2" x="1201.8" y="70" width="61.1" height="74" rx="2"/><rect class="ch-bar ph-block" x="1264.8" y="70" width="38.1" height="74" rx="2"/><rect class="ch-bar ph-muted" x="1305" y="70" width="1" height="74" rx="2"/><rect class="ch-bar ph-server" x="1305.1" y="70" width="4.5" height="74" rx="2"/><rect class="ch-bar ph-block" x="1311.6" y="70" width="1.6" height="74" rx="2"/><rect class="ch-bar ph-cpu" x="1315.3" y="70" width="242.7" height="74" rx="2"/><text class="ch-lane-l" x="40" y="232">Po krokach 2 i 3 · 0,65 MB</text><rect class="ch-bar ph-img1" x="40" y="250" width="73.3" height="74" rx="2"/><rect class="ch-bar ph-img3" x="115.3" y="250" width="58.8" height="74" rx="2"/><rect class="ch-bar ph-block2" x="176.1" y="250" width="61.1" height="74" rx="2"/><rect class="ch-bar ph-muted" x="239.1" y="250" width="1" height="74" rx="2"/><rect class="ch-bar ph-server" x="239.3" y="250" width="1" height="74" rx="2"/><rect class="ch-bar ph-block" x="240.6" y="250" width="1" height="74" rx="2"/><rect class="ch-bar ph-cpu" x="241.2" y="250" width="1" height="74" rx="2"/><rect class="ch-saved" x="244.3" y="250" width="1315.7" height="74" rx="3"/><g class="ch-anno"><text class="ch-big ch-paint-t" x="1560" y="398" text-anchor="end">−4 239 kB · −86,8%</text></g><g class="ch-anno"><circle class="ch-dot" cx="491.1" cy="107" r="5"/><path class="ch-lead" d="M491.1 107 L491.1 24 L521.1 24"/><text class="ch-anno-h" x="531.1" y="32">Karuzela: 2,90 MB → 242 kB (lazy)</text></g><g class="ch-legend"><rect class="ph-img1" x="40" y="444" width="22" height="22" rx="3"/><text x="72" y="462">karuzela: 1 zdjęcie zamiast 12</text><rect class="ph-block" x="680" y="444" width="22" height="22" rx="3"/><text x="712" y="462">jQuery i Bootstrap: usunięte</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 13.</strong> Bajty pierwszego wejścia: zajęcia 7 i po krokach 2 + 3, w kolorach grup z Rys. 2 (Lighthouse, desktop, first view, transferSize).</figcaption>
+        </figure>
+        <figure class="report-figure"><!-- chart:k3cache --><svg class="ch ch-cache" viewBox="0 0 1600 560" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch33-t ch33-d" xmlns="http://www.w3.org/2000/svg"><title id="ch33-t">First View vs Repeat View</title><desc id="ch33-d">Przy drugim wejściu 18 z 20 żądań przychodzi z pamięci podręcznej (Cache-Control: max-age / immutable). Bajty: 0,65 MB → 1 kB.</desc><text class="ch-h" x="40" y="40">Pierwsze wejście · 20 żądań</text><rect class="ch-cell ph-server" x="40" y="70" width="34" height="34" rx="3"><title>gallery.html</title></rect><rect class="ch-cell ph-img1" x="80" y="70" width="34" height="34" rx="3"><title>gallery-01-1600.webp</title></rect><rect class="ch-cell ph-block" x="120" y="70" width="34" height="34" rx="3"><title>gallery-krok3.js</title></rect><rect class="ch-cell ph-block2" x="160" y="70" width="34" height="34" rx="3"><title>all.min.css</title></rect><rect class="ch-cell ph-img3" x="200" y="70" width="34" height="34" rx="3"><title>gallery-01-480.webp</title></rect><rect class="ch-cell ph-img3" x="240" y="70" width="34" height="34" rx="3"><title>gallery-02-480.webp</title></rect><rect class="ch-cell ph-img3" x="280" y="70" width="34" height="34" rx="3"><title>gallery-03-480.webp</title></rect><rect class="ch-cell ph-img3" x="320" y="70" width="34" height="34" rx="3"><title>gallery-04-480.webp</title></rect><rect class="ch-cell ph-img3" x="360" y="70" width="34" height="34" rx="3"><title>gallery-05-480.webp</title></rect><rect class="ch-cell ph-img3" x="400" y="70" width="34" height="34" rx="3"><title>gallery-06-480.webp</title></rect><rect class="ch-cell ph-img3" x="440" y="70" width="34" height="34" rx="3"><title>gallery-07-480.webp</title></rect><rect class="ch-cell ph-img3" x="480" y="70" width="34" height="34" rx="3"><title>gallery-08-480.webp</title></rect><rect class="ch-cell ph-img3" x="520" y="70" width="34" height="34" rx="3"><title>gallery-09-480.webp</title></rect><rect class="ch-cell ph-img3" x="560" y="70" width="34" height="34" rx="3"><title>gallery-10-480.webp</title></rect><rect class="ch-cell ph-img3" x="600" y="70" width="34" height="34" rx="3"><title>gallery-11-480.webp</title></rect><rect class="ch-cell ph-img3" x="640" y="70" width="34" height="34" rx="3"><title>gallery-12-480.webp</title></rect><rect class="ch-cell ph-block2" x="680" y="70" width="34" height="34" rx="3"><title>fa-solid-900.woff2</title></rect><rect class="ch-cell ph-block2" x="720" y="70" width="34" height="34" rx="3"><title>fa-regular-400.woff2</title></rect><rect class="ch-cell ph-muted" x="40" y="110" width="34" height="34" rx="3"><title>favicon.ico</title></rect><rect class="ch-cell ph-cpu" x="80" y="110" width="34" height="34" rx="3"><title>bootstrap</title></rect><text class="ch-h" x="846" y="40">Drugie wejście · 18 z cache</text><rect class="ch-cell ph-server" x="846" y="70" width="34" height="34" rx="3"><title>gallery.html: pobrane ponownie</title></rect><rect class="ch-cell ch-saved" x="886" y="70" width="34" height="34" rx="3"><title>gallery-01-1600.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="926" y="70" width="34" height="34" rx="3"><title>gallery-krok3.js: z cache</title></rect><rect class="ch-cell ch-saved" x="966" y="70" width="34" height="34" rx="3"><title>all.min.css: z cache</title></rect><rect class="ch-cell ch-saved" x="1006" y="70" width="34" height="34" rx="3"><title>gallery-01-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1046" y="70" width="34" height="34" rx="3"><title>gallery-02-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1086" y="70" width="34" height="34" rx="3"><title>gallery-03-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1126" y="70" width="34" height="34" rx="3"><title>gallery-04-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1166" y="70" width="34" height="34" rx="3"><title>gallery-05-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1206" y="70" width="34" height="34" rx="3"><title>gallery-06-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1246" y="70" width="34" height="34" rx="3"><title>gallery-07-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1286" y="70" width="34" height="34" rx="3"><title>gallery-08-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1326" y="70" width="34" height="34" rx="3"><title>gallery-09-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1366" y="70" width="34" height="34" rx="3"><title>gallery-10-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1406" y="70" width="34" height="34" rx="3"><title>gallery-11-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1446" y="70" width="34" height="34" rx="3"><title>gallery-12-480.webp: z cache</title></rect><rect class="ch-cell ch-saved" x="1486" y="70" width="34" height="34" rx="3"><title>fa-solid-900.woff2: z cache</title></rect><rect class="ch-cell ch-saved" x="1526" y="70" width="34" height="34" rx="3"><title>fa-regular-400.woff2: z cache</title></rect><rect class="ch-cell ch-saved" x="846" y="110" width="34" height="34" rx="3"><title>favicon.ico: z cache</title></rect><rect class="ch-cell ph-cpu" x="886" y="110" width="34" height="34" rx="3"><title>bootstrap: pobrane ponownie</title></rect><text class="ch-lane-l" x="40" y="284">Bajty pierwszego wejścia · 0,65 MB</text><rect class="ch-bar ph-img2" x="40" y="300" width="1520" height="52" rx="3"/><text class="ch-lane-l" x="40" y="424">Bajty drugiego wejścia · 1 kB</text><rect class="ch-bar ph-img2" x="40" y="440" width="4" height="52" rx="3"/><rect class="ch-saved" x="45.6" y="440" width="1514.4" height="52" rx="3"/><g class="ch-anno"><text class="ch-big ch-paint-t" x="1560" y="544" text-anchor="end">−647 kB · −99,9%</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 14.</strong> Drugie wejście po kroku 3: zielone kwadraty to żądania obsłużone z pamięci podręcznej (0 B przy repeat view w Lighthouse); paski to bajty z Playwright (Chrome, mediana z 3).</figcaption>
+        </figure>
+        <figure class="report-figure"><!-- chart:k3net --><svg class="ch ch-ba" viewBox="0 0 1600 610" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch35-t ch35-d" xmlns="http://www.w3.org/2000/svg"><title id="ch35-t">Profile łącza: zajęcia 7 i po krokach 2 + 3</title><desc id="ch35-d">Lokalnie · Cable: LCP 6 516 ms → 1 164 ms, koniec 11 488 ms → 1 145 ms; Lokalnie · 4G: LCP 5 468 ms → 888 ms, koniec 9 006 ms → 1 004 ms; Lokalnie · 3G Fast: LCP 11 744 ms → 3 628 ms, koniec 26 161 ms → 3 614 ms; WPT · Cable: LCP 6 382 ms → 1 592 ms, koniec 12 470 ms → 1 729 ms; WPT · 4G: LCP 6 679 ms → 1 836 ms, koniec 10 827 ms → 2 552 ms; WPT · 3G Fast: LCP 13 315 ms → 3 517 ms, koniec 29 910 ms → 4 961 ms</desc><g class="ch-axis"><line class="ch-grid" x1="360" x2="360" y1="14" y2="510"/><line class="ch-tick" x1="360" x2="360" y1="510" y2="518"/><text class="ch-tick-l" x="360" y="544" text-anchor="middle">0 s</text><line class="ch-grid" x1="521.7" x2="521.7" y1="14" y2="510"/><line class="ch-tick" x1="521.7" x2="521.7" y1="510" y2="518"/><text class="ch-tick-l" x="521.7" y="544" text-anchor="middle">5 s</text><line class="ch-grid" x1="683.3" x2="683.3" y1="14" y2="510"/><line class="ch-tick" x1="683.3" x2="683.3" y1="510" y2="518"/><text class="ch-tick-l" x="683.3" y="544" text-anchor="middle">10 s</text><line class="ch-grid" x1="845" x2="845" y1="14" y2="510"/><line class="ch-tick" x1="845" x2="845" y1="510" y2="518"/><text class="ch-tick-l" x="845" y="544" text-anchor="middle">15 s</text><line class="ch-grid" x1="1006.7" x2="1006.7" y1="14" y2="510"/><line class="ch-tick" x1="1006.7" x2="1006.7" y1="510" y2="518"/><text class="ch-tick-l" x="1006.7" y="544" text-anchor="middle">20 s</text><line class="ch-grid" x1="1168.3" x2="1168.3" y1="14" y2="510"/><line class="ch-tick" x1="1168.3" x2="1168.3" y1="510" y2="518"/><text class="ch-tick-l" x="1168.3" y="544" text-anchor="middle">25 s</text><line class="ch-grid" x1="1330" x2="1330" y1="14" y2="510"/><line class="ch-tick" x1="1330" x2="1330" y1="510" y2="518"/><text class="ch-tick-l" x="1330" y="544" text-anchor="middle">30 s</text><line class="ch-base" x1="360" x2="1330" y1="510" y2="510"/></g><g class="ch-mark mk-cpu"><line x1="1330" x2="1330" y1="14" y2="510"/></g><text class="ch-lane-l" x="336" y="64" text-anchor="end">Lokalnie · Cable</text><text class="ch-lane-s" x="336" y="92" text-anchor="end">5/1 Mb/s · 28 ms</text><rect class="ch-bar ch-tail is-before" x="360" y="38" width="371.4" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="38" width="210.7" height="26" rx="2"/><text class="ch-ba-v is-before" x="741.4" y="58">11,5 s</text><rect class="ch-bar ch-tail is-after" x="360" y="70" width="37" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="70" width="37.6" height="26" rx="2"/><text class="ch-ba-v is-after" x="407.6" y="90">1,1 s</text><text class="ch-delta is-good" x="1590" y="60" text-anchor="end">LCP −5,4 s</text><text class="ch-delta is-good" x="1590" y="92" text-anchor="end">koniec −10,3 s</text><text class="ch-lane-l" x="336" y="144" text-anchor="end">Lokalnie · 4G</text><text class="ch-lane-s" x="336" y="172" text-anchor="end">9/9 Mb/s · 170 ms</text><rect class="ch-bar ch-tail is-before" x="360" y="118" width="291.2" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="118" width="176.8" height="26" rx="2"/><text class="ch-ba-v is-before" x="661.2" y="138">9,0 s</text><rect class="ch-bar ch-tail is-after" x="360" y="150" width="32.5" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="150" width="28.7" height="26" rx="2"/><text class="ch-ba-v is-after" x="402.5" y="170">1,0 s</text><text class="ch-delta is-good" x="1590" y="140" text-anchor="end">LCP −4,6 s</text><text class="ch-delta is-good" x="1590" y="172" text-anchor="end">koniec −8,0 s</text><text class="ch-lane-l is-hl" x="336" y="224" text-anchor="end">Lokalnie · 3G Fast</text><text class="ch-lane-s" x="336" y="252" text-anchor="end">1,6 Mb/s · 150 ms</text><rect class="ch-bar ch-tail is-before" x="360" y="198" width="845.9" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="198" width="379.7" height="26" rx="2"/><text class="ch-ba-v is-before" x="1215.9" y="218">26,2 s</text><rect class="ch-bar ch-tail is-after" x="360" y="230" width="116.9" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="230" width="117.3" height="26" rx="2"/><text class="ch-ba-v is-after" x="487.3" y="250">3,6 s</text><text class="ch-delta is-good" x="1590" y="220" text-anchor="end">LCP −8,1 s</text><text class="ch-delta is-good" x="1590" y="252" text-anchor="end">koniec −22,5 s</text><text class="ch-lane-l" x="336" y="304" text-anchor="end">WPT · Cable</text><text class="ch-lane-s" x="336" y="332" text-anchor="end">Frankfurt · Chrome</text><rect class="ch-bar ch-tail is-before" x="360" y="278" width="403.2" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="278" width="206.4" height="26" rx="2"/><text class="ch-ba-v is-before" x="773.2" y="298">12,5 s</text><rect class="ch-bar ch-tail is-after" x="360" y="310" width="55.9" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="310" width="51.5" height="26" rx="2"/><text class="ch-ba-v is-after" x="425.9" y="330">1,7 s</text><text class="ch-delta is-good" x="1590" y="300" text-anchor="end">LCP −4,8 s</text><text class="ch-delta is-good" x="1590" y="332" text-anchor="end">koniec −10,7 s</text><text class="ch-lane-l" x="336" y="384" text-anchor="end">WPT · 4G</text><text class="ch-lane-s" x="336" y="412" text-anchor="end">Frankfurt · Chrome</text><rect class="ch-bar ch-tail is-before" x="360" y="358" width="350.1" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="358" width="216" height="26" rx="2"/><text class="ch-ba-v is-before" x="720.1" y="378">10,8 s</text><rect class="ch-bar ch-tail is-after" x="360" y="390" width="82.5" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="390" width="59.4" height="26" rx="2"/><text class="ch-ba-v is-after" x="452.5" y="410">2,6 s</text><text class="ch-delta is-good" x="1590" y="380" text-anchor="end">LCP −4,8 s</text><text class="ch-delta is-good" x="1590" y="412" text-anchor="end">koniec −8,3 s</text><text class="ch-lane-l" x="336" y="464" text-anchor="end">WPT · 3G Fast</text><text class="ch-lane-s" x="336" y="492" text-anchor="end">Frankfurt · Chrome</text><rect class="ch-bar ch-tail is-before is-cut" x="360" y="438" width="967.1" height="26" rx="2"/><rect class="ch-bar ph-paint is-before" x="360" y="438" width="430.5" height="26" rx="2"/><text class="ch-ba-v is-before ch-cpu-t" x="1317.1" y="458" text-anchor="end">29,9 s · limit</text><rect class="ch-bar ch-tail is-after" x="360" y="470" width="160.4" height="26" rx="2"/><rect class="ch-bar ph-paint is-after" x="360" y="470" width="113.7" height="26" rx="2"/><text class="ch-ba-v is-after" x="530.4" y="490">5,0 s</text><text class="ch-delta is-good" x="1590" y="460" text-anchor="end">LCP −9,8 s</text><text class="ch-delta is-good" x="1590" y="492" text-anchor="end">koniec &lt; 30 s</text><g class="ch-legend"><rect class="ph-paint is-before" x="360" y="578" width="22" height="22" rx="3"/><text x="392" y="596">LCP przed</text><rect class="ph-paint is-after" x="560" y="578" width="22" height="22" rx="3"/><text x="592" y="596">LCP po</text><rect class="ch-tail" x="750" y="578" width="22" height="22" rx="3"/><text x="782" y="596">do końca ładowania (load / Fully Loaded)</text></g></svg><!-- /chart -->
+          <figcaption><strong>Rys. 15.</strong> LCP i koniec ładowania wg profilu łącza: zajęcia 7 (jaśniejszy pasek) i po krokach 2 + 3 (ciemniejszy). Lokalnie: Playwright + CDP, Chrome, mediana z 3; WebPageTest: Catchpoint, Frankfurt, przebieg medianowy z 3.</figcaption>
+        </figure>
+        <figure class="report-figure"><!-- chart:score --><svg class="ch ch-score" viewBox="0 0 1600 676" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="ch37-t ch37-d" xmlns="http://www.w3.org/2000/svg"><title id="ch37-t">Wszystkie kroki w liczbach</title><desc id="ch37-d">LCP: 4,7 s → 4,7 s → 0,3 s; LCP na 3G Fast: 11,7 s → 8,0 s → 3,6 s; Waga pierwszego wejścia: 4,89 MB → 4,08 MB → 0,65 MB; Żądania pierwszego wejścia: 54 → 54 → 20; Waga drugiego wejścia: 4,55 MB → 3,75 MB → 1 kB; Lighthouse desktop: 58 pkt → 58 pkt → 100 pkt; Lighthouse mobile: 55 pkt → 55 pkt → 99 pkt</desc><text class="ch-h" x="786.7" y="36" text-anchor="end">Zajęcia 7</text><text class="ch-h" x="1053.3" y="36" text-anchor="end">Krok 2</text><text class="ch-h ch-paint-t" x="1320" y="36" text-anchor="end">Kroki 2 + 3</text><line class="ch-grid" x1="40" x2="1590" y1="64" y2="64"/><text class="ch-lane-l" x="40" y="104">LCP</text><text class="ch-lane-s" x="40" y="134">Chrome, lokalnie, bez limitu</text><text class="ch-score-v" x="786.7" y="116" text-anchor="end">4,7 s</text><text class="ch-score-v" x="1053.3" y="116" text-anchor="end">4,7 s</text><text class="ch-score-v is-last" x="1320" y="116" text-anchor="end">0,3 s</text><text class="ch-delta is-good" x="1590" y="114" text-anchor="end">14,4× szybciej</text><line class="ch-grid" x1="40" x2="1590" y1="150" y2="150"/><text class="ch-lane-l" x="40" y="190">LCP na 3G Fast</text><text class="ch-lane-s" x="40" y="220">Chrome, lokalnie, 1,6 Mb/s</text><text class="ch-score-v" x="786.7" y="202" text-anchor="end">11,7 s</text><text class="ch-score-v" x="1053.3" y="202" text-anchor="end">8,0 s</text><text class="ch-score-v is-last" x="1320" y="202" text-anchor="end">3,6 s</text><text class="ch-delta is-good" x="1590" y="200" text-anchor="end">−8,1 s</text><line class="ch-grid" x1="40" x2="1590" y1="236" y2="236"/><text class="ch-lane-l" x="40" y="276">Waga pierwszego wejścia</text><text class="ch-lane-s" x="40" y="306">Chrome, CDP</text><text class="ch-score-v" x="786.7" y="288" text-anchor="end">4,89 MB</text><text class="ch-score-v" x="1053.3" y="288" text-anchor="end">4,08 MB</text><text class="ch-score-v is-last" x="1320" y="288" text-anchor="end">0,65 MB</text><text class="ch-delta is-good" x="1590" y="286" text-anchor="end">−87%</text><line class="ch-grid" x1="40" x2="1590" y1="322" y2="322"/><text class="ch-lane-l" x="40" y="362">Żądania pierwszego wejścia</text><text class="ch-lane-s" x="40" y="392">do zdarzenia load + 2,5 s</text><text class="ch-score-v" x="786.7" y="374" text-anchor="end">54</text><text class="ch-score-v" x="1053.3" y="374" text-anchor="end">54</text><text class="ch-score-v is-last" x="1320" y="374" text-anchor="end">20</text><text class="ch-delta is-good" x="1590" y="372" text-anchor="end">−34</text><line class="ch-grid" x1="40" x2="1590" y1="408" y2="408"/><text class="ch-lane-l" x="40" y="448">Waga drugiego wejścia</text><text class="ch-lane-s" x="40" y="478">Repeat View, Chrome</text><text class="ch-score-v" x="786.7" y="460" text-anchor="end">4,55 MB</text><text class="ch-score-v" x="1053.3" y="460" text-anchor="end">3,75 MB</text><text class="ch-score-v is-last" x="1320" y="460" text-anchor="end">1 kB</text><text class="ch-delta is-good" x="1590" y="458" text-anchor="end">−4,55 MB</text><line class="ch-grid" x1="40" x2="1590" y1="494" y2="494"/><text class="ch-lane-l" x="40" y="534">Lighthouse desktop</text><text class="ch-lane-s" x="40" y="564">wynik Performance</text><text class="ch-score-v" x="786.7" y="546" text-anchor="end">58 pkt</text><text class="ch-score-v" x="1053.3" y="546" text-anchor="end">58 pkt</text><text class="ch-score-v is-last" x="1320" y="546" text-anchor="end">100 pkt</text><text class="ch-delta is-good" x="1590" y="544" text-anchor="end">+42 pkt</text><line class="ch-grid" x1="40" x2="1590" y1="580" y2="580"/><text class="ch-lane-l" x="40" y="620">Lighthouse mobile</text><text class="ch-lane-s" x="40" y="650">Moto G Power, Slow 4G</text><text class="ch-score-v" x="786.7" y="632" text-anchor="end">55 pkt</text><text class="ch-score-v" x="1053.3" y="632" text-anchor="end">55 pkt</text><text class="ch-score-v is-last" x="1320" y="632" text-anchor="end">99 pkt</text><text class="ch-delta is-good" x="1590" y="630" text-anchor="end">+44 pkt</text></svg><!-- /chart -->
+          <figcaption><strong>Rys. 16.</strong> Wszystkie kroki w liczbach: zajęcia 7 (<code>npm run start:baseline</code>), krok 2 (<code>npm run start:krok2</code>), kroki 2 + 3 (<code>npm start</code>).</figcaption>
+        </figure>
+        <!-- table:krok3 -->
+        <table class="report-table report-table--metrics">
+          <thead>
+            <tr><th>Test (zajęcia 7 → krok 2 → kroki 2 + 3)</th><th>Waga strony</th><th>LCP</th><th>Load / Fully Loaded (Lighthouse: wynik)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lokalnie · Chrome · Bez throttlingu (localhost)</td><td>4,89 MB → 4,08 MB → 0,65 MB</td><td>4 724 ms → 4 680 ms → 328 ms</td><td>6 353 ms → 6 393 ms → 61 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · Cable (5/1 Mbps, 28 ms)</td><td>4,89 MB → 4,11 MB → 0,65 MB</td><td>6 516 ms → 4 712 ms → 1 164 ms</td><td>11 488 ms → 10 389 ms → 1 145 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · 4G (9/9 Mbps, 170 ms)</td><td>4,89 MB → 4,08 MB → 0,65 MB</td><td>5 468 ms → 4 720 ms → 888 ms</td><td>9 006 ms → 8 081 ms → 1 004 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · 3G Fast (1.6/0.768 Mbps, 150 ms)</td><td>4,92 MB → 4,14 MB → 0,65 MB</td><td>11 744 ms → 7 980 ms → 3 628 ms</td><td>26 161 ms → 21 850 ms → 3 614 ms</td></tr>
+            <tr><td>Lokalnie · Edge · bez throttlingu</td><td>4,89 MB → 4,08 MB → 0,65 MB</td><td>4 752 ms → 4 668 ms → 308 ms</td><td>6 360 ms → 6 372 ms → 60 ms</td></tr>
+            <tr><td>Lokalnie · Firefox · bez throttlingu</td><td>4,79 MB → 3,99 MB → 0,56 MB</td><td>4 610 ms → 4 562 ms → 141 ms</td><td>4 667 ms → 4 635 ms → 279 ms</td></tr>
+            <tr><td>Lokalnie · WebKit · bez throttlingu</td><td>4,59 MB → 3,79 MB → 0,27 MB</td><td>4 624 ms → 5 032 ms → 64 ms</td><td>8 661 ms → 8 721 ms → 79 ms</td></tr>
+            <tr><td>Lokalnie · Chrome · Repeat View (bez throttlingu)</td><td>4,55 MB → 3,75 MB → 0,00 MB</td><td>4 552 ms → 4 560 ms → 36 ms</td><td>6 359 ms → 6 374 ms → 18 ms</td></tr>
+            <tr><td>C1 → K1 → K4 · WPT Frankfurt · Cable (5/1 Mbps 28ms RTT)</td><td>4,90 MB → 4,10 MB → 0,64 MB</td><td>6 382 ms → 4 851 ms → 1 592 ms</td><td>12 470 ms → 10 951 ms → 1 729 ms</td></tr>
+            <tr><td>C8 → K2 → K5 · WPT Frankfurt · 4G (9 Mbps, 170ms RTT)</td><td>4,90 MB → 4,10 MB → 0,64 MB</td><td>6 679 ms → 5 876 ms → 1 836 ms</td><td>10 827 ms → 9 984 ms → 2 552 ms</td></tr>
+            <tr><td>C9 → K3 → K6 · WPT Frankfurt · 3G Fast (1.6 Mbps/768 Kbps 150ms RTT)</td><td>ok. 5 MB → 4,10 MB → 0,64 MB</td><td>13 315 ms → 7 671 ms → 3 517 ms</td><td>29 910 ms (limit) → 26 073 ms → 4 961 ms</td></tr>
+            <tr><td>C3 → K7 · WPT São Paulo · Cable (5/1 Mbps 28ms RTT)</td><td>4,90 MB → 0,64 MB</td><td>8 429 ms → 2 380 ms</td><td>15 151 ms → 2 866 ms</td></tr>
+            <tr><td>Lighthouse desktop · wynik Performance (TBT)</td><td>4,89 MB → 4,08 MB → 0,65 MB</td><td>4 388 ms → 4 356 ms → 564 ms</td><td>58 → 58 → 100 pkt (TBT 0 ms)</td></tr>
+            <tr><td>Lighthouse mobile · wynik Performance (TBT)</td><td>4,76 MB → 3,95 MB → 1,00 MB</td><td>15 746 ms → 13 190 ms → 2 187 ms</td><td>55 → 55 → 99 pkt (TBT 0 ms)</td></tr>
+          </tbody>
+        </table>
+        <!-- /table -->
+        <h3>Wnioski z kroku 3</h3>
+        <ul>
+          <li><strong>LCP 4,7 s → 0,33 s</strong> (Chrome lokalnie, bez limitu łącza, 14× szybciej).
+            To blisko dolnej granicy pomiaru: pusta strona z jednym nagłówkiem daje w tym samym
+            skrypcie FCP 224 ms. Lighthouse (desktop) widzi główny obraz już po 38 ms, a ostatnie
+            żądanie kończy się po 125 ms. We wszystkich czterech przeglądarkach LCP nie przekracza 0,33 s.</li>
+          <li><strong>Pierwsze wejście: 0,65 MB i 20 żądań</strong> zamiast 4,89 MB i 54 żądań (−87%).
+            Najwięcej dały leniwa karuzela (11 zdjęć 1600 px nie jest pobieranych przed interakcją)
+            i plakaty 480 px zamiast 960 px.</li>
+          <li><strong>Drugie wejście: 18 z 19 żądań z pamięci podręcznej</strong>, przesłane ok. 1 kB
+            (wcześniej 4,55 MB). HTML wraca jako 304 dzięki ETag, obrazy i skrypt w ogóle nie idą do serwera.</li>
+          <li><strong>Wolne łącza zyskują najwięcej.</strong> Lokalnie na 3G Fast LCP 11,7 s → 3,6 s,
+            koniec ładowania 26,2 s → 3,6 s. W WebPageTest (Frankfurt, 3G Fast) LCP 13,3 s → 3,5 s,
+            a test kończy się po 5,0 s zamiast trafiać w 30-sekundowy limit.</li>
+          <li><strong>WebPageTest, Cable:</strong> Frankfurt LCP 6,4 s → 1,6 s (Fully Loaded 12,5 s → 1,7 s),
+            São Paulo 8,4 s → 2,4 s. Różnica między lokalizacjami spadła z 2,0 s do 0,8 s, bo przed
+            pierwszym ekranem przez ocean idzie kilka żądań zamiast kilkudziesięciu.</li>
+          <li><strong>Lighthouse:</strong> desktop 58 → 100 pkt, mobile 55 → 99 pkt.</li>
+        </ul>
+        <h3>Dlaczego TBT było 0 ms także przed zmianami</h3>
+        <p>
+          Total Blocking Time sumuje nadwyżki ponad 50 ms tylko tych długich zadań, które wypadają
+          <strong>między FCP a TTI</strong>, czyli gdy strona jest już widoczna, ale nie reaguje na
+          kliknięcia. W stanie wyjściowym synchroniczny XHR i 1,5 s obliczeń wykonywały się
+          <strong>przed</strong> FCP, bo blokowały parser i renderowanie. TBT ich więc nie liczył,
+          a cały koszt (2,7 s) przesunął FCP i LCP. Zero było mylące: strona była zablokowana,
+          tylko jeszcze nic nie pokazywała. Po kroku 3 TBT = 0 ms oznacza to, co powinno:
+          ciężki JS wykonuje się po <code>load</code> w kawałkach po 10 ms i żadne zadanie
+          nie przekracza 50 ms. Pierwsza wersja z kawałkami po 40 ms dawała w Lighthouse mobile
+          TBT 4 040 ms, bo profil mobile spowalnia CPU 4× (40 ms → 160 ms na zadanie).
+        </p>
+        <h3>Uwagi</h3>
+        <ul>
+          <li>Pierwsza wersja kroku 3 startowała autoplay karuzeli od razu. W WebPageTest kolejne
+            slajdy dociągały się wtedy w trakcie pomiaru (Fully Loaded 27 s). Autoplay rusza teraz
+            dopiero po pierwszej interakcji użytkownika, co jest też zgodne z WCAG 2.2.2
+            (treść ruchoma, którą można zatrzymać), a przy <code>prefers-reduced-motion</code> nie rusza wcale.</li>
+          <li>W WebPageTest LCP (1,6 s, Frankfurt) jest wyższy niż lokalnie, bo każde żądanie przechodzi
+            przez tunel Cloudflare do Warszawy; TTFB HTML wynosi tam ok. 0,25 s, a w São Paulo ok. 0,95 s.</li>
+          <li>Pierwsza wersja kroku 3 zostawiała sztuczne opóźnienie serwera (LCP lokalnie 1,3 s,
+            WebPageTest Frankfurt 2,6 s, Lighthouse 95 pkt). Te pomiary zostały dla porównania w
+            <code>results/*/2026-12-08-krok3-opoznienie</code>.</li>
+        </ul>
+      </section>
+
+      <section class="report-section" id="postep">
+        <h2>12. Postęp prac</h2>
+        <ul class="checklist">
+          <li class="is-done">Krok 1 — obrazy WebP, <code>srcset</code>, lazy loading.</li>
+          <li class="is-done">Strona testowa ~5 MB i bramka <code>npm run measure:weight</code>.</li>
+          <li class="is-done">Pomiary lokalne (4 przeglądarki, 4 profile łącza, FV/RV) i Lighthouse.</li>
+          <li class="is-done">Publiczny URL (Cloudflare Tunnel) bez kompresji po drodze.</li>
+          <li class="is-done">WebPageTest (Instant Test): 3 lokalizacje i 3 profile łącza (First View).</li>
+          <li class="is-done">WebPageTest z kontem (Catchpoint): 5 lokalizacji, Chrome/Edge/Brave, Cable/4G/3G Fast, 3 przebiegi, Repeat View.</li>
+          <li class="is-done">Wykresy w raporcie i prezentacja z wykresami (<code>npm run build:story</code>).</li>
+          <li class="is-done">Krok 2 — kompresja Brotli/Gzip (<code>compression</code> w <code>server.js</code>), zmierzona lokalnie, w Lighthouse i w WebPageTest.</li>
+          <li class="is-done">Krok 3 — cache HTTP, CSS w <code>&lt;style&gt;</code>, <code>defer</code>, preload obrazu LCP, lazy loading karuzeli i plakatów, telemetria i ciężki JS po <code>load</code>; zmierzony lokalnie, w Lighthouse i w WebPageTest.</li>
+        </ul>
+      </section>
+
+      <aside class="callout callout-portal" id="eportal">
+        <p><strong>Skrót do e-portalu</strong></p>
+        <p>
+          Stronę testową EventHub (<code>/gallery.html</code>) rozbudowano do ok. 4,9 MB
+          (karuzela 12 obrazów 1600 px, plakaty 960 px, ikony) i wykonano rzeczywiste pomiary
+          w Chrome, Edge, Firefox i WebKit, przy czterech profilach łącza oraz dla pierwszej
+          i powtórnej wizyty. Repeat View oszczędza tylko 6,8% danych, bo zasoby aplikacji
+          mają <code>no-store</code>. Na 3G Fast ładowanie trwa 26 s, a LCP (4,4–4,7 s bez
+          throttlingu) wyznaczają opóźnienia serwera i blokujące skrypty. WebPageTest (Catchpoint,
+          3 przebiegi, Cable) z pięciu lokalizacji pokazał wzrost LCP z 6,4 s (Frankfurt) do 8,4 s
+          (São Paulo); Chrome, Edge i Brave pokazują główny obraz w tym samym czasie, a profil 4G ładuje stronę
+          szybciej niż Cable, bo przy ~5 MB decyduje przepustowość. Po wdrożeniu kroku 2 (kompresja
+          Brotli/Gzip w <code>server.js</code>) strona waży 4,08 MB zamiast 4,89 MB; LCP na 3G Fast
+          spadł z 11,7 do 8,0 s, na Cable z 6,5 do 4,7 s, a bez ograniczenia łącza się nie zmienił. Krok 3
+          (CSS w <code>&lt;style&gt;</code>, jeden skrypt z <code>defer</code>, preload obrazu LCP,
+          lazy loading karuzeli i plakatów, telemetria i ciężki JS po <code>load</code>, cache HTTP,
+          serwer bez sztucznych opóźnień) skrócił LCP do 0,33 s (14× szybciej), zmniejszył pierwsze
+          wejście do 0,65 MB i 20 żądań, a drugie do ok. 1 kB. W WebPageTest LCP spadł z 6,4 do 1,6 s
+          (Frankfurt) i z 8,4 do 2,4 s (São Paulo), a Lighthouse wzrósł z 58 do 100 pkt (desktop)
+          i z 55 do 99 pkt (mobile).
+        </p>
+      </aside>
+
+      <footer class="report-footer">
+        <p>EventHub · Optymalizacja wydajności WWW · <a href="../index.html">Spis raportów</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

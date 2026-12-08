@@ -1,0 +1,33 @@
+{
+  "source": "WebPageTest (Catchpoint Instant Test, bez logowania), odczyt z publicznych stron wyników",
+  "url": "https://apr-exhaust-rachel-commit.trycloudflare.com/gallery.html",
+  "tunnelEdge": "Cloudflare waw03",
+  "browser": "Chrome v152",
+  "device": "Desktop",
+  "view": "First View",
+  "runs": 1,
+  "notes": "Instant Test nie pozwala wybrać przeglądarki, Cable, liczby przebiegów ani Repeat View. W5 przerwany po limicie 30 s (Document Complete nieosiągnięty; bajty i żądania niepełne).",
+  "results": [
+    { "id": "W1", "region": "Europe", "agent": "Milan, Italy", "connection": "WiFi (240/120 Mbps, 2 ms RTT)", "runTimeUtc": "2026-12-08T05:00:58Z",
+      "ttfbMs": 1165, "fcpMs": 5324, "lcpMs": 5324, "startRenderMs": 5300, "speedIndexMs": 7604, "tbtMs": 0, "cls": 0,
+      "docCompleteMs": 6654, "fullyLoadedMs": 7091, "requests": 50, "bytesIn": 4807749,
+      "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREs-D-E-B2AEhQajfVL4z1MAA-N" },
+    { "id": "W2", "region": "US", "agent": "Columbus, Ohio, USA", "connection": "WiFi (240/120 Mbps, 2 ms RTT)", "runTimeUtc": "2026-12-08T05:02:39Z",
+      "ttfbMs": 1250, "fcpMs": 5723, "lcpMs": 5723, "startRenderMs": 5700, "speedIndexMs": 8025, "tbtMs": 0, "cls": 0,
+      "docCompleteMs": 6983, "fullyLoadedMs": 7560, "requests": 48, "bytesIn": 4775583,
+      "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREu-D-E-B2AEhQgjfVL4z1MAA-N" },
+    { "id": "W3", "region": "Asia", "agent": "Tokyo, Japan", "connection": "WiFi (240/120 Mbps, 2 ms RTT)", "runTimeUtc": "2026-12-08T05:03:38Z",
+      "ttfbMs": 1751, "fcpMs": 6543, "lcpMs": 6543, "startRenderMs": 6500, "speedIndexMs": 8898, "tbtMs": 0, "cls": 0,
+      "docCompleteMs": 8241, "fullyLoadedMs": 9003, "requests": 49, "bytesIn": 4791653,
+      "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREv-D-E-B2AEhQhjfVL4z1MAA-N" },
+    { "id": "W4", "region": "Europe", "agent": "Milan, Italy", "connection": "4G (9 Mbps, 170 ms RTT)", "runTimeUtc": "2026-12-08T05:04:36Z",
+      "ttfbMs": 1712, "fcpMs": 6896, "lcpMs": 6896, "startRenderMs": 6900, "speedIndexMs": 11486, "tbtMs": 0, "cls": 0,
+      "docCompleteMs": 11496, "fullyLoadedMs": 12428, "requests": 56, "bytesIn": 4887723,
+      "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREw-D-E-B2AEhQijfVL4z1MAA-N" },
+    { "id": "W5", "region": "Europe", "agent": "Milan, Italy", "connection": "3G Fast (1.6 Mbps/768 Kbps, 150 ms RTT)", "runTimeUtc": "2026-12-08T05:06:00Z",
+      "ttfbMs": 1681, "fcpMs": 13372, "lcpMs": 13372, "startRenderMs": 13400, "speedIndexMs": 23155, "tbtMs": 0, "cls": 0,
+      "docCompleteMs": null, "fullyLoadedMs": 29990, "requests": 49, "bytesIn": null, "pageWeightDisplayed": "4MB",
+      "timedOut": true,
+      "resultUrl": "https://public.catchpoint.com/UI/Entry/WPTITP/AREy-D-E-B2AEhQkjfVL4z1MAA-N" }
+  ]
+}

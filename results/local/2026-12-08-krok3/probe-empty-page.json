@@ -1,0 +1,24 @@
+{
+  "note": "Dolna granica pomiaru: strona z jednym nagłówkiem <h1>, ten sam Chromium i ten sam skrypt (page-metrics.js, nowy kontekst, bez throttlingu)",
+  "url": "/_probe/p.html (plik tymczasowy, usunięty po pomiarze)",
+  "runs": [
+    {
+      "ttfbMs": 2,
+      "fcpMs": 224,
+      "lcpMs": 224,
+      "loadMs": 6
+    },
+    {
+      "ttfbMs": 2,
+      "fcpMs": 232,
+      "lcpMs": 232,
+      "loadMs": 6
+    },
+    {
+      "ttfbMs": 2,
+      "fcpMs": 224,
+      "lcpMs": 224,
+      "loadMs": 6
+    }
+  ]
+}
